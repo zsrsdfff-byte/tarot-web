@@ -1401,26 +1401,43 @@ const Sound = {
     const i0 = Math.max(0, Math.floor(startSec * sr));
     const n = Math.floor(durSec * sr);
     const i1 = Math.min(arr.length, i0 + n);
-    const att = Math.max(1, Math.floor((kind === "pad" ? 0.55 : 0.008) * sr));
+    const attSec = kind === "pad" ? 0.55 : kind === "soft" ? 0.022 : kind === "drop" ? 0.016 : 0.008;
+    const att = Math.max(1, Math.floor(attSec * sr));
+    const tailFade = Math.max(1, Math.floor(0.03 * sr));
+
     for (let i = i0; i < i1; i++) {
       const k = i - i0;
       const t = k / sr;
       let env;
       if (kind === "pad") {
         const relStart = n - Math.floor(0.75 * sr);
-        if (k < att) env = k / att;
+        if (k < att) env = 0.5 - 0.5 * Math.cos(Math.PI * (k / att));
         else if (k > relStart) env = Math.max(0, (n - k) / Math.max(1, n - relStart));
         else env = 1;
         env *= (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.35 * t));
       } else {
-        env = k < att ? (k / att) : Math.exp(-t * (kind === "bell" ? 6.5 : 3.2));
+        const decayRate = kind === "drop" ? 18.0 : kind === "soft" ? 4.2 : 3.2;
+        if (k < att) {
+          env = 0.5 - 0.5 * Math.cos(Math.PI * (k / att));
+        } else {
+          env = Math.exp(-(t - attSec) * decayRate);
+        }
+        // Smooth zero-crossing fade at very end so WAV never clicks
+        const rem = (i1 - 1) - i;
+        if (rem < tailFade) env *= (rem / tailFade);
       }
+
       const w = 2 * Math.PI * freq * t;
       let wave;
       if (kind === "pad") {
         wave = 0.68 * Math.sin(w) + 0.22 * Math.sin(w * 2) + 0.10 * Math.sin(w * 1.004);
-      } else if (kind === "bell") {
-        wave = 0.65 * Math.sin(w) + 0.25 * Math.sin(w * 2.01) + 0.10 * Math.sin(w * 3.0);
+      } else if (kind === "drop") {
+        // Warm wooden droplet / felt touch — pure mellow fundamental + whisper of octave
+        const glide = 2 * Math.PI * (freq * (1 + 0.04 * Math.exp(-t * 28))) * t;
+        wave = 0.88 * Math.sin(glide) + 0.12 * Math.sin(glide * 2);
+      } else if (kind === "soft") {
+        // Silky felt-harp / kalimba tone — zero shrill high harmonics
+        wave = 0.80 * Math.sin(w) + 0.16 * Math.sin(w * 2) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 8);
       } else {
         wave = 0.62 * Math.sin(w) + 0.24 * Math.sin(w * 2) + 0.10 * Math.sin(w * 3) + 0.04 * Math.sin(w * 4);
       }
@@ -1428,7 +1445,7 @@ const Sound = {
     }
   },
 
-  normalize(arr, targetPeak = 0.78) {
+  normalize(arr, targetPeak = 0.42) {
     let peak = 0;
     for (let i = 0; i < arr.length; i++) {
       const a = Math.abs(arr[i]);
@@ -1441,59 +1458,68 @@ const Sound = {
     return arr;
   },
 
+  // Ultra-gentle warm droplet tap (comfortable mid-range, zero harshness)
   buildTap() {
-    const arr = new Float32Array(Math.floor(this.SR * 0.14));
-    this.addNote(arr, 880, 0, 0.13, 0.7, "bell");
-    this.addNote(arr, 1318.5, 0.015, 0.11, 0.45, "bell");
-    return this.normalize(arr, 0.55);
+    const arr = new Float32Array(Math.floor(this.SR * 0.16));
+    this.addNote(arr, 392.00, 0.0, 0.14, 0.75, "drop");  // G4 warm felt droplet
+    this.addNote(arr, 523.25, 0.014, 0.12, 0.22, "drop"); // subtle C5 air
+    return this.normalize(arr, 0.30);
   },
 
+  // Soft velvet kalimba/harp pluck when picking a card (harmonizes with Am9/Cmaj9 BGM)
   buildPick() {
-    const arr = new Float32Array(Math.floor(this.SR * 0.55));
-    this.addNote(arr, 587.33, 0.00, 0.48, 0.65, "bell");
-    this.addNote(arr, 880.00, 0.055, 0.46, 0.55, "bell");
-    this.addNote(arr, 1174.66, 0.11, 0.42, 0.35, "bell");
-    return this.normalize(arr, 0.72);
+    const arr = new Float32Array(Math.floor(this.SR * 0.58));
+    this.addNote(arr, 329.63, 0.00, 0.50, 0.68, "soft"); // E4
+    this.addNote(arr, 440.00, 0.055, 0.48, 0.46, "soft"); // A4
+    return this.normalize(arr, 0.38);
   },
 
+  // Gentle parchment/velvet card rustle (warm heavily low-passed swish, NO static noise!)
   buildShuffle() {
     const sr = this.SR;
-    const arr = new Float32Array(Math.floor(sr * 1.45));
-    let lp = 0;
-    for (let c = 0; c < 7; c++) {
-      const i0 = Math.floor((0.04 + c * 0.185) * sr);
-      const len = Math.floor(0.11 * sr);
+    const arr = new Float32Array(Math.floor(sr * 1.48));
+    // Two-pole cascaded low-pass creates silky warm air-brush instead of harsh white noise
+    let lp1 = 0, lp2 = 0, lp3 = 0;
+    const swishNotes = [261.63, 293.66, 329.63, 392.00, 329.63, 293.66];
+    for (let c = 0; c < 6; c++) {
+      const i0 = Math.floor((0.06 + c * 0.215) * sr);
+      const len = Math.floor(0.17 * sr);
+      // Soft melodic whisper underneath each card glide
+      this.addNote(arr, swishNotes[c], 0.06 + c * 0.215, 0.24, 0.18, "soft");
       for (let k = 0; k < len && i0 + k < arr.length; k++) {
-        const t = k / len;
-        const env = Math.sin(Math.PI * t) * Math.exp(-t * 1.8);
+        const u = k / len;
+        const env = Math.pow(Math.sin(Math.PI * u), 1.6); // silky bell-curve swell
         const white = Math.random() * 2 - 1;
-        lp = lp * 0.62 + white * 0.38;
-        const hp = white - lp;
-        const thump = Math.sin(2 * Math.PI * (150 - 50 * t) * (k / sr)) * Math.exp(-t * 8) * 0.32;
-        arr[i0 + k] += (hp * 0.75 + thump) * env;
+        lp1 = lp1 * 0.84 + white * 0.16;
+        lp2 = lp2 * 0.84 + lp1 * 0.16;
+        lp3 = lp3 * 0.96 + lp2 * 0.04;
+        const warmBrush = lp2 - lp3; // soft mid-warm paper glide (~350-900Hz)
+        arr[i0 + k] += warmBrush * env * 0.95;
       }
     }
-    return this.normalize(arr, 0.72);
+    return this.normalize(arr, 0.34);
   },
 
+  // Warm dreamy felt-harp chord for revealing a card
   buildFlip(reversed) {
-    const arr = new Float32Array(Math.floor(this.SR * 1.25));
+    const arr = new Float32Array(Math.floor(this.SR * 1.35));
     const notes = reversed
-      ? [440.0, 523.25, 659.25, 783.99, 622.25]  // Mystical minor shimmer
-      : [523.25, 659.25, 783.99, 987.77, 1046.5]; // Warm radiant Cmaj7 harp
-    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.065, 0.95, 0.55, "harp"));
-    return this.normalize(arr, 0.78);
+      ? [220.00, 261.63, 329.63, 392.00] // Soft Am7 (mysterious yet soothing)
+      : [261.63, 329.63, 392.00, 493.88]; // Warm Cmaj7 (gentle glowing warmth)
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.075, 1.05, 0.55 - idx * 0.05, "soft"));
+    return this.normalize(arr, 0.42);
   },
 
+  // Serene concluding harp bloom when all cards are revealed
   buildComplete() {
-    const arr = new Float32Array(Math.floor(this.SR * 1.9));
-    const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.5];
-    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.095, 1.15, 0.5, "harp"));
-    return this.normalize(arr, 0.80);
+    const arr = new Float32Array(Math.floor(this.SR * 2.1));
+    const notes = [261.63, 329.63, 392.00, 440.00, 523.25, 659.25];
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.11, 1.35, 0.48 - idx * 0.03, "soft"));
+    return this.normalize(arr, 0.44);
   },
 
+  // Kept untouched as requested — dreamy 16s Am9 -> Fmaj7 -> Cmaj9 -> Em7 ambient BGM
   buildBGM() {
-    // 16-second seamless celestial harp & warm pad ambient loop
     const sr = this.SR;
     const totalSec = 16.0;
     const arr = new Float32Array(Math.floor(sr * totalSec));
@@ -1508,7 +1534,6 @@ const Sound = {
       ch.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.24 : 0.16, "pad"));
       ch.arp.forEach((f, s) => this.addNote(arr, f, t0 + s * 0.5, 1.55, 0.15, "harp"));
     });
-    // Smooth 40ms edge fade for click-free loop seam
     const fade = Math.floor(sr * 0.04);
     for (let i = 0; i < fade; i++) {
       const k = i / fade;
@@ -1523,8 +1548,8 @@ const Sound = {
     this.ready = true;
     this.setPlaybackSession();
 
-    const makePool = (key, samples, count = 2, vol = 0.9) => {
-      this.sfxBuffers[key] = samples;
+    const makePool = (key, samples, count = 2, vol = 0.42) => {
+      this.sfxBuffers[key] = { samples, vol };
       const url = this.encodeWavUrl(samples);
       this.sfxPools[key] = {
         idx: 0,
@@ -1537,12 +1562,13 @@ const Sound = {
       };
     };
 
-    makePool("tap", this.buildTap(), 2, 0.72);
-    makePool("pick", this.buildPick(), 3, 0.88);
-    makePool("shuffle", this.buildShuffle(), 1, 0.88);
-    makePool("flipUp", this.buildFlip(false), 3, 0.92);
-    makePool("flipRev", this.buildFlip(true), 3, 0.92);
-    makePool("complete", this.buildComplete(), 1, 0.95);
+    // Carefully balanced volumes so every interaction blends gently with the BGM
+    makePool("tap", this.buildTap(), 3, 0.34);
+    makePool("pick", this.buildPick(), 3, 0.44);
+    makePool("shuffle", this.buildShuffle(), 1, 0.42);
+    makePool("flipUp", this.buildFlip(false), 3, 0.48);
+    makePool("flipRev", this.buildFlip(true), 3, 0.48);
+    makePool("complete", this.buildComplete(), 1, 0.50);
 
     const bgmUrl = this.encodeWavUrl(this.buildBGM());
     const bgm = new Audio(bgmUrl);
@@ -1583,17 +1609,17 @@ const Sound = {
     }
   },
 
-  playBufferWebAudio(key, gainVal = 0.85) {
+  playBufferWebAudio(key) {
     const ctx = this.ensureWebAudio();
-    const samples = this.sfxBuffers[key];
-    if (!ctx || !samples) return false;
+    const item = this.sfxBuffers[key];
+    if (!ctx || !item) return false;
     try {
-      const ab = ctx.createBuffer(1, samples.length, this.SR);
-      ab.getChannelData(0).set(samples);
+      const ab = ctx.createBuffer(1, item.samples.length, this.SR);
+      ab.getChannelData(0).set(item.samples);
       const src = ctx.createBufferSource();
       src.buffer = ab;
       const g = ctx.createGain();
-      g.gain.value = gainVal;
+      g.gain.value = item.vol;
       src.connect(g);
       g.connect(ctx.destination);
       src.start(0);
@@ -1607,8 +1633,7 @@ const Sound = {
     if (!prefs.sound) return;
     this.init();
     this.setPlaybackSession();
-    // For timer-triggered chimes (flipAll / complete), Web Audio avoids iOS gesture restriction
-    if (fromTimer && this.playBufferWebAudio(key, 0.9)) return;
+    if (fromTimer && this.playBufferWebAudio(key)) return;
 
     const pool = this.sfxPools[key];
     if (pool && pool.els.length) {
@@ -1617,11 +1642,11 @@ const Sound = {
       try {
         a.currentTime = 0;
         const p = a.play();
-        if (p && p.catch) p.catch(() => this.playBufferWebAudio(key, 0.9));
+        if (p && p.catch) p.catch(() => this.playBufferWebAudio(key));
         return;
       } catch (e) {}
     }
-    this.playBufferWebAudio(key, 0.9);
+    this.playBufferWebAudio(key);
   },
 
   tap() { this.playSFX("tap"); },
