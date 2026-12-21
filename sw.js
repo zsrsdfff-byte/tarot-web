@@ -1,4 +1,4 @@
-const CACHE_NAME = 'starlight-tarot-v10';
+const CACHE_NAME = 'starlight-tarot-v11';
 const ASSETS = [
   './',
   './index.html',
