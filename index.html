@@ -1117,6 +1117,158 @@ main {
   cursor: pointer;
 }
 
+
+/* v2.4 Card Design Live Preview & BGM Selector */
+.design-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 10px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(42, 50, 92, 0.45), rgba(8, 12, 26, 0.72));
+  border: 1px solid rgba(228, 193, 113, 0.16);
+}
+.preview-mini-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.preview-mini-card {
+  width: 66px;
+  height: 111px;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+.preview-mini-label {
+  font-size: 10.5px;
+  color: var(--text-sub);
+}
+.sub-label {
+  font-size: 12px;
+  color: var(--gold);
+  margin: 10px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sub-label small {
+  color: var(--text-sub);
+  font-size: 11px;
+}
+.bgm-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.2);
+  background: rgba(10, 14, 30, 0.78);
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bgm-chip.active {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(228, 193, 113, 0.25);
+  background: rgba(34, 42, 74, 0.92);
+  color: var(--gold-bright);
+}
+.bgm-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(228, 193, 113, 0.3);
+  background: rgba(20, 28, 52, 0.85);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.bgm-pill-mini:active { transform: scale(0.95); }
+
+/* BGM Modal */
+.bgm-modal {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(175deg, #131a34, #0a0f20);
+  border: 1px solid rgba(228, 193, 113, 0.35);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+.bgm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.bgm-option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  background: rgba(12, 18, 36, 0.8);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bgm-option-item.active {
+  border-color: var(--gold-bright);
+  background: rgba(40, 48, 86, 0.9);
+}
+.bgm-option-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+.bgm-option-desc {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+/* 3-button bottom bar responsive tuning */
+.bottom-bar-inner.triple {
+  gap: 7px;
+}
+.bottom-bar-inner.triple .btn-secondary {
+  padding: 11px 10px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.bottom-bar-inner.triple .btn-copy-brief {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.55);
+  background: rgba(34, 42, 76, 0.92);
+  color: var(--gold-bright);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s;
+}
+.bottom-bar-inner.triple .btn-copy-brief:active { transform: scale(0.96); }
+.bottom-bar-inner.triple .btn-primary {
+  flex: 1.08;
+  padding: 11px 8px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1156,7 +1308,7 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v2.3 精修版</span>
+      <span>彩绘典藏 · 78张全库 · v2.4 进阶版</span>
     </div>
   </div>
   <div class="header-actions">
@@ -1196,10 +1348,37 @@ main {
 
     <div class="panel">
       <div class="section-title">
-        <span>✦ 牌背主题</span>
-        <small>实时切换并自动保存</small>
+        <span>✦ 卡牌设计</span>
+        <small>9款图腾牌背 · 3款牌面风格</small>
+      </div>
+      <div class="design-preview-bar">
+        <div class="preview-mini-wrap">
+          <div class="preview-mini-card" id="previewBackCard"></div>
+          <span class="preview-mini-label" id="previewBackName">午夜星穹</span>
+        </div>
+        <div class="preview-mini-wrap">
+          <div class="preview-mini-card" id="previewFrontCard"></div>
+          <span class="preview-mini-label" id="previewFrontName">彩绘琉璃</span>
+        </div>
+      </div>
+      <div class="sub-label">
+        <span>牌背图腾</span>
+        <small>左右滑动查看更多</small>
       </div>
       <div class="theme-row" id="themeRow"></div>
+      <div class="sub-label" style="margin-top:12px;">
+        <span>牌面艺术风格</span>
+        <small>实时应用于全部 78 张牌</small>
+      </div>
+      <div class="theme-row" id="frontStyleRow"></div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">
+        <span>✦ 背景音乐</span>
+        <small id="bgmCurrentHint">星穹竖琴</small>
+      </div>
+      <div class="theme-row" id="bgmRow"></div>
     </div>
 
     <div class="panel">
@@ -1256,9 +1435,12 @@ main {
   <section id="viewReading" class="view">
     <div class="reading-meta">
       <div class="reading-title" id="readingTitle">时间之流</div>
-      <div class="segmented layout-toggle" id="celticToggle">
-        <button class="seg-btn active" data-val="grid">网格平铺</button>
-        <button class="seg-btn" data-val="classic">经典十字</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button class="bgm-pill-mini" id="btnReadingBgm" title="切换背景音乐">🎵 <span id="readingBgmName">星穹竖琴</span> ▾</button>
+        <div class="segmented layout-toggle" id="celticToggle">
+          <button class="seg-btn active" data-val="grid">网格平铺</button>
+          <button class="seg-btn" data-val="classic">经典十字</button>
+        </div>
       </div>
       <div class="reading-question" id="readingQuestion" style="display:none;"></div>
     </div>
@@ -1322,6 +1504,17 @@ main {
   </div>
 </div>
 
+<!-- BGM Picker Modal -->
+<div class="modal-backdrop" id="bgmModalBackdrop">
+  <div class="bgm-modal">
+    <div class="modal-top-bar" style="margin-bottom:6px;">
+      <span class="modal-slot-label">✦ 选择背景音乐</span>
+      <button class="modal-close" id="bgmModalCloseBtn">×</button>
+    </div>
+    <div class="bgm-list" id="bgmModalList"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1367,12 +1560,30 @@ const SPREADS = [
 ];
 
 const BACK_THEMES = {
-  midnight: { name: "午夜星穹", bg1: "#182348", bg2: "#080c1c", accent: "#e8c470", accent2: "#fff0be", swatch: "linear-gradient(135deg,#1d2b5b,#080c1c)" },
-  crimson:  { name: "绯红圣殿", bg1: "#4d1224", bg2: "#1c060d", accent: "#f0c97a", accent2: "#ffe9b8", swatch: "linear-gradient(135deg,#6b1931,#1c060d)" },
-  emerald:  { name: "翡翠秘境", bg1: "#0f3d35", bg2: "#061b18", accent: "#e4c478", accent2: "#fcf0c2", swatch: "linear-gradient(135deg,#135247,#061b18)" },
-  violet:   { name: "紫罗兰月影", bg1: "#341c58", bg2: "#130a24", accent: "#e5c2ff", accent2: "#ffe7a8", swatch: "linear-gradient(135deg,#472578,#130a24)" },
-  ivory:    { name: "象牙晨曦", bg1: "#efe6d2", bg2: "#d6c5a3", accent: "#8c6323", accent2: "#5e3e12", swatch: "linear-gradient(135deg,#f5ecda,#cbb48a)" }
+  midnight: { name: "午夜星穹", motif: "star",     bg1: "#182348", bg2: "#080c1c", accent: "#e8c470", accent2: "#fff0be", swatch: "linear-gradient(135deg,#1d2b5b,#080c1c)" },
+  crimson:  { name: "绯红圣殿", motif: "sun",      bg1: "#4d1224", bg2: "#1c060d", accent: "#f0c97a", accent2: "#ffe9b8", swatch: "linear-gradient(135deg,#6b1931,#1c060d)" },
+  emerald:  { name: "翡翠秘境", motif: "botanic",  bg1: "#0f3d35", bg2: "#061b18", accent: "#e4c478", accent2: "#fcf0c2", swatch: "linear-gradient(135deg,#135247,#061b18)" },
+  violet:   { name: "紫罗兰月影", motif: "moon",   bg1: "#341c58", bg2: "#130a24", accent: "#e5c2ff", accent2: "#ffe7a8", swatch: "linear-gradient(135deg,#472578,#130a24)" },
+  ivory:    { name: "象牙晨曦", motif: "sundial",  bg1: "#efe6d2", bg2: "#d6c5a3", accent: "#8c6323", accent2: "#5e3e12", swatch: "linear-gradient(135deg,#f5ecda,#cbb48a)" },
+  abyss:    { name: "深海秘蓝", motif: "compass",  bg1: "#0e344c", bg2: "#051422", accent: "#8be0f5", accent2: "#e8fbff", swatch: "linear-gradient(135deg,#135070,#051422)" },
+  obsidian: { name: "流金曜黑", motif: "hexagram", bg1: "#1c1c21", bg2: "#09090b", accent: "#d8b463", accent2: "#fff0be", swatch: "linear-gradient(135deg,#2a2826,#09090b)" },
+  sakura:   { name: "樱落雾粉", motif: "sakura",   bg1: "#4a233d", bg2: "#1d0d1a", accent: "#f7bfd8", accent2: "#fff0f6", swatch: "linear-gradient(135deg,#73365e,#1d0d1a)" },
+  dunhuang: { name: "敦煌赤金", motif: "lotus",    bg1: "#6b2318", bg2: "#172b3a", accent: "#f2c36b", accent2: "#6ed2c4", swatch: "linear-gradient(135deg,#993524,#1a4859)" }
 };
+
+const FRONT_STYLES = {
+  stained:  { name: "彩绘琉璃", desc: "绚丽新艺术彩绘玻璃", swatch: "linear-gradient(135deg,#2e86ab,#f5b041)" },
+  goldnoir: { name: "鎏金暗夜", desc: "极简曜石黑金典藏", swatch: "linear-gradient(135deg,#17181f,#d8b463)" },
+  vintage:  { name: "羊皮卷复古", desc: "温润古籍典雅手绘", swatch: "linear-gradient(135deg,#dfd0b0,#8c5a2b)" }
+};
+
+const BGM_TRACKS = [
+  { id: "starlight", name: "星穹竖琴", desc: "空灵竖琴琶音与星夜暖底（经典）", icon: "✨" },
+  { id: "moonpiano", name: "月影钢琴", desc: "深夜毛毡钢琴与爵士和弦慢板", icon: "🎹" },
+  { id: "strings",   name: "林间弦语", desc: "舒缓绵长的室内乐弦乐呼吸感", icon: "🎻" },
+  { id: "bowls",     name: "水晶颂钵", desc: "禅意疗愈颂钵泛音，适合静心", icon: "🔔" },
+  { id: "tide",      name: "海潮夜曲", desc: "微凉安定的深夜电钢与暖流铺底", icon: "🌊" }
+];
 
 // =========================================================
 // 2. STATE & PERSISTENCE
@@ -1382,7 +1593,9 @@ const LS_HISTORY = "starlight_tarot_history_v2";
 
 let prefs = {
   theme: "midnight",
+  frontStyle: "stained",
   bgm: true,
+  bgmTrack: "starlight",
   sound: true,
   haptic: true,
   deckMode: "full",
@@ -1444,6 +1657,8 @@ const Sound = {
   compressor: null,
   bgmAudio: null,
   bgmStarted: false,
+  bgmCache: {},
+  activeBgmId: null,
   sfxPools: {},
   sfxSamples: {},
   sfxAudioBuffers: {},
@@ -1487,27 +1702,34 @@ const Sound = {
     const i0 = Math.max(0, Math.floor(startSec * sr));
     const n = Math.floor(durSec * sr);
     const i1 = Math.min(arr.length, i0 + n);
-    const attSec = kind === "pad" ? 0.55 : kind === "soft" ? 0.018 : kind === "crystal" ? 0.006 : 0.008;
+    const attSec = (kind === "pad" || kind === "string") ? 0.55
+      : kind === "bowl" ? 0.18
+      : kind === "piano" ? 0.015
+      : kind === "soft" ? 0.018
+      : kind === "crystal" ? 0.006 : 0.008;
     const att = Math.max(1, Math.floor(attSec * sr));
-    const tailFade = Math.max(1, Math.floor(0.025 * sr));
+    const tailFade = Math.max(1, Math.floor(0.03 * sr));
 
     for (let i = i0; i < i1; i++) {
       const k = i - i0;
       const t = k / sr;
       let env;
-      if (kind === "pad") {
-        const relStart = n - Math.floor(0.75 * sr);
+      if (kind === "pad" || kind === "string") {
+        const relStart = n - Math.floor(0.82 * sr);
         if (k < att) env = 0.5 - 0.5 * Math.cos(Math.PI * (k / att));
         else if (k > relStart) env = Math.max(0, (n - k) / Math.max(1, n - relStart));
         else env = 1;
-        env *= (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.35 * t));
+        env *= kind === "string"
+          ? (0.88 + 0.12 * Math.sin(2 * Math.PI * 0.45 * t))
+          : (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.35 * t));
+      } else if (kind === "bowl") {
+        env = k < att ? (0.5 - 0.5 * Math.cos(Math.PI * (k / att))) : Math.exp(-(t - attSec) * 0.65);
+        env *= (0.82 + 0.18 * Math.sin(2 * Math.PI * 1.15 * t));
+        const rem = (i1 - 1) - i;
+        if (rem < tailFade) env *= (rem / tailFade);
       } else {
-        const decayRate = kind === "crystal" ? 24.0 : kind === "soft" ? 4.4 : 3.2;
-        if (k < att) {
-          env = 0.5 - 0.5 * Math.cos(Math.PI * (k / att));
-        } else {
-          env = Math.exp(-(t - attSec) * decayRate);
-        }
+        const decayRate = kind === "crystal" ? 24.0 : kind === "soft" ? 4.4 : kind === "piano" ? 1.45 : 3.2;
+        env = k < att ? (0.5 - 0.5 * Math.cos(Math.PI * (k / att))) : Math.exp(-(t - attSec) * decayRate);
         const rem = (i1 - 1) - i;
         if (rem < tailFade) env *= (rem / tailFade);
       }
@@ -1516,8 +1738,15 @@ const Sound = {
       let wave;
       if (kind === "pad") {
         wave = 0.68 * Math.sin(w) + 0.22 * Math.sin(w * 2) + 0.10 * Math.sin(w * 1.004);
+      } else if (kind === "string") {
+        const vib = 0.0022 * Math.sin(2 * Math.PI * 4.6 * t);
+        const wv = w * (1 + vib);
+        wave = 0.50 * Math.sin(wv) + 0.26 * Math.sin(wv * 2) + 0.14 * Math.sin(w * 1.003) + 0.07 * Math.sin(w * 0.997) + 0.03 * Math.sin(wv * 3);
+      } else if (kind === "bowl") {
+        wave = 0.78 * Math.sin(w) + 0.15 * Math.sin(w * 2.002) * Math.exp(-t * 0.9) + 0.07 * Math.sin(w * 2.756) * Math.exp(-t * 1.4);
+      } else if (kind === "piano") {
+        wave = 0.72 * Math.sin(w) + 0.20 * Math.sin(w * 2) * Math.exp(-t * 1.2) + 0.06 * Math.sin(w * 3) * Math.exp(-t * 3.5) + 0.02 * Math.sin(w * 4) * Math.exp(-t * 6.0);
       } else if (kind === "crystal") {
-        // Clear silky crystal-wood touch — sits cleanly above BGM without any harshness
         wave = 0.78 * Math.sin(w) + 0.18 * Math.sin(w * 2) * Math.exp(-t * 14) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 28);
       } else if (kind === "soft") {
         wave = 0.78 * Math.sin(w) + 0.18 * Math.sin(w * 2) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 10);
@@ -1528,7 +1757,15 @@ const Sound = {
     }
   },
 
-  normalize(arr, targetPeak = 0.36) {
+  normalize(arr, targetPeak = 0.36, edgeFadeSec = 0) {
+    if (edgeFadeSec > 0) {
+      const fade = Math.floor(this.SR * edgeFadeSec);
+      for (let i = 0; i < fade && i < arr.length; i++) {
+        const k = i / fade;
+        arr[i] *= k;
+        arr[arr.length - 1 - i] *= k;
+      }
+    }
     let peak = 0;
     for (let i = 0; i < arr.length; i++) {
       const a = Math.abs(arr[i]);
@@ -1541,23 +1778,21 @@ const Sound = {
     return arr;
   },
 
-  // Crisp yet silky D5+A5 crystal-wood droplet (clearly audible over BGM, never startling)
+  // --- Crisp & Soothing SFX (unchanged from approved v2.3) ---
   buildTap() {
     const arr = new Float32Array(Math.floor(this.SR * 0.16));
-    this.addNote(arr, 587.33, 0.0, 0.14, 0.80, "crystal");   // D5
-    this.addNote(arr, 880.00, 0.012, 0.11, 0.30, "crystal"); // A5 gentle shimmer
+    this.addNote(arr, 587.33, 0.0, 0.14, 0.80, "crystal");
+    this.addNote(arr, 880.00, 0.012, 0.11, 0.30, "crystal");
     return this.normalize(arr, 0.36);
   },
 
-  // Clear warm kalimba pluck for picking a card
   buildPick() {
     const arr = new Float32Array(Math.floor(this.SR * 0.52));
-    this.addNote(arr, 523.25, 0.00, 0.44, 0.72, "soft"); // C5
-    this.addNote(arr, 659.25, 0.055, 0.42, 0.55, "soft"); // E5
+    this.addNote(arr, 523.25, 0.00, 0.44, 0.72, "soft");
+    this.addNote(arr, 659.25, 0.055, 0.42, 0.55, "soft");
     return this.normalize(arr, 0.40);
   },
 
-  // 100% noise-free harp breeze for shuffling
   buildShuffle() {
     const arr = new Float32Array(Math.floor(this.SR * 1.45));
     const notes = [392.0, 440.0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.0];
@@ -1565,17 +1800,15 @@ const Sound = {
     return this.normalize(arr, 0.36);
   },
 
-  // Luminous mid-high felt-harp chord for revealing a card
   buildFlip(reversed) {
     const arr = new Float32Array(Math.floor(this.SR * 1.32));
     const notes = reversed
-      ? [329.63, 392.00, 493.88, 659.25] // Serene Em7
-      : [392.00, 493.88, 587.33, 783.99]; // Radiant Gmaj7
+      ? [329.63, 392.00, 493.88, 659.25]
+      : [392.00, 493.88, 587.33, 783.99];
     notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.075, 1.0, 0.55 - idx * 0.04, "soft"));
     return this.normalize(arr, 0.42);
   },
 
-  // Serene concluding harp bloom when all cards are revealed
   buildComplete() {
     const arr = new Float32Array(Math.floor(this.SR * 2.0));
     const notes = [392.00, 440.00, 523.25, 659.25, 783.99, 1046.5];
@@ -1583,12 +1816,72 @@ const Sound = {
     return this.normalize(arr, 0.44);
   },
 
-  // Original celestial BGM with gentle volume baked directly into PCM (0.22 peak)
-  // so iOS (which ignores HTMLAudio.volume) and Android play at the EXACT same cozy level!
-  buildBGM() {
+  // --- 5 Selectable Ambient BGM Tracks (Lazy-generated & cached) ---
+  buildBGMTrack(trackId) {
     const sr = this.SR;
-    const totalSec = 16.0;
-    const arr = new Float32Array(Math.floor(sr * totalSec));
+    const arr = new Float32Array(Math.floor(sr * 16.0));
+
+    if (trackId === "moonpiano") {
+      // Track 2: Moonlit Felt Piano (Dm9 -> G13 -> Cmaj9 -> A7sus4)
+      const prog = [
+        { pad: [73.42, 220.0], ch: [146.83, 220.0, 261.63, 329.63], mel: [[0.0, 349.23], [0.85, 440.0], [1.75, 523.25], [2.85, 493.88], [3.4, 440.0]] },
+        { pad: [98.0,  246.94], ch: [98.0,   196.0, 246.94, 329.63], mel: [[0.0, 293.66], [0.95, 392.0], [1.95, 493.88], [3.05, 440.0]] },
+        { pad: [65.41, 196.0], ch: [130.81, 196.0, 246.94, 293.66], mel: [[0.0, 329.63], [0.85, 392.0], [1.65, 493.88], [2.65, 587.33], [3.35, 523.25]] },
+        { pad: [55.0,  164.81], ch: [110.0,  164.81, 220.0, 293.66], mel: [[0.0, 329.63], [1.05, 293.66], [2.25, 261.63], [3.15, 293.66]] }
+      ];
+      prog.forEach((p, b) => {
+        const t0 = b * 4.0;
+        p.pad.forEach(f => this.addNote(arr, f, t0, 4.15, 0.13, "pad"));
+        p.ch.forEach((f, j) => this.addNote(arr, f, t0 + j * 0.045, 3.7, j === 0 ? 0.24 : 0.16, "piano"));
+        p.mel.forEach(([dt, f]) => this.addNote(arr, f, t0 + dt, 2.3, 0.21, "piano"));
+      });
+      return this.normalize(arr, 0.24, 0.05);
+    }
+
+    if (trackId === "strings") {
+      // Track 3: Forest Chamber Strings (Em9 -> Cmaj7 -> Gmaj9 -> D6/9)
+      const chords = [
+        [82.41, 164.81, 246.94, 293.66, 369.99],
+        [65.41, 130.81, 196.00, 246.94, 329.63],
+        [98.00, 196.00, 246.94, 293.66, 369.99],
+        [73.42, 146.83, 220.00, 246.94, 329.63]
+      ];
+      chords.forEach((notes, b) => {
+        const t0 = b * 4.0;
+        notes.forEach((f, j) => this.addNote(arr, f, t0, 4.3, j === 0 ? 0.24 : j < 3 ? 0.16 : 0.12, "string"));
+      });
+      return this.normalize(arr, 0.21, 0.06);
+    }
+
+    if (trackId === "bowls") {
+      // Track 4: Crystal Singing Bowls (Meditative Resonance)
+      const hits = [
+        [0.0, 220.00, 6.2, 0.34], [1.5, 329.63, 5.5, 0.22],
+        [4.0, 174.61, 6.2, 0.34], [5.8, 261.63, 5.2, 0.22],
+        [8.0, 196.00, 6.2, 0.34], [9.6, 293.66, 5.4, 0.22],
+        [12.0, 164.81, 5.8, 0.32], [13.4, 246.94, 4.4, 0.20]
+      ];
+      hits.forEach(([st, f, dur, amp]) => this.addNote(arr, f, st, dur, amp, "bowl"));
+      return this.normalize(arr, 0.21, 0.06);
+    }
+
+    if (trackId === "tide") {
+      // Track 5: Midnight Tide (Cool nocturnal ambient chords + drifting Rhodes chimes)
+      const prog = [
+        { pad: [87.31, 174.61, 220.0, 261.63, 329.63], chimes: [523.25, 440.0, 392.0, 440.0] },
+        { pad: [82.41, 164.81, 196.0, 246.94, 293.66], chimes: [493.88, 392.0, 329.63, 392.0] },
+        { pad: [73.42, 146.83, 174.61, 220.0, 261.63], chimes: [440.0, 349.23, 329.63, 349.23] },
+        { pad: [65.41, 130.81, 196.0, 246.94, 329.63], chimes: [392.0, 329.63, 293.66, 329.63] }
+      ];
+      prog.forEach((p, b) => {
+        const t0 = b * 4.0;
+        p.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.20 : 0.13, "pad"));
+        p.chimes.forEach((f, s) => this.addNote(arr, f, t0 + 0.4 + s * 0.9, 1.85, 0.13, "piano"));
+      });
+      return this.normalize(arr, 0.22, 0.06);
+    }
+
+    // Track 1 (Default): Starlight Harp (Classic original)
     const chords = [
       { pad: [110.0, 164.81, 261.63, 329.63], arp: [329.63, 440.0, 493.88, 523.25, 659.25, 523.25, 493.88, 440.0] },
       { pad: [87.31, 130.81, 220.0,  329.63], arp: [349.23, 440.0, 523.25, 659.25, 880.0,  659.25, 523.25, 440.0] },
@@ -1600,13 +1893,15 @@ const Sound = {
       ch.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.24 : 0.16, "pad"));
       ch.arp.forEach((f, s) => this.addNote(arr, f, t0 + s * 0.5, 1.55, 0.15, "harp"));
     });
-    const fade = Math.floor(sr * 0.04);
-    for (let i = 0; i < fade; i++) {
-      const k = i / fade;
-      arr[i] *= k;
-      arr[arr.length - 1 - i] *= k;
+    return this.normalize(arr, 0.22, 0.04);
+  },
+
+  getBgmUrl(trackId) {
+    const id = BGM_TRACKS.some(t => t.id === trackId) ? trackId : "starlight";
+    if (!this.bgmCache[id]) {
+      this.bgmCache[id] = this.encodeWavUrl(this.buildBGMTrack(id));
     }
-    return this.normalize(arr, 0.22);
+    return this.bgmCache[id];
   },
 
   init() {
@@ -1635,12 +1930,31 @@ const Sound = {
     makePool("flipRev", this.buildFlip(true), 2, 0.95);
     makePool("complete", this.buildComplete(), 1, 0.95);
 
-    const bgmUrl = this.encodeWavUrl(this.buildBGM());
-    const bgm = new Audio(bgmUrl);
+    const bgm = new Audio();
     bgm.loop = true;
     bgm.preload = "auto";
-    bgm.volume = 1.0; // Volume already calibrated cleanly in PCM (0.22 peak)
+    bgm.volume = 1.0;
     this.bgmAudio = bgm;
+    this.loadBgmTrack(prefs.bgmTrack || "starlight", false);
+  },
+
+  loadBgmTrack(trackId, autoPlay = false) {
+    this.init();
+    const id = BGM_TRACKS.some(t => t.id === trackId) ? trackId : "starlight";
+    if (this.activeBgmId !== id) {
+      const wasPlaying = this.bgmAudio && !this.bgmAudio.paused;
+      if (this.bgmAudio) this.bgmAudio.pause();
+      this.bgmAudio.src = this.getBgmUrl(id);
+      this.bgmAudio.currentTime = 0;
+      this.activeBgmId = id;
+      if (autoPlay || (prefs.bgm && wasPlaying)) {
+        this.setPlaybackSession();
+        this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+      }
+    } else if (autoPlay && prefs.bgm && this.bgmAudio.paused) {
+      this.setPlaybackSession();
+      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+    }
   },
 
   ensureWebAudio() {
@@ -1649,7 +1963,6 @@ const Sound = {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
         this.ctx = new AC();
-        // Gentle soft-limiter prevents clipping when tapping rapidly
         if (this.ctx.createDynamicsCompressor) {
           const comp = this.ctx.createDynamicsCompressor();
           comp.threshold.value = -10;
@@ -1680,7 +1993,7 @@ const Sound = {
     this.init();
     this.ensureWebAudio();
     if (prefs.bgm && this.bgmAudio && this.bgmAudio.paused) {
-      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+      this.loadBgmTrack(prefs.bgmTrack || "starlight", true);
     }
   },
 
@@ -1688,8 +2001,7 @@ const Sound = {
     this.init();
     if (!this.bgmAudio) return;
     if (prefs.bgm) {
-      this.setPlaybackSession();
-      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+      this.loadBgmTrack(prefs.bgmTrack || "starlight", true);
     } else {
       this.bgmAudio.pause();
     }
@@ -1729,8 +2041,6 @@ const Sound = {
     if (!prefs.sound) return;
     this.init();
     this.setPlaybackSession();
-    // Always route SFX through Web Audio mixer so it layers cleanly on top of BGM
-    // without ever pausing, ducking, or getting drowned out by the BGM stream
     if (this.playBufferWebAudio(key)) return;
     if (fromTimer) return;
 
@@ -1783,6 +2093,126 @@ let svgUidCounter = 0;
 function renderCardBackSVG(themeKey = prefs.theme) {
   const th = BACK_THEMES[themeKey] || BACK_THEMES.midnight;
   const uid = "bk" + (++svgUidCounter);
+  let centerArt = "";
+
+  switch (th.motif) {
+    case "sun": // Crimson Sanctuary: Baroque Solar Burst & Rose Diamonds
+      centerArt = `
+        <polygon points="100,46 154,168 100,290 46,168" fill="none" stroke="${th.accent}" stroke-width="1" opacity="0.55"/>
+        <circle cx="100" cy="168" r="54" fill="none" stroke="${th.accent}" stroke-width="1.4" opacity="0.85"/>
+        <g stroke="${th.accent}" stroke-width="1.3" opacity="0.82">
+          <line x1="100" y1="98" x2="100" y2="238"/><line x1="34" y1="168" x2="166" y2="168"/>
+          <line x1="53" y1="121" x2="147" y2="215"/><line x1="147" y1="121" x2="53" y2="215"/>
+        </g>
+        <circle cx="100" cy="168" r="28" fill="${th.bg2}" stroke="${th.accent2}" stroke-width="1.8"/>
+        <circle cx="100" cy="168" r="14" fill="${th.accent}" opacity="0.92"/>
+        <circle cx="100" cy="168" r="5" fill="${th.bg2}"/>
+        <polygon points="100,66 108,82 100,98 92,82" fill="${th.accent2}" opacity="0.9"/>
+        <polygon points="100,238 108,254 100,270 92,254" fill="${th.accent2}" opacity="0.9"/>`;
+      break;
+    case "botanic": // Emerald: Tree of Life / Botanical Laurel Vine
+      centerArt = `
+        <ellipse cx="100" cy="168" rx="58" ry="104" fill="none" stroke="${th.accent}" stroke-width="1.3" opacity="0.72"/>
+        <ellipse cx="100" cy="168" rx="48" ry="92" fill="none" stroke="${th.accent}" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.6"/>
+        <path d="M100,96 C82,124 82,212 100,240 C118,212 118,124 100,96 Z" fill="none" stroke="${th.accent2}" stroke-width="1.3" opacity="0.8"/>
+        <path d="M100,114 Q62,146 66,168 Q62,190 100,222 Q138,190 134,168 Q138,146 100,114 Z" fill="rgba(228,196,120,0.12)" stroke="${th.accent}" stroke-width="1.2"/>
+        <line x1="100" y1="86" x2="100" y2="250" stroke="${th.accent2}" stroke-width="1.4"/>
+        <circle cx="100" cy="168" r="10" fill="${th.accent2}"/>
+        <circle cx="100" cy="168" r="4.5" fill="${th.bg2}"/>
+        <circle cx="100" cy="76" r="4" fill="${th.accent2}"/><circle cx="100" cy="260" r="4" fill="${th.accent2}"/>`;
+      break;
+    case "moon": // Violet: Triple Moon Phases & Star Orbit
+      centerArt = `
+        <ellipse cx="100" cy="168" rx="64" ry="96" fill="none" stroke="${th.accent}" stroke-width="0.9" stroke-dasharray="2 4" opacity="0.6"/>
+        <circle cx="100" cy="168" r="24" fill="${th.accent2}" opacity="0.92"/>
+        <circle cx="100" cy="168" r="32" fill="none" stroke="${th.accent}" stroke-width="1.2" opacity="0.8"/>
+        <path d="M58,150 A22,22 0 1,0 58,186 A16,16 0 1,1 58,150 Z" fill="${th.accent}" opacity="0.95"/>
+        <path d="M142,150 A22,22 0 1,1 142,186 A16,16 0 1,0 142,150 Z" fill="${th.accent}" opacity="0.95"/>
+        <polygon points="100,72 104,88 120,92 104,96 100,112 96,96 80,92 96,88" fill="${th.accent2}"/>
+        <polygon points="100,224 104,240 120,244 104,248 100,264 96,248 80,244 96,240" fill="${th.accent2}"/>
+        <circle cx="48" cy="108" r="2.2" fill="${th.accent2}"/><circle cx="152" cy="108" r="2.2" fill="${th.accent2}"/>
+        <circle cx="48" cy="228" r="2.2" fill="${th.accent2}"/><circle cx="152" cy="228" r="2.2" fill="${th.accent2}"/>`;
+      break;
+    case "sundial": // Ivory Dawn: Classical Astrolabe Sundial
+      centerArt = `
+        <circle cx="100" cy="168" r="62" fill="none" stroke="${th.accent}" stroke-width="1.6"/>
+        <circle cx="100" cy="168" r="50" fill="none" stroke="${th.accent}" stroke-width="0.8"/>
+        <circle cx="100" cy="168" r="34" fill="none" stroke="${th.accent}" stroke-width="1.1" stroke-dasharray="5 3"/>
+        <rect x="64" y="132" width="72" height="72" fill="none" stroke="${th.accent}" stroke-width="1" transform="rotate(45 100 168)"/>
+        <rect x="64" y="132" width="72" height="72" fill="none" stroke="${th.accent}" stroke-width="0.9" opacity="0.65"/>
+        <circle cx="100" cy="168" r="10" fill="${th.accent}"/>
+        <circle cx="100" cy="168" r="4" fill="${th.bg1}"/>
+        <path d="M40,74 L160,74 M40,262 L160,262" stroke="${th.accent}" stroke-width="0.9" opacity="0.6"/>
+        <circle cx="100" cy="74" r="5" fill="${th.accent}"/><circle cx="100" cy="262" r="5" fill="${th.accent}"/>`;
+      break;
+    case "compass": // Abyssal Pearl: Nautical Star Compass & Ocean Waves
+      centerArt = `
+        <path d="M24,62 Q62,46 100,62 T176,62 M24,74 Q62,58 100,74 T176,74" fill="none" stroke="${th.accent}" stroke-width="1" opacity="0.55"/>
+        <path d="M24,262 Q62,278 100,262 T176,262 M24,274 Q62,290 100,274 T176,274" fill="none" stroke="${th.accent}" stroke-width="1" opacity="0.55"/>
+        <circle cx="100" cy="168" r="60" fill="none" stroke="${th.accent}" stroke-width="1.4"/>
+        <circle cx="100" cy="168" r="44" fill="none" stroke="${th.accent}" stroke-width="0.8" stroke-dasharray="2 4"/>
+        <polygon points="100,100 112,154 164,168 112,182 100,236 88,182 36,168 88,154" fill="${th.accent}" opacity="0.88"/>
+        <polygon points="100,126 108,160 142,168 108,176 100,210 92,176 58,168 92,160" fill="${th.accent2}"/>
+        <circle cx="100" cy="168" r="11" fill="${th.bg2}" stroke="${th.accent2}" stroke-width="2"/>
+        <circle cx="100" cy="168" r="4.5" fill="${th.accent2}"/>`;
+      break;
+    case "hexagram": // Obsidian Gold: Minimalist Alchemy Hexagram
+      centerArt = `
+        <circle cx="100" cy="168" r="62" fill="none" stroke="${th.accent}" stroke-width="1.2" opacity="0.85"/>
+        <circle cx="100" cy="168" r="56" fill="none" stroke="${th.accent}" stroke-width="0.6" opacity="0.5"/>
+        <polygon points="100,108 152,198 48,198" fill="none" stroke="${th.accent2}" stroke-width="1.6"/>
+        <polygon points="100,228 152,138 48,138" fill="none" stroke="${th.accent}" stroke-width="1.6"/>
+        <circle cx="100" cy="168" r="18" fill="none" stroke="${th.accent2}" stroke-width="1.1"/>
+        <circle cx="100" cy="168" r="4" fill="${th.accent2}"/>
+        <line x1="100" y1="36" x2="100" y2="88" stroke="${th.accent}" stroke-width="1" opacity="0.7"/>
+        <line x1="100" y1="248" x2="100" y2="300" stroke="${th.accent}" stroke-width="1" opacity="0.7"/>
+        <circle cx="100" cy="62" r="4.5" fill="none" stroke="${th.accent2}" stroke-width="1.2"/>
+        <circle cx="100" cy="274" r="4.5" fill="none" stroke="${th.accent2}" stroke-width="1.2"/>`;
+      break;
+    case "sakura": // Sakura Mist: 6-Petal Blossom Ring & Silver Crescent
+      centerArt = `
+        <circle cx="100" cy="168" r="58" fill="none" stroke="${th.accent}" stroke-width="1.1" stroke-dasharray="3 4" opacity="0.75"/>
+        <g transform="translate(100,168)" fill="rgba(247,191,216,0.22)" stroke="${th.accent2}" stroke-width="1.2">
+          <ellipse cx="0" cy="-30" rx="13" ry="24"/><ellipse cx="0" cy="-30" rx="13" ry="24" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-30" rx="13" ry="24" transform="rotate(120)"/><ellipse cx="0" cy="-30" rx="13" ry="24" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-30" rx="13" ry="24" transform="rotate(240)"/><ellipse cx="0" cy="-30" rx="13" ry="24" transform="rotate(300)"/>
+        </g>
+        <circle cx="100" cy="168" r="12" fill="${th.accent2}" opacity="0.95"/>
+        <circle cx="100" cy="168" r="5" fill="${th.bg1}"/>
+        <path d="M88,74 A14,14 0 1,0 112,74 A11,11 0 1,1 88,74 Z" fill="${th.accent2}"/>
+        <path d="M88,262 A14,14 0 1,1 112,262 A11,11 0 1,0 88,262 Z" fill="${th.accent2}"/>`;
+      break;
+    case "lotus": // Dunhuang Vermilion: Caisson Mandala Lotus
+      centerArt = `
+        <rect x="44" y="112" width="112" height="112" fill="none" stroke="${th.accent}" stroke-width="1.2" transform="rotate(45 100 168)" opacity="0.85"/>
+        <rect x="48" y="116" width="104" height="104" fill="none" stroke="${th.accent2}" stroke-width="1" opacity="0.75"/>
+        <circle cx="100" cy="168" r="52" fill="rgba(23,43,58,0.65)" stroke="${th.accent}" stroke-width="1.5"/>
+        <g transform="translate(100,168)" fill="rgba(242,195,107,0.22)" stroke="${th.accent}" stroke-width="1.2">
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(45)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(90)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(135)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(180)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(225)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(270)"/>
+          <path d="M0,-44 Q14,-22 0,0 Q-14,-22 0,-44 Z" transform="rotate(315)"/>
+        </g>
+        <circle cx="100" cy="168" r="12" fill="${th.accent2}" stroke="${th.accent}" stroke-width="1.8"/>
+        <circle cx="100" cy="168" r="5" fill="${th.bg1}"/>
+        <path d="M68,62 Q100,42 132,62 Q100,72 68,62 Z" fill="${th.accent2}" opacity="0.85"/>
+        <path d="M68,274 Q100,294 132,274 Q100,264 68,274 Z" fill="${th.accent2}" opacity="0.85"/>`;
+      break;
+    default: // Midnight Starlight (Classic 8-point Star + Crescents)
+      centerArt = `
+        <circle cx="100" cy="168" r="58" fill="none" stroke="${th.accent}" stroke-width="1.3" opacity="0.78"/>
+        <circle cx="100" cy="168" r="50" fill="none" stroke="${th.accent}" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.65"/>
+        <polygon points="100,118 111,154 148,168 111,182 100,218 89,182 52,168 89,154" fill="${th.accent}" opacity="0.9"/>
+        <polygon points="100,134 107,158 130,168 107,178 100,202 93,178 70,168 93,158" fill="${th.accent2}" opacity="0.95"/>
+        <circle cx="100" cy="168" r="7" fill="${th.bg2}" stroke="${th.accent2}" stroke-width="1.5"/>
+        <path d="M88,78 A14,14 0 1,0 112,78 A11,11 0 1,1 88,78 Z" fill="${th.accent2}" opacity="0.9"/>
+        <path d="M88,258 A14,14 0 1,1 112,258 A11,11 0 1,0 88,258 Z" fill="${th.accent2}" opacity="0.9"/>`;
+  }
+
   return `
   <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -1795,19 +2225,11 @@ function renderCardBackSVG(themeKey = prefs.theme) {
     <rect x="8" y="8" width="184" height="320" rx="10" fill="none" stroke="${th.accent}" stroke-width="1.6" opacity="0.88"/>
     <rect x="15" y="15" width="170" height="306" rx="7" fill="none" stroke="${th.accent}" stroke-width="0.8" opacity="0.5"/>
     <path d="M15,44 Q44,44 44,15 M185,44 Q156,44 156,15 M15,292 Q44,292 44,321 M185,292 Q156,292 156,321" fill="none" stroke="${th.accent}" stroke-width="1.2" opacity="0.72"/>
-    <circle cx="100" cy="168" r="58" fill="none" stroke="${th.accent}" stroke-width="1.3" opacity="0.78"/>
-    <circle cx="100" cy="168" r="50" fill="none" stroke="${th.accent}" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.65"/>
-    <polygon points="100,118 111,154 148,168 111,182 100,218 89,182 52,168 89,154" fill="${th.accent}" opacity="0.9"/>
-    <polygon points="100,134 107,158 130,168 107,178 100,202 93,178 70,168 93,158" fill="${th.accent2}" opacity="0.95"/>
-    <circle cx="100" cy="168" r="7" fill="${th.bg2}" stroke="${th.accent2}" stroke-width="1.5"/>
-    <path d="M88,78 A14,14 0 1,0 112,78 A11,11 0 1,1 88,78 Z" fill="${th.accent2}" opacity="0.9"/>
-    <path d="M88,258 A14,14 0 1,1 112,258 A11,11 0 1,0 88,258 Z" fill="${th.accent2}" opacity="0.9"/>
-    <circle cx="42" cy="78" r="2.2" fill="${th.accent2}" opacity="0.8"/>
-    <circle cx="158" cy="78" r="2.2" fill="${th.accent2}" opacity="0.8"/>
-    <circle cx="42" cy="258" r="2.2" fill="${th.accent2}" opacity="0.8"/>
-    <circle cx="158" cy="258" r="2.2" fill="${th.accent2}" opacity="0.8"/>
-    <circle cx="100" cy="40" r="2.6" fill="${th.accent}"/>
-    <circle cx="100" cy="296" r="2.6" fill="${th.accent}"/>
+    ${centerArt}
+    <circle cx="38" cy="48" r="2.1" fill="${th.accent2}" opacity="0.75"/>
+    <circle cx="162" cy="48" r="2.1" fill="${th.accent2}" opacity="0.75"/>
+    <circle cx="38" cy="288" r="2.1" fill="${th.accent2}" opacity="0.75"/>
+    <circle cx="162" cy="288" r="2.1" fill="${th.accent2}" opacity="0.75"/>
   </svg>`;
 }
 
@@ -2085,52 +2507,98 @@ function getMinorScene(card) {
   return { c1, c2, c3, art };
 }
 
-function renderCardFrontSVG(card) {
+function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
   const uid = "cf" + (++svgUidCounter);
   const scene = card.arcana === "major" ? getMajorScene(card.id, uid) : getMinorScene(card);
+  const st = styleKey || "stained";
+
+  // Style-specific framing & palette treatment
+  let baseFill = "#0d1122";
+  let borderCol = "#e4c171";
+  let badgeFill = "#101528";
+  let plaqueFill = "rgba(12,16,32,0.92)";
+  let titleCol = "#ffe6a3";
+  let subCol = "#aeb7d4";
+  let bgStop1 = scene.c1, bgStop2 = scene.c2, glowCol = scene.c3;
+  let artFilter = "";
+  let filterDef = "";
+  let overlayTint = "";
+
+  if (st === "goldnoir") {
+    baseFill = "#090a0e";
+    borderCol = "#e5c273";
+    badgeFill = "#121319";
+    plaqueFill = "rgba(10,11,16,0.95)";
+    titleCol = "#ffebb3";
+    subCol = "#b6a374";
+    bgStop1 = "#14151c";
+    bgStop2 = "#23201b";
+    glowCol = "#f5d47a";
+    filterDef = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.62 0.45 0.12 0 0.04  0.48 0.38 0.10 0 0.02  0.14 0.12 0.08 0 0  0 0 0 1 0"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    overlayTint = `<circle cx="44" cy="64" r="1.4" fill="#ffe6a3" opacity="0.7"/><circle cx="156" cy="72" r="1.6" fill="#ffe6a3" opacity="0.65"/><circle cx="144" cy="236" r="1.3" fill="#ffe6a3" opacity="0.6"/>`;
+  } else if (st === "vintage") {
+    baseFill = "#ede1c6";
+    borderCol = "#7d5527";
+    badgeFill = "#f6edd8";
+    plaqueFill = "rgba(246,237,216,0.95)";
+    titleCol = "#3d2610";
+    subCol = "#705334";
+    filterDef = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.82 0.24 0.10 0 0.05  0.16 0.72 0.12 0 0.03  0.08 0.14 0.56 0 0.01  0 0 0 1 0"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    overlayTint = `<rect x="18" y="20" width="164" height="244" fill="#d9be8b" opacity="0.16"/>`;
+  }
+
   return `
   <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="${uid}bg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${scene.c1}"/>
-        <stop offset="56%" stop-color="${scene.c2}"/>
-        <stop offset="100%" stop-color="${scene.c1}"/>
+        <stop offset="0%" stop-color="${bgStop1}"/>
+        <stop offset="56%" stop-color="${bgStop2}"/>
+        <stop offset="100%" stop-color="${bgStop1}"/>
       </linearGradient>
       <radialGradient id="${uid}glow" cx="50%" cy="38%" r="55%">
-        <stop offset="0%" stop-color="${scene.c3}" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="${scene.c1}" stop-opacity="0"/>
+        <stop offset="0%" stop-color="${glowCol}" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="${bgStop1}" stop-opacity="0"/>
       </radialGradient>
       <clipPath id="${uid}clip">
         <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z"/>
       </clipPath>
+      ${filterDef}
     </defs>
 
     <!-- Card Base -->
-    <rect width="200" height="336" rx="14" fill="#0d1122"/>
-    <rect x="6" y="6" width="188" height="324" rx="11" fill="none" stroke="#e4c171" stroke-width="1.8"/>
-    <rect x="11" y="11" width="178" height="314" rx="8" fill="none" stroke="#e4c171" stroke-width="0.7" opacity="0.5"/>
+    <rect width="200" height="336" rx="14" fill="${baseFill}"/>
+    <rect x="6" y="6" width="188" height="324" rx="11" fill="none" stroke="${borderCol}" stroke-width="1.8"/>
+    <rect x="11" y="11" width="178" height="314" rx="8" fill="none" stroke="${borderCol}" stroke-width="0.7" opacity="0.55"/>
 
-    <!-- Stained Glass Arch Window -->
+    <!-- Corner Filigree Dots -->
+    <circle cx="22" cy="22" r="2.2" fill="${borderCol}" opacity="0.78"/>
+    <circle cx="178" cy="22" r="2.2" fill="${borderCol}" opacity="0.78"/>
+    <circle cx="22" cy="314" r="2.2" fill="${borderCol}" opacity="0.78"/>
+    <circle cx="178" cy="314" r="2.2" fill="${borderCol}" opacity="0.78"/>
+
+    <!-- Arch Artwork Window -->
     <g clip-path="url(#${uid}clip)">
       <rect x="18" y="20" width="164" height="244" fill="url(#${uid}bg)"/>
       <rect x="18" y="20" width="164" height="244" fill="url(#${uid}glow)"/>
-      <!-- Subtle Stained-Glass Lead Lines -->
       <line x1="100" y1="20" x2="100" y2="262" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
       <circle cx="100" cy="148" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
-      ${scene.art}
+      <g ${artFilter}>${scene.art}</g>
+      ${overlayTint}
     </g>
 
-    <!-- Arch Gold Frame -->
-    <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z" fill="none" stroke="#e4c171" stroke-width="1.6"/>
+    <!-- Arch Frame -->
+    <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z" fill="none" stroke="${borderCol}" stroke-width="1.6"/>
 
     <!-- Top Numeral Badge -->
-    <rect x="76" y="14" width="48" height="22" rx="11" fill="#101528" stroke="#e4c171" stroke-width="1.3"/>
-    <text x="100" y="29" text-anchor="middle" fill="#ffe6a3" font-size="11.5" font-family="Georgia, serif" font-weight="bold">${card.numeral}</text>
+    <rect x="76" y="14" width="48" height="22" rx="11" fill="${badgeFill}" stroke="${borderCol}" stroke-width="1.3"/>
+    <text x="100" y="29" text-anchor="middle" fill="${titleCol}" font-size="11.5" font-family="Georgia, serif" font-weight="bold">${card.numeral}</text>
 
     <!-- Bottom Name Plaque -->
-    <rect x="18" y="268" width="164" height="48" rx="7" fill="rgba(12,16,32,0.92)" stroke="#e4c171" stroke-width="1.1"/>
-    <text x="100" y="290" text-anchor="middle" fill="#ffe6a3" font-size="15" font-family="Noto Serif SC, Songti SC, serif" font-weight="bold" letter-spacing="1.5">${card.name}</text>
-    <text x="100" y="307" text-anchor="middle" fill="#aeb7d4" font-size="9.5" font-family="Georgia, serif" letter-spacing="0.6">${card.en}</text>
+    <rect x="18" y="268" width="164" height="48" rx="7" fill="${plaqueFill}" stroke="${borderCol}" stroke-width="1.1"/>
+    <text x="100" y="290" text-anchor="middle" fill="${titleCol}" font-size="15" font-family="Noto Serif SC, Songti SC, serif" font-weight="bold" letter-spacing="1.5">${card.name}</text>
+    <text x="100" y="307" text-anchor="middle" fill="${subCol}" font-size="9.5" font-family="Georgia, serif" letter-spacing="0.6">${card.en}</text>
   </svg>`;
 }
 
@@ -2194,7 +2662,15 @@ function initSetupUI() {
   $("customSpreadBox").classList.toggle("show", state.spreadId === "custom");
   renderCustomLabels();
 
-  // Theme swatches
+  // Live Card Design Preview (Back + Star XVII Front sample)
+  const curBack = BACK_THEMES[prefs.theme] || BACK_THEMES.midnight;
+  const curFront = FRONT_STYLES[prefs.frontStyle] || FRONT_STYLES.stained;
+  $("previewBackCard").innerHTML = renderCardBackSVG(prefs.theme);
+  $("previewBackName").textContent = curBack.name;
+  $("previewFrontCard").innerHTML = renderCardFrontSVG(CARDS[17], prefs.frontStyle); // XVII The Star showcase
+  $("previewFrontName").textContent = curFront.name;
+
+  // 9 Card Back Themes
   $("themeRow").innerHTML = Object.entries(BACK_THEMES).map(([k, v]) => `
     <button class="theme-chip ${prefs.theme === k ? "active" : ""}" data-theme="${k}">
       <span class="swatch" style="background:${v.swatch}"></span>
@@ -2212,6 +2688,28 @@ function initSetupUI() {
       showToast(`已切换牌背：${BACK_THEMES[prefs.theme].name}`);
     };
   });
+
+  // 3 Front Art Styles
+  $("frontStyleRow").innerHTML = Object.entries(FRONT_STYLES).map(([k, v]) => `
+    <button class="theme-chip ${prefs.frontStyle === k ? "active" : ""}" data-style="${k}">
+      <span class="swatch" style="background:${v.swatch}"></span>
+      <span>${v.name}</span>
+    </button>
+  `).join("");
+
+  $("frontStyleRow").querySelectorAll(".theme-chip").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      prefs.frontStyle = btn.dataset.style;
+      savePrefs();
+      initSetupUI();
+      showToast(`已切换牌面风格：${FRONT_STYLES[prefs.frontStyle].name}`);
+    };
+  });
+
+  // 5 BGM Track Selector
+  renderBgmUI();
 
   // Segmented toggles
   syncSegmented("deckModeSeg", prefs.deckMode);
@@ -2242,6 +2740,77 @@ function syncHeaderIcons() {
   const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
   $("btnHaptic").style.display = canVibrate ? "grid" : "none";
   $("btnHaptic").classList.toggle("off", !prefs.haptic);
+}
+
+function getBgmTrackObj(id = prefs.bgmTrack) {
+  return BGM_TRACKS.find(t => t.id === id) || BGM_TRACKS[0];
+}
+
+function selectBgmTrack(trackId) {
+  Haptics.tap();
+  Sound.tap();
+  prefs.bgmTrack = trackId;
+  prefs.bgm = true;
+  savePrefs();
+  syncHeaderIcons();
+  Sound.loadBgmTrack(trackId, true);
+  renderBgmUI();
+  const obj = getBgmTrackObj(trackId);
+  showToast(`已切换背景音乐：${obj.name}`);
+}
+
+function renderBgmUI() {
+  const cur = getBgmTrackObj();
+  if ($("bgmCurrentHint")) $("bgmCurrentHint").textContent = prefs.bgm ? `${cur.icon} ${cur.name}` : "已关闭";
+  if ($("readingBgmName")) $("readingBgmName").textContent = prefs.bgm ? cur.name : "音乐已关";
+
+  if ($("bgmRow")) {
+    $("bgmRow").innerHTML = BGM_TRACKS.map(t => `
+      <button class="bgm-chip ${prefs.bgmTrack === t.id && prefs.bgm ? "active" : ""}" data-bgm="${t.id}">
+        <span>${t.icon}</span>
+        <span>${t.name}</span>
+      </button>
+    `).join("");
+    $("bgmRow").querySelectorAll(".bgm-chip").forEach(btn => {
+      btn.onclick = () => selectBgmTrack(btn.dataset.bgm);
+    });
+  }
+
+  if ($("bgmModalList")) {
+    $("bgmModalList").innerHTML = BGM_TRACKS.map(t => `
+      <div class="bgm-option-item ${prefs.bgmTrack === t.id && prefs.bgm ? "active" : ""}" data-bgm="${t.id}">
+        <div>
+          <div class="bgm-option-name">${t.icon} ${t.name}</div>
+          <div class="bgm-option-desc">${t.desc}</div>
+        </div>
+        <span style="font-size:13px;color:var(--gold-bright);">${prefs.bgmTrack === t.id && prefs.bgm ? "播放中" : "试听"}</span>
+      </div>
+    `).join("") + `
+      <div class="bgm-option-item ${!prefs.bgm ? "active" : ""}" data-bgm="off">
+        <div>
+          <div class="bgm-option-name" style="color:var(--text-sub);">🔇 关闭背景音乐</div>
+          <div class="bgm-option-desc">仅保留翻牌与抽牌交互音效</div>
+        </div>
+        <span style="font-size:12px;color:var(--text-sub);">${!prefs.bgm ? "已关闭" : "关闭"}</span>
+      </div>
+    `;
+    $("bgmModalList").querySelectorAll(".bgm-option-item").forEach(el => {
+      el.onclick = () => {
+        const val = el.dataset.bgm;
+        if (val === "off") {
+          Haptics.tap();
+          prefs.bgm = false;
+          savePrefs();
+          syncHeaderIcons();
+          Sound.syncBGM();
+          renderBgmUI();
+          showToast("背景音乐已关闭");
+        } else {
+          selectBgmTrack(val);
+        }
+      };
+    });
+  }
 }
 
 // Fisher-Yates shuffle
@@ -2373,6 +2942,7 @@ function enterReadingStage(restoredFromHistory = false) {
 
   if (restoredFromHistory) state.savedCurrentReading = true;
 
+  renderBgmUI();
   renderSpreadBoard();
   renderMeaningList();
   switchView("reading");
@@ -2607,6 +3177,7 @@ function renderBottomBar() {
 
   if (state.view === "draw") {
     bar.classList.add("show");
+    inner.classList.remove("triple");
     inner.innerHTML = `
       <button class="btn-secondary" id="bbBackSetup">重新设置</button>
       <button class="btn-primary" id="bbQuickDraw">✦ 随机代抽剩余牌</button>
@@ -2616,15 +3187,21 @@ function renderBottomBar() {
   } else if (state.view === "reading") {
     const allFlipped = state.drawn.every(d => d.flipped);
     bar.classList.add("show");
-    inner.innerHTML = `
-      <button class="btn-secondary" id="bbNewDraw">新占卜</button>
-      ${allFlipped
-        ? `<button class="btn-primary" id="bbCopyResult">📋 一键复制完整解读</button>`
-        : `<button class="btn-primary" id="bbFlipAll">✦ 一键翻开全部卡牌</button>`}
-    `;
+    inner.classList.toggle("triple", allFlipped);
+    inner.innerHTML = allFlipped
+      ? `
+        <button class="btn-secondary" id="bbNewDraw">新占卜</button>
+        <button class="btn-copy-brief" id="bbCopySpreadOnly">📋 仅复制牌阵</button>
+        <button class="btn-primary" id="bbCopyResult">📄 复制完整解读</button>
+      `
+      : `
+        <button class="btn-secondary" id="bbNewDraw">新占卜</button>
+        <button class="btn-primary" id="bbFlipAll">✦ 一键翻开全部卡牌</button>
+      `;
     $("bbNewDraw").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     if (allFlipped) {
-      $("bbCopyResult").onclick = copyReadingText;
+      $("bbCopySpreadOnly").onclick = () => copyReadingText(false);
+      $("bbCopyResult").onclick = () => copyReadingText(true);
     } else {
       $("bbFlipAll").onclick = flipAllCards;
     }
@@ -2633,25 +3210,36 @@ function renderBottomBar() {
   }
 }
 
-// Clipboard with Android WebView fallback
-function copyReadingText() {
+// Clipboard with Android WebView fallback (supports Spread-Only vs Full Reading)
+function copyReadingText(includeDetails = true) {
   Haptics.tap();
+  Sound.tap();
   const sp = getActiveSpread();
   const lines = [
     `【星穹塔罗 · ${sp.name}】`,
-    state.question ? `占卜问题：${state.question}` : null,
-    `时间：${new Date().toLocaleString("zh-CN")}`,
-    "------------------------"
+    state.question ? `占卜问题：${state.question}` : null
   ].filter(Boolean);
 
-  state.drawn.forEach((d, i) => {
-    const orient = d.reversed ? "逆位" : "正位";
-    lines.push(`${i + 1}. [${d.slotLabel}] ${d.card.name}（${orient}）`);
-    lines.push(`   关键词：${d.card.keywords}`);
-    lines.push(`   解读：${d.reversed ? d.card.reversed : d.card.upright}`);
-    lines.push(`   建议：${d.card.advice}`);
-  });
+  if (includeDetails) {
+    lines.push(`时间：${new Date().toLocaleString("zh-CN")}`);
+    lines.push("------------------------");
+    state.drawn.forEach((d, i) => {
+      const orient = d.reversed ? "逆位" : "正位";
+      lines.push(`${i + 1}. [${d.slotLabel}] ${d.card.name}（${orient}）`);
+      lines.push(`   关键词：${d.card.keywords}`);
+      lines.push(`   解读：${d.reversed ? d.card.reversed : d.card.upright}`);
+      lines.push(`   建议：${d.card.advice}`);
+    });
+  } else {
+    state.drawn.forEach((d, i) => {
+      const orient = d.reversed ? "逆位" : "正位";
+      // Strip leading duplicate number like "1. " if already present in Celtic slot labels
+      const cleanSlot = d.slotLabel.replace(/^\d+\.\s*/, "");
+      lines.push(`${i + 1}. ${cleanSlot}：${d.card.name}（${orient}）`);
+    });
+  }
   const text = lines.join("\n");
+  const okMsg = includeDetails ? "已复制完整占卜解读" : "已复制牌阵与卡牌名称（不含解读）";
 
   const fallbackCopy = () => {
     const ta = document.createElement("textarea");
@@ -2663,7 +3251,7 @@ function copyReadingText() {
     ta.select();
     try {
       document.execCommand("copy");
-      showToast("已复制完整占卜解读");
+      showToast(okMsg);
     } catch (e) {
       showToast("复制失败，请长按文本复制");
     }
@@ -2672,7 +3260,7 @@ function copyReadingText() {
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text)
-      .then(() => showToast("已复制完整占卜解读"))
+      .then(() => showToast(okMsg))
       .catch(fallbackCopy);
   } else {
     fallbackCopy();
@@ -2803,8 +3391,17 @@ $("btnBgm").onclick = () => {
   syncHeaderIcons();
   Haptics.tap();
   Sound.syncBGM();
-  showToast(prefs.bgm ? "星穹背景音乐已开启" : "背景音乐已关闭");
+  renderBgmUI();
+  showToast(prefs.bgm ? `背景音乐已开启：${getBgmTrackObj().name}` : "背景音乐已关闭");
 };
+$("btnReadingBgm").onclick = () => {
+  Haptics.tap();
+  Sound.tap();
+  renderBgmUI();
+  $("bgmModalBackdrop").classList.add("open");
+};
+$("bgmModalCloseBtn").onclick = () => $("bgmModalBackdrop").classList.remove("open");
+$("bgmModalBackdrop").onclick = e => { if (e.target === $("bgmModalBackdrop")) $("bgmModalBackdrop").classList.remove("open"); };
 $("btnSound").onclick = () => {
   prefs.sound = !prefs.sound;
   savePrefs();
