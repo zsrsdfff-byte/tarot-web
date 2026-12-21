@@ -1932,6 +1932,438 @@ main {
 }
 .poster-actions button { flex: 1; padding: 11px 10px; font-size: 13px; }
 
+
+/* ==================== v3.2 ULTIMATE IMMERSION CSS ==================== */
+#fxCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+}
+
+/* Custom Image Deck Card Face */
+.custom-art-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #0c1020;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.custom-art-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.custom-art-frame {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(228, 193, 113, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35);
+}
+.custom-art-label {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: rgba(8, 11, 22, 0.72);
+  color: #ffe6a3;
+  font-family: var(--font-serif);
+  font-size: 9px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* Card Design Deck Pack Banner */
+.deck-pack-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(36, 30, 64, 0.85), rgba(18, 24, 48, 0.92));
+  border: 1px dashed rgba(228, 193, 113, 0.45);
+}
+.deck-pack-info {
+  min-width: 0;
+  flex: 1;
+}
+.deck-pack-info strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.deck-pack-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+/* Deck Pack Manager Modal */
+.guide-box {
+  background: rgba(8, 12, 26, 0.76);
+  border: 1px solid rgba(228, 193, 113, 0.28);
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #d6ddef;
+}
+.guide-box h5 {
+  color: var(--gold-bright);
+  font-size: 12.5px;
+  margin-bottom: 5px;
+  font-family: var(--font-serif);
+}
+.guide-box ul {
+  padding-left: 16px;
+  margin: 4px 0 8px;
+}
+.guide-box li { margin-bottom: 3px; }
+.guide-box code {
+  background: rgba(228, 193, 113, 0.14);
+  color: var(--gold-bright);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.naming-table-box {
+  display: none;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(5, 8, 18, 0.88);
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #cfd8ee;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.naming-table-box.show { display: block; }
+.deck-progress-bar {
+  display: none;
+  margin: 10px 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(228, 193, 113, 0.10);
+  border: 1px solid rgba(228, 193, 113, 0.3);
+  font-size: 12px;
+  color: var(--gold-bright);
+}
+.deck-progress-bar.show { display: block; }
+.saved-deck-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(14, 20, 40, 0.85);
+  border: 1px solid rgba(228, 193, 113, 0.2);
+  margin-bottom: 8px;
+}
+.saved-deck-item.active {
+  border-color: var(--gold-bright);
+  background: rgba(38, 46, 82, 0.9);
+}
+.saved-deck-thumb {
+  width: 34px;
+  height: 57px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(228, 193, 113, 0.4);
+  background: #0a0e1d;
+}
+.saved-deck-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Interactive Long-Press Shuffle & Cut Deck */
+.shuffle-focus-zone {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.shuffle-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.shuffle-ring-bg {
+  fill: none;
+  stroke: rgba(228, 193, 113, 0.16);
+  stroke-width: 5;
+}
+.shuffle-ring-prog {
+  fill: none;
+  stroke: url(#ringGoldGrad);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 653.45;
+  stroke-dashoffset: 653.45;
+  transition: stroke-dashoffset 0.08s linear;
+}
+.shuffle-focus-zone.holding .shuffle-deck {
+  transform: scale(1.04);
+}
+.shuffle-deck {
+  transition: transform 0.25s ease;
+}
+.shuffle-deck.idle .shuffle-card {
+  animation-duration: 2.6s;
+  animation-timing-function: ease-in-out;
+}
+.shuffle-deck.active-hold .shuffle-card {
+  animation-duration: 0.52s;
+}
+.shuffle-pulse-aura {
+  position: absolute;
+  width: 165px;
+  height: 165px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 196, 112, 0.26), transparent 70%);
+  opacity: 0.35;
+  transform: scale(0.9);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+.shuffle-focus-zone.holding .shuffle-pulse-aura {
+  opacity: 0.95;
+  transform: scale(1.32);
+}
+
+/* 3-Pile Cut Deck Stage */
+.cut-stage {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+.cut-stage.show { display: flex; }
+.cut-piles-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+.cut-pile {
+  flex: 1;
+  max-width: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.cut-pile:active { transform: translateY(-8px) scale(0.97); }
+.cut-pile.picked {
+  transform: translateY(-18px) scale(0.92);
+  opacity: 0.42;
+  pointer-events: none;
+}
+.cut-pile-stack {
+  position: relative;
+  width: 88px;
+  height: 148px;
+}
+.cut-pile-stack .cp-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+.cut-pile-stack .cp-layer:nth-child(1) { transform: translate(-4px, 4px); opacity: 0.72; }
+.cut-pile-stack .cp-layer:nth-child(2) { transform: translate(-2px, 2px); opacity: 0.86; }
+.cut-pile-badge {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(228, 193, 113, 0.14);
+  border: 1px solid rgba(228, 193, 113, 0.35);
+  color: var(--gold-bright);
+}
+
+/* Free Tarot Table Bottom Drag-Up Deck Rail */
+.table-deck-dock {
+  background: rgba(12, 18, 36, 0.88);
+  border: 1px solid rgba(228, 193, 113, 0.26);
+  border-radius: 16px;
+  padding: 10px 0 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.table-deck-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 6px;
+  font-size: 11.5px;
+  color: var(--gold);
+}
+.table-deck-dock-head small {
+  color: var(--text-sub);
+  font-size: 11px;
+}
+.table-deck-rail {
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 20px 10px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
+}
+.table-deck-rail::-webkit-scrollbar { display: none; }
+.table-rail-card {
+  flex: 0 0 64px;
+  height: 108px;
+  margin-left: -34px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  box-shadow: -3px 5px 12px rgba(0, 0, 0, 0.52);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  transform-origin: center bottom;
+}
+.table-rail-card:first-child { margin-left: 0; }
+.table-rail-card.dragging-src {
+  opacity: 0.2;
+  transform: translateY(-16px) scale(0.92);
+}
+.drag-ghost-card {
+  position: fixed;
+  width: 82px;
+  height: 138px;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 150;
+  pointer-events: none;
+  transform: translate(-50%, -62%) scale(1.06);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.72), 0 0 22px rgba(228, 193, 113, 0.52);
+  border: 1.5px solid var(--gold-bright);
+}
+.table-surface.drop-active {
+  border-color: var(--gold-bright);
+  box-shadow: inset 0 0 46px rgba(228, 193, 113, 0.26), 0 0 22px rgba(228, 193, 113, 0.34);
+}
+
+/* Audio Mixer Modal & Sliders */
+.mixer-section {
+  background: rgba(8, 12, 26, 0.68);
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.mixer-section-title {
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.vol-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-main);
+}
+.vol-slider-row:last-child { margin-bottom: 0; }
+.vol-slider-row span.v-lbl {
+  width: 68px;
+  flex-shrink: 0;
+  color: var(--text-sub);
+}
+.vol-slider-row input[type=range] {
+  flex: 1;
+  accent-color: var(--gold);
+}
+.vol-slider-row span.v-val {
+  width: 34px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--gold-bright);
+}
+.amb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.amb-chip {
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 193, 113, 0.2);
+  background: rgba(14, 20, 40, 0.84);
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+.amb-chip.active {
+  border-color: var(--gold-bright);
+  background: rgba(42, 50, 88, 0.92);
+  color: var(--gold-bright);
+}
+.custom-mp3-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px dashed rgba(228, 193, 113, 0.42);
+  background: rgba(20, 28, 52, 0.72);
+  margin-top: 8px;
+}
+.custom-mp3-name {
+  font-size: 12px;
+  color: var(--gold-bright);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1959,6 +2391,7 @@ main {
 </head>
 <body>
 <canvas id="starCanvas"></canvas>
+<canvas id="fxCanvas"></canvas>
 
 <header class="app-header">
   <div class="brand" id="brandHome" title="返回首页">
@@ -1971,7 +2404,7 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v3.1 美学版</span>
+      <span>彩绘典藏 · 78张全库 · v3.2 终极版</span>
     </div>
   </div>
   <div class="header-actions">
@@ -2066,14 +2499,30 @@ main {
         <small>实时应用于全部 78 张牌</small>
       </div>
       <div class="theme-row" id="frontStyleRow"></div>
+      <div class="deck-pack-bar">
+        <div class="deck-pack-info">
+          <strong id="activeDeckPackLabel">🖼️ 图片卡包换肤（支持油画 / 拟物 / 经典韦特）</strong>
+          <small id="activeDeckPackSub">可导入本地图片或 .zip 卡包，离线替换全部或部分牌面</small>
+        </div>
+        <button class="btn-secondary" id="btnOpenDeckManager" style="padding:7px 11px;font-size:12px;white-space:nowrap;">🎨 管理卡包</button>
+      </div>
     </div>
 
     <div class="panel">
       <div class="section-title">
-        <span>✦ 背景音乐</span>
+        <span>✦ 声音与氛围</span>
+        <button class="bgm-pill-mini" id="btnSetupOpenMixer" style="font-size:11px;padding:3px 9px;">🎚️ 调音台 / 导入MP3</button>
+      </div>
+      <div class="sub-label" style="margin-top:0;">
+        <span>背景音乐</span>
         <small id="bgmCurrentHint">星穹竖琴</small>
       </div>
       <div class="theme-row" id="bgmRow"></div>
+      <div class="sub-label" style="margin-top:10px;">
+        <span>自然环境音叠层</span>
+        <small id="ambCurrentHint">已关闭</small>
+      </div>
+      <div class="theme-row" id="ambRow"></div>
     </div>
 
     <div class="panel">
@@ -2091,19 +2540,49 @@ main {
           <button class="seg-btn" data-val="upright">仅正位</button>
         </div>
       </div>
+      <div class="option-row">
+        <span class="option-label">洗牌后切牌</span>
+        <div class="segmented" id="cutModeSeg">
+          <button class="seg-btn active" data-val="off">直接抽牌</button>
+          <button class="seg-btn" data-val="on">三叠切牌仪式</button>
+        </div>
+      </div>
     </div>
 
     <button class="btn-primary" id="btnStartRitual">✦ 开始洗牌与占卜 ✦</button>
   </section>
 
-  <!-- VIEW 2: SHUFFLE -->
+  <!-- VIEW 2: SHUFFLE & OPTIONAL CUT -->
   <section id="viewShuffle" class="view">
-    <div class="shuffle-stage">
-      <div class="shuffle-deck" id="shuffleDeck"></div>
-      <div>
-        <div class="shuffle-hint">静心呼吸 · 正在洗牌</div>
-        <div class="shuffle-sub">将意念凝聚于此刻的问题之上…</div>
+    <div class="shuffle-stage" id="shuffleHoldStage">
+      <div class="shuffle-focus-zone" id="shuffleFocusZone">
+        <div class="shuffle-pulse-aura"></div>
+        <svg class="shuffle-ring-svg" viewBox="0 0 220 220">
+          <defs>
+            <linearGradient id="ringGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e4c171"/>
+              <stop offset="50%" stop-color="#fff0be"/>
+              <stop offset="100%" stop-color="#c9973e"/>
+            </linearGradient>
+          </defs>
+          <circle class="shuffle-ring-bg" cx="110" cy="110" r="104"/>
+          <circle class="shuffle-ring-prog" id="shuffleRingProg" cx="110" cy="110" r="104"/>
+        </svg>
+        <div class="shuffle-deck idle" id="shuffleDeck"></div>
       </div>
+      <div>
+        <div class="shuffle-hint" id="shuffleHint">长按牌堆 · 凝聚意念</div>
+        <div class="shuffle-sub" id="shuffleSub">按住牌堆默念你的问题，感到时机成熟时松手定格牌序</div>
+      </div>
+      <button class="bgm-pill-mini" id="btnQuickAutoShuffle" style="padding:7px 14px;font-size:12px;">⚡ 快速自动洗牌 →</button>
+    </div>
+
+    <div class="shuffle-stage cut-stage" id="cutDeckStage">
+      <div>
+        <div class="shuffle-hint">✦ 三叠切牌仪式 ✦</div>
+        <div class="shuffle-sub" id="cutDeckHint">请按直觉依次点选 3 叠牌，重新叠合牌堆（已选 0/3）</div>
+      </div>
+      <div class="cut-piles-row" id="cutPilesRow"></div>
     </div>
   </section>
 
@@ -2203,8 +2682,17 @@ main {
     <div class="table-surface cloth-velvet_navy" id="tableSurface">
       <div class="table-empty-hint" id="tableEmptyHint">
         <strong>✦ 你的专属占卜桌已铺好 ✦</strong>
-        <span>点击下方「抽一张牌上桌」，单指按住卡牌自由拖动摆放<br/>轻触牌背翻开，再次轻触可横置、改标签或查看完整解读</span>
+        <span>左右滑动下方洗好的牌堆，按住某张牌<strong>向上拖放到桌布任意位置</strong><br/>轻触牌背翻开，再次轻触可横置、改标签或查看完整解读</span>
       </div>
+    </div>
+
+    <!-- Scrollable Bottom Shuffled Deck (Drag Up onto Tabletop!) -->
+    <div class="table-deck-dock" id="tableDeckDock">
+      <div class="table-deck-dock-head">
+        <span>✦ 洗好的牌堆 · 向上拖拽摆上桌布</span>
+        <small id="tableDockRemain">剩余 77 张</small>
+      </div>
+      <div class="table-deck-rail" id="tableDeckRail"></div>
     </div>
 
     <div class="table-selected-bar" id="tableSelectedBar">
@@ -2218,7 +2706,7 @@ main {
     </div>
 
     <div class="table-deck-controls">
-      <button class="btn-draw-one" id="btnTableDrawOne">＋ 抽一张牌上桌</button>
+      <button class="btn-secondary" id="btnTableDrawOne" style="flex:1.1;border-color:rgba(228,193,113,0.5);">✦ 随机抽1张</button>
       <button class="btn-secondary" id="btnTableFlipAll">✦ 全翻</button>
       <button class="btn-secondary" id="btnTableHeight">↕ 加高</button>
       <button class="btn-secondary" id="btnTableSave">💾 存记录</button>
@@ -2322,14 +2810,49 @@ main {
   </div>
 </div>
 
-<!-- BGM Picker Modal -->
+<!-- Audio & Ambient Mixer Modal -->
 <div class="modal-backdrop" id="bgmModalBackdrop">
-  <div class="bgm-modal">
-    <div class="modal-top-bar" style="margin-bottom:6px;">
-      <span class="modal-slot-label">✦ 选择背景音乐</span>
+  <div class="dialog-modal" style="max-width:410px;">
+    <div class="modal-top-bar" style="margin-bottom:10px;">
+      <span class="modal-slot-label">🎚️ 声音与氛围调音台</span>
       <button class="modal-close" id="bgmModalCloseBtn">×</button>
     </div>
-    <div class="bgm-list" id="bgmModalList"></div>
+
+    <div class="mixer-section">
+      <div class="mixer-section-title"><span>🔊 独立音量调节</span><small style="color:var(--text-sub);">实时生效</small></div>
+      <div class="vol-slider-row">
+        <span class="v-lbl">背景音乐</span>
+        <input type="range" id="volBgmSlider" min="0" max="100" value="75" />
+        <span class="v-val" id="volBgmVal">75%</span>
+      </div>
+      <div class="vol-slider-row">
+        <span class="v-lbl">交互音效</span>
+        <input type="range" id="volSfxSlider" min="0" max="100" value="85" />
+        <span class="v-val" id="volSfxVal">85%</span>
+      </div>
+      <div class="vol-slider-row">
+        <span class="v-lbl">环境白噪音</span>
+        <input type="range" id="volAmbSlider" min="0" max="100" value="55" />
+        <span class="v-val" id="volAmbVal">55%</span>
+      </div>
+    </div>
+
+    <div class="mixer-section">
+      <div class="mixer-section-title"><span>🌧️ 自然环境音叠层</span><small style="color:var(--text-sub);">可与音乐同时播放</small></div>
+      <div class="amb-grid" id="ambModalGrid"></div>
+    </div>
+
+    <div class="mixer-section" style="margin-bottom:0;">
+      <div class="mixer-section-title"><span>🎵 背景音乐选择</span><small style="color:var(--text-sub);">内置5首 + 本地MP3</small></div>
+      <div class="bgm-list" id="bgmModalList"></div>
+      <div class="custom-mp3-box">
+        <span class="custom-mp3-name" id="customMp3Status">📂 导入手机本地音乐（MP3/M4A/WAV）</span>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button class="mini-act-btn" id="btnImportMp3">选择音频</button>
+          <button class="mini-act-btn danger" id="btnClearMp3" style="display:none;">移除</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2474,6 +2997,56 @@ main {
   </div>
 </div>
 
+<!-- Custom Image Deck Skin Manager Modal -->
+<div class="modal-backdrop" id="deckPackModalBackdrop">
+  <div class="dialog-modal" style="max-width:440px;">
+    <div class="modal-top-bar" style="margin-bottom:8px;">
+      <span class="modal-slot-label">🎨 图片卡包换肤管理</span>
+      <button class="modal-close" id="deckPackCloseBtn">×</button>
+    </div>
+
+    <div class="guide-box">
+      <h5>📌 上传什么文件可以被自动识别并一一对应？</h5>
+      <ul>
+        <li><strong>支持格式</strong>：多选 <code>JPG / PNG / WebP</code> 图片，或上传单个 <code>.zip</code> 卡包压缩包（图片将自动压缩并离线存至本机）。</li>
+        <li><strong>规则一 · 数字编号（最稳妥）</strong>：按 <code>00</code>～<code>77</code> 命名（如 <code>00.jpg</code> 愚者、<code>02.png</code> 女祭司、<code>22.jpg</code> 权杖王牌、<code>36.jpg</code> 圣杯王牌、<code>50.jpg</code> 宝剑王牌、<code>64.jpg</code> 星币王牌）；自定义牌背命名为 <code>back.jpg</code> 或 <code>牌背.png</code>。</li>
+        <li><strong>规则二 · 中文牌名（最直观）</strong>：如 <code>愚者.jpg</code>、<code>女祭司.png</code>、<code>权杖王牌.jpg</code>、<code>圣杯十.webp</code>、<code>星币国王.png</code>。</li>
+        <li><strong>规则三 · 英文牌名</strong>：如 <code>The Fool.jpg</code>、<code>00_the_fool.png</code>、<code>Ace of Wands.jpg</code>、<code>Queen of Cups.png</code>。</li>
+        <li><strong>智能补全</strong>：无需一次备齐 78 张！只上传 22 张大阿卡纳或任意几张油画/拟物图也能立刻体验，其余牌自动用矢量牌面优雅补齐。</li>
+      </ul>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="mini-act-btn" id="btnToggleNamingTable">📋 查看 00–77 编号对照表</button>
+        <button class="mini-act-btn" id="btnCopyNamingTable">📎 复制完整对照表</button>
+      </div>
+      <div class="naming-table-box" id="namingTableBox"></div>
+    </div>
+
+    <div class="dialog-field" style="margin-bottom:8px;">
+      <label>新建卡包名称</label>
+      <input class="question-input" id="deckPackNameInput" type="text" maxlength="20" placeholder="例如：古典油画版 / 1909经典韦特 / 3D拟物风" style="padding:9px 12px;font-size:13px;" />
+    </div>
+
+    <div style="display:flex;gap:8px;margin-bottom:10px;">
+      <button class="btn-primary" id="btnImportDeckImages" style="flex:1;padding:10px 8px;font-size:13px;letter-spacing:0.5px;">🖼️ 多选图片导入</button>
+      <button class="btn-secondary" id="btnImportDeckZip" style="flex:1;padding:10px 8px;font-size:13px;">📦 导入 .zip 卡包</button>
+    </div>
+
+    <div class="deck-progress-bar" id="deckProgressBar">准备中…</div>
+
+    <div class="sub-label" style="margin:6px 0 6px;">
+      <span>已保存的图片卡包</span>
+      <button class="mini-act-btn" id="btnUseVectorDeck" style="font-size:11px;">切回内置矢量风格</button>
+    </div>
+    <div id="savedDecksList"></div>
+  </div>
+</div>
+
+<!-- Hidden File Inputs for Custom Deck Images, ZIP Deck, and Local MP3 BGM -->
+<input type="file" id="deckImagesInput" accept="image/*" multiple style="display:none;" />
+<input type="file" id="deckZipInput" accept=".zip,application/zip,application/x-zip-compressed" style="display:none;" />
+<input type="file" id="deckAppendInput" accept="image/*" multiple style="display:none;" />
+<input type="file" id="mp3FileInput" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" style="display:none;" />
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2561,6 +3134,13 @@ const TABLE_CLOTHS = [
   { id: "dunhuang_silk",  name: "敦煌织锦",   desc: "赤金青绿撞色东方织锦纹样", swatch: "linear-gradient(135deg,#8a3022,#194c56)" }
 ];
 
+const AMBIENT_TRACKS = [
+  { id: "off",       name: "关闭环境音", icon: "🔇" },
+  { id: "rain",      name: "细雨夜窗",   icon: "🌧️" },
+  { id: "fireplace", name: "暖炉微火",   icon: "🔥" },
+  { id: "wind",      name: "晚风风铃",   icon: "🎐" }
+];
+
 // =========================================================
 // 2. STATE & PERSISTENCE
 // =========================================================
@@ -2574,11 +3154,19 @@ let prefs = {
   frontStyle: "stained",
   bgm: true,
   bgmTrack: "starlight",
+  bgmVol: 0.75,
+  sfxVol: 0.85,
+  ambient: "off",
+  ambVol: 0.55,
   sound: true,
   haptic: true,
   deckMode: "full",
   revMode: "both",
-  tableCloth: "velvet_navy"
+  cutDeck: "off",
+  tableCloth: "velvet_navy",
+  activeDeckId: "",
+  useDeckBack: true,
+  customMp3Name: ""
 };
 try {
   const saved = JSON.parse(localStorage.getItem(LS_PREFS) || "{}");
@@ -2618,7 +3206,72 @@ let state = {
   encycFiltered: [],
   encycModalIdx: 0,
   lastPosterDataUrl: "",
-  prevViewBeforeEncyc: "setup"
+  prevViewBeforeEncyc: "setup",
+  // v3.2 Custom Image Decks & Ritual state
+  savedDecks: [],
+  activeDeckObj: null,
+  appendTargetDeckId: null,
+  cutPiles: [],
+  cutChosenOrder: []
+};
+
+// =========================================================
+// 2B. INDEXEDDB OFFLINE STORAGE (IMAGE DECK PACKS & LOCAL MP3)
+// =========================================================
+const TarotDB = {
+  dbPromise: null,
+  open() {
+    if (this.dbPromise) return this.dbPromise;
+    this.dbPromise = new Promise((resolve, reject) => {
+      try {
+        const req = indexedDB.open("StarlightTarotDB", 1);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains("decks")) db.createObjectStore("decks", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("audio")) db.createObjectStore("audio", { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      } catch (err) { reject(err); }
+    });
+    return this.dbPromise;
+  },
+  async getAll(storeName) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  },
+  async get(storeName, key) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  },
+  async put(storeName, obj) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      tx.objectStore(storeName).put(obj);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  },
+  async del(storeName, key) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      tx.objectStore(storeName).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
 };
 
 function getCustomTemplates() {
@@ -2663,13 +3316,23 @@ const Sound = {
   ready: false,
   ctx: null,
   compressor: null,
-  bgmAudio: null,
+  bgmGain: null,
+  sfxGain: null,
+  ambGain: null,
+  keepAliveAudio: null,
+  bgmNode: null,
+  bgmFallbackAudio: null,
   bgmStarted: false,
-  bgmCache: {},
+  bgmBufferCache: {},
+  customMp3Buffer: null,
+  customMp3Url: null,
   activeBgmId: null,
-  sfxPools: {},
+  ambNode: null,
+  ambBufferCache: {},
+  activeAmbId: "off",
   sfxSamples: {},
   sfxAudioBuffers: {},
+  sfxPools: {},
 
   setPlaybackSession() {
     try {
@@ -2746,7 +3409,6 @@ const Sound = {
       if (kind === "pad") {
         wave = 0.68 * Math.sin(w) + 0.22 * Math.sin(w * 2) + 0.10 * Math.sin(w * 1.004);
       } else if (kind === "kalimba") {
-        // Warm hollow-wood kalimba tine: pure mellow fundamental + gentle 2nd + soft woody transient
         wave = 0.82 * Math.sin(w) + 0.14 * Math.sin(w * 2) * Math.exp(-t * 5.0) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 14.0);
       } else if (kind === "bowl") {
         wave = 0.78 * Math.sin(w) + 0.15 * Math.sin(w * 2.002) * Math.exp(-t * 0.9) + 0.07 * Math.sin(w * 2.756) * Math.exp(-t * 1.4);
@@ -2784,51 +3446,52 @@ const Sound = {
     return arr;
   },
 
-  // --- Crisp & Soothing SFX (unchanged from approved v2.3) ---
+  // --- SFX Builders ---
   buildTap() {
     const arr = new Float32Array(Math.floor(this.SR * 0.16));
     this.addNote(arr, 587.33, 0.0, 0.14, 0.80, "crystal");
     this.addNote(arr, 880.00, 0.012, 0.11, 0.30, "crystal");
-    return this.normalize(arr, 0.36);
+    return this.normalize(arr, 0.38);
   },
-
   buildPick() {
     const arr = new Float32Array(Math.floor(this.SR * 0.52));
     this.addNote(arr, 523.25, 0.00, 0.44, 0.72, "soft");
     this.addNote(arr, 659.25, 0.055, 0.42, 0.55, "soft");
-    return this.normalize(arr, 0.40);
+    return this.normalize(arr, 0.42);
   },
-
   buildShuffle() {
     const arr = new Float32Array(Math.floor(this.SR * 1.45));
     const notes = [392.0, 440.0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.0];
     notes.forEach((f, idx) => this.addNote(arr, f, 0.05 + idx * 0.145, 0.42, 0.65, "soft"));
-    return this.normalize(arr, 0.36);
+    return this.normalize(arr, 0.38);
   },
-
+  buildPulse() {
+    const arr = new Float32Array(Math.floor(this.SR * 0.38));
+    this.addNote(arr, 440.0, 0.0, 0.32, 0.55, "soft");
+    this.addNote(arr, 587.33, 0.06, 0.28, 0.35, "soft");
+    return this.normalize(arr, 0.30);
+  },
   buildFlip(reversed) {
     const arr = new Float32Array(Math.floor(this.SR * 1.32));
     const notes = reversed
       ? [329.63, 392.00, 493.88, 659.25]
       : [392.00, 493.88, 587.33, 783.99];
     notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.075, 1.0, 0.55 - idx * 0.04, "soft"));
-    return this.normalize(arr, 0.42);
+    return this.normalize(arr, 0.44);
   },
-
   buildComplete() {
     const arr = new Float32Array(Math.floor(this.SR * 2.0));
     const notes = [392.00, 440.00, 523.25, 659.25, 783.99, 1046.5];
     notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.10, 1.30, 0.48 - idx * 0.03, "soft"));
-    return this.normalize(arr, 0.44);
+    return this.normalize(arr, 0.46);
   },
 
-  // --- 5 Selectable Ambient BGM Tracks (Lazy-generated & cached) ---
+  // --- 5 Built-in Ambient BGM Builders ---
   buildBGMTrack(trackId) {
     const sr = this.SR;
     const arr = new Float32Array(Math.floor(sr * 16.0));
 
     if (trackId === "moonpiano") {
-      // Track 2: Moonlit Felt Piano (Dm9 -> G13 -> Cmaj9 -> A7sus4)
       const prog = [
         { pad: [73.42, 220.0], ch: [146.83, 220.0, 261.63, 329.63], mel: [[0.0, 349.23], [0.85, 440.0], [1.75, 523.25], [2.85, 493.88], [3.4, 440.0]] },
         { pad: [98.0,  246.94], ch: [98.0,   196.0, 246.94, 329.63], mel: [[0.0, 293.66], [0.95, 392.0], [1.95, 493.88], [3.05, 440.0]] },
@@ -2841,11 +3504,10 @@ const Sound = {
         p.ch.forEach((f, j) => this.addNote(arr, f, t0 + j * 0.045, 3.7, j === 0 ? 0.24 : 0.16, "piano"));
         p.mel.forEach(([dt, f]) => this.addNote(arr, f, t0 + dt, 2.3, 0.21, "piano"));
       });
-      return this.normalize(arr, 0.24, 0.05);
+      return this.normalize(arr, 0.30, 0.05);
     }
 
     if (trackId === "kalimba") {
-      // Track 3: Warm Wooden Kalimba (Gmaj9 -> Em9 -> Cmaj9 -> D6/9)
       const prog = [
         { pad: [98.00, 146.83, 246.94], notes: [[0.0, 293.66], [0.04, 392.00], [0.5, 493.88], [1.0, 587.33], [1.5, 493.88], [2.0, 659.25], [2.5, 587.33], [3.0, 493.88], [3.5, 440.00]] },
         { pad: [82.41, 123.47, 196.00], notes: [[0.0, 246.94], [0.04, 329.63], [0.5, 392.00], [1.0, 493.88], [1.5, 440.00], [2.0, 587.33], [2.5, 493.88], [3.0, 392.00], [3.5, 440.00]] },
@@ -2857,11 +3519,10 @@ const Sound = {
         p.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.14 : 0.10, "pad"));
         p.notes.forEach(([dt, f]) => this.addNote(arr, f, t0 + dt, 1.85, (dt === 0.0 || dt === 1.0 || dt === 2.0) ? 0.24 : 0.18, "kalimba"));
       });
-      return this.normalize(arr, 0.22, 0.06);
+      return this.normalize(arr, 0.28, 0.06);
     }
 
     if (trackId === "bowls") {
-      // Track 4: Crystal Singing Bowls (Meditative Resonance)
       const hits = [
         [0.0, 220.00, 6.2, 0.34], [1.5, 329.63, 5.5, 0.22],
         [4.0, 174.61, 6.2, 0.34], [5.8, 261.63, 5.2, 0.22],
@@ -2869,11 +3530,10 @@ const Sound = {
         [12.0, 164.81, 5.8, 0.32], [13.4, 246.94, 4.4, 0.20]
       ];
       hits.forEach(([st, f, dur, amp]) => this.addNote(arr, f, st, dur, amp, "bowl"));
-      return this.normalize(arr, 0.21, 0.06);
+      return this.normalize(arr, 0.27, 0.06);
     }
 
     if (trackId === "tide") {
-      // Track 5: Midnight Tide (Cool nocturnal ambient chords + drifting Rhodes chimes)
       const prog = [
         { pad: [87.31, 174.61, 220.0, 261.63, 329.63], chimes: [523.25, 440.0, 392.0, 440.0] },
         { pad: [82.41, 164.81, 196.0, 246.94, 293.66], chimes: [493.88, 392.0, 329.63, 392.0] },
@@ -2885,10 +3545,9 @@ const Sound = {
         p.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.20 : 0.13, "pad"));
         p.chimes.forEach((f, s) => this.addNote(arr, f, t0 + 0.4 + s * 0.9, 1.85, 0.13, "piano"));
       });
-      return this.normalize(arr, 0.22, 0.06);
+      return this.normalize(arr, 0.28, 0.06);
     }
 
-    // Track 1 (Default): Starlight Harp (Classic original)
     const chords = [
       { pad: [110.0, 164.81, 261.63, 329.63], arp: [329.63, 440.0, 493.88, 523.25, 659.25, 523.25, 493.88, 440.0] },
       { pad: [87.31, 130.81, 220.0,  329.63], arp: [349.23, 440.0, 523.25, 659.25, 880.0,  659.25, 523.25, 440.0] },
@@ -2900,15 +3559,90 @@ const Sound = {
       ch.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.24 : 0.16, "pad"));
       ch.arp.forEach((f, s) => this.addNote(arr, f, t0 + s * 0.5, 1.55, 0.15, "harp"));
     });
-    return this.normalize(arr, 0.22, 0.04);
+    return this.normalize(arr, 0.28, 0.04);
   },
 
-  getBgmUrl(trackId) {
-    const id = BGM_TRACKS.some(t => t.id === trackId) ? trackId : "starlight";
-    if (!this.bgmCache[id]) {
-      this.bgmCache[id] = this.encodeWavUrl(this.buildBGMTrack(id));
+  // --- 3 Warm Organic Environmental Ambient Loops (Seamless Crossfade!) ---
+  buildAmbientSamples(ambId) {
+    const sr = this.SR;
+    const N = sr * 10;
+    const xf = Math.floor(0.6 * sr);
+    const arr = new Float32Array(N);
+
+    if (ambId === "rain") {
+      let b0 = 0, b1 = 0, b2 = 0, lp = 0;
+      for (let i = 0; i < N; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        const pink = b0 + b1 + b2 + w * 0.015;
+        lp = lp * 0.78 + pink * 0.22;
+        const swell = 0.85 + 0.15 * Math.sin(2 * Math.PI * (i / N) * 2.0);
+        arr[i] = lp * swell;
+      }
+      for (let d = 0; d < 26; d++) {
+        const i0 = Math.floor((0.2 + Math.random() * 9.0) * sr);
+        const f0 = 520 + Math.random() * 380;
+        const dur = Math.floor(0.055 * sr);
+        for (let k = 0; k < dur && i0 + k < N; k++) {
+          const t = k / sr;
+          const env = Math.sin(Math.PI * (k / dur)) * Math.exp(-t * 35);
+          arr[i0 + k] += 0.08 * Math.sin(2 * Math.PI * (f0 * (1 + 0.22 * t / 0.055)) * t) * env;
+        }
+      }
+    } else if (ambId === "fireplace") {
+      let lp1 = 0, lp2 = 0;
+      for (let i = 0; i < N; i++) {
+        const w = Math.random() * 2 - 1;
+        lp1 = lp1 * 0.965 + w * 0.035;
+        lp2 = lp2 * 0.93 + lp1 * 0.07;
+        const t = i / sr;
+        const flicker = 0.75 + 0.25 * Math.sin(2 * Math.PI * t * 0.85) * Math.sin(2 * Math.PI * t * 0.31);
+        arr[i] = lp2 * 4.2 * flicker;
+      }
+      for (let c = 0; c < 34; c++) {
+        const i0 = Math.floor((0.15 + Math.random() * 9.0) * sr);
+        const clen = Math.floor((0.012 + Math.random() * 0.022) * sr);
+        const amp = 0.05 + Math.random() * 0.09;
+        let clp = 0;
+        for (let k = 0; k < clen && i0 + k < N; k++) {
+          const u = k / clen;
+          const env = Math.sin(Math.PI * u) * Math.exp(-u * 4.5);
+          const cw = Math.random() * 2 - 1;
+          clp = clp * 0.45 + cw * 0.55;
+          arr[i0 + k] += clp * env * amp;
+        }
+      }
+    } else if (ambId === "wind") {
+      let wp1 = 0, wp2 = 0;
+      for (let i = 0; i < N; i++) {
+        const w = Math.random() * 2 - 1;
+        wp1 = wp1 * 0.94 + w * 0.06;
+        wp2 = wp2 * 0.88 + wp1 * 0.12;
+        const gust = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(2 * Math.PI * (i / (N - xf))));
+        arr[i] = (wp1 - wp2 * 0.7) * 1.8 * gust;
+      }
+      const chimes = [[0.8, 523.25], [1.35, 659.25], [3.4, 783.99], [4.0, 587.33], [6.5, 880.0], [7.1, 659.25], [8.2, 523.25]];
+      chimes.forEach(([st, freq]) => {
+        const i0 = Math.floor(st * sr);
+        const dur = Math.floor(2.1 * sr);
+        const att = Math.floor(0.015 * sr);
+        for (let k = 0; k < dur && i0 + k < N; k++) {
+          const t = k / sr;
+          const env = k < att ? (k / att) : Math.exp(-t * 2.1);
+          arr[i0 + k] += (0.75 * Math.sin(2 * Math.PI * freq * t) + 0.25 * Math.sin(2 * Math.PI * freq * 2.01 * t) * Math.exp(-t * 4.0)) * env * 0.10;
+        }
+      });
     }
-    return this.bgmCache[id];
+
+    const out = new Float32Array(N - xf);
+    for (let i = 0; i < N - xf; i++) out[i] = arr[i];
+    for (let i = 0; i < xf; i++) {
+      const a = i / xf;
+      out[i] = arr[i] * a + arr[N - xf + i] * (1 - a);
+    }
+    return this.normalize(out, 0.26);
   },
 
   init() {
@@ -2916,52 +3650,34 @@ const Sound = {
     this.ready = true;
     this.setPlaybackSession();
 
-    const makePool = (key, samples, count = 2, vol = 0.95) => {
-      this.sfxSamples[key] = { samples, vol };
+    const makeSfx = (key, samples) => {
+      this.sfxSamples[key] = samples;
       const url = this.encodeWavUrl(samples);
       this.sfxPools[key] = {
         idx: 0,
-        els: Array.from({ length: count }, () => {
+        els: Array.from({ length: 2 }, () => {
           const a = new Audio(url);
           a.preload = "auto";
-          a.volume = vol;
+          a.volume = prefs.sfxVol;
           return a;
         })
       };
     };
 
-    makePool("tap", this.buildTap(), 2, 0.95);
-    makePool("pick", this.buildPick(), 2, 0.95);
-    makePool("shuffle", this.buildShuffle(), 1, 0.92);
-    makePool("flipUp", this.buildFlip(false), 2, 0.95);
-    makePool("flipRev", this.buildFlip(true), 2, 0.95);
-    makePool("complete", this.buildComplete(), 1, 0.95);
+    makeSfx("tap", this.buildTap());
+    makeSfx("pick", this.buildPick());
+    makeSfx("shuffle", this.buildShuffle());
+    makeSfx("pulse", this.buildPulse());
+    makeSfx("flipUp", this.buildFlip(false));
+    makeSfx("flipRev", this.buildFlip(true));
+    makeSfx("complete", this.buildComplete());
 
-    const bgm = new Audio();
-    bgm.loop = true;
-    bgm.preload = "auto";
-    bgm.volume = 1.0;
-    this.bgmAudio = bgm;
-    this.loadBgmTrack(prefs.bgmTrack || "starlight", false);
-  },
-
-  loadBgmTrack(trackId, autoPlay = false) {
-    this.init();
-    const id = BGM_TRACKS.some(t => t.id === trackId) ? trackId : "starlight";
-    if (this.activeBgmId !== id) {
-      const wasPlaying = this.bgmAudio && !this.bgmAudio.paused;
-      if (this.bgmAudio) this.bgmAudio.pause();
-      this.bgmAudio.src = this.getBgmUrl(id);
-      this.bgmAudio.currentTime = 0;
-      this.activeBgmId = id;
-      if (autoPlay || (prefs.bgm && wasPlaying)) {
-        this.setPlaybackSession();
-        this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
-      }
-    } else if (autoPlay && prefs.bgm && this.bgmAudio.paused) {
-      this.setPlaybackSession();
-      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
-    }
+    // Tiny silent WAV keepalive keeps iOS Safari AudioSession in 'playback' mode even with mute switch on
+    const silentUrl = this.encodeWavUrl(new Float32Array(Math.floor(this.SR * 0.5)));
+    const ka = new Audio(silentUrl);
+    ka.loop = true;
+    ka.volume = 0.01;
+    this.keepAliveAudio = ka;
   },
 
   ensureWebAudio() {
@@ -2970,14 +3686,27 @@ const Sound = {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
         this.ctx = new AC();
+        let dest = this.ctx.destination;
         if (this.ctx.createDynamicsCompressor) {
           const comp = this.ctx.createDynamicsCompressor();
           comp.threshold.value = -10;
           comp.knee.value = 18;
           comp.ratio.value = 4;
-          comp.connect(this.ctx.destination);
+          comp.connect(dest);
           this.compressor = comp;
+          dest = comp;
         }
+        this.bgmGain = this.ctx.createGain();
+        this.bgmGain.gain.value = prefs.bgmVol;
+        this.bgmGain.connect(dest);
+
+        this.sfxGain = this.ctx.createGain();
+        this.sfxGain.gain.value = prefs.sfxVol;
+        this.sfxGain.connect(dest);
+
+        this.ambGain = this.ctx.createGain();
+        this.ambGain.gain.value = prefs.ambVol;
+        this.ambGain.connect(dest);
       }
     }
     if (this.ctx && this.ctx.state === "suspended") {
@@ -2986,38 +3715,255 @@ const Sound = {
     return this.ctx;
   },
 
-  getCachedAudioBuffer(ctx, key) {
-    if (this.sfxAudioBuffers[key]) return this.sfxAudioBuffers[key];
-    const item = this.sfxSamples[key];
-    if (!item) return null;
-    const ab = ctx.createBuffer(1, item.samples.length, this.SR);
-    ab.getChannelData(0).set(item.samples);
-    this.sfxAudioBuffers[key] = ab;
+  applyVolumes() {
+    if (this.bgmGain) this.bgmGain.gain.value = prefs.bgmVol;
+    if (this.sfxGain) this.sfxGain.gain.value = prefs.sfxVol;
+    if (this.ambGain) this.ambGain.gain.value = prefs.ambVol;
+    if (this.bgmFallbackAudio) this.bgmFallbackAudio.volume = prefs.bgmVol;
+    Object.values(this.sfxPools).forEach(p => p.els.forEach(a => { a.volume = prefs.sfxVol; }));
+  },
+
+  kickKeepAlive() {
+    if (this.keepAliveAudio && this.keepAliveAudio.paused && (prefs.bgm || prefs.ambient !== "off" || prefs.sound)) {
+      this.keepAliveAudio.play().catch(() => {});
+    }
+  },
+
+  stopBgmNodes() {
+    if (this.bgmNode) {
+      try { this.bgmNode.stop(); this.bgmNode.disconnect(); } catch (e) {}
+      this.bgmNode = null;
+    }
+    if (this.bgmFallbackAudio) {
+      try { this.bgmFallbackAudio.pause(); } catch (e) {}
+    }
+  },
+
+  getBgmAudioBuffer(ctx, trackId) {
+    if (this.bgmBufferCache[trackId]) return this.bgmBufferCache[trackId];
+    const samples = this.buildBGMTrack(trackId);
+    const ab = ctx.createBuffer(1, samples.length, this.SR);
+    ab.getChannelData(0).set(samples);
+    this.bgmBufferCache[trackId] = ab;
     return ab;
+  },
+
+  async loadCustomMp3FromDB() {
+    try {
+      const rec = await TarotDB.get("audio", "custom_bgm");
+      if (rec && rec.blob) {
+        prefs.customMp3Name = rec.name || "本地音乐";
+        if (this.customMp3Url) URL.revokeObjectURL(this.customMp3Url);
+        this.customMp3Url = URL.createObjectURL(rec.blob);
+        this.customMp3Buffer = null;
+        if (rec.blob.size <= 16 * 1024 * 1024) {
+          const ctx = this.ensureWebAudio();
+          if (ctx) {
+            try {
+              const arrBuf = await rec.blob.arrayBuffer();
+              this.customMp3Buffer = await ctx.decodeAudioData(arrBuf.slice(0));
+            } catch (_) { this.customMp3Buffer = null; }
+          }
+        }
+        renderBgmUI();
+        if (prefs.bgm && prefs.bgmTrack === "custom_mp3" && this.bgmStarted) {
+          this.loadBgmTrack("custom_mp3", true);
+        }
+      }
+    } catch (e) {}
+  },
+
+  async importCustomMp3File(file) {
+    if (!file) return;
+    showToast("正在导入本地音乐，请稍候…");
+    try {
+      await TarotDB.put("audio", { id: "custom_bgm", name: file.name, blob: file, size: file.size });
+      prefs.customMp3Name = file.name;
+      prefs.bgmTrack = "custom_mp3";
+      prefs.bgm = true;
+      savePrefs();
+      if (this.customMp3Url) URL.revokeObjectURL(this.customMp3Url);
+      this.customMp3Url = URL.createObjectURL(file);
+      this.customMp3Buffer = null;
+
+      const ctx = this.ensureWebAudio();
+      if (ctx && file.size <= 16 * 1024 * 1024) {
+        try {
+          const arrBuf = await file.arrayBuffer();
+          this.customMp3Buffer = await ctx.decodeAudioData(arrBuf.slice(0));
+        } catch (_) { this.customMp3Buffer = null; }
+      }
+      this.activeBgmId = null;
+      this.loadBgmTrack("custom_mp3", true);
+      syncHeaderIcons();
+      renderBgmUI();
+      showToast(`已设为专属背景音乐：${file.name}`);
+    } catch (e) {
+      showToast("音频导入失败，请换一个 MP3/M4A 文件试试");
+    }
+  },
+
+  async clearCustomMp3() {
+    try { await TarotDB.del("audio", "custom_bgm"); } catch (e) {}
+    if (this.customMp3Url) { URL.revokeObjectURL(this.customMp3Url); this.customMp3Url = null; }
+    this.customMp3Buffer = null;
+    prefs.customMp3Name = "";
+    if (prefs.bgmTrack === "custom_mp3") prefs.bgmTrack = "starlight";
+    savePrefs();
+    this.activeBgmId = null;
+    if (prefs.bgm) this.loadBgmTrack(prefs.bgmTrack, true);
+    renderBgmUI();
+    showToast("已移除自定义音乐");
+  },
+
+  loadBgmTrack(trackId, autoPlay = false) {
+    this.init();
+    const validBuiltin = BGM_TRACKS.some(t => t.id === trackId);
+    const id = (trackId === "custom_mp3" && (this.customMp3Buffer || this.customMp3Url))
+      ? "custom_mp3"
+      : (validBuiltin ? trackId : "starlight");
+
+    if (!autoPlay && !prefs.bgm) {
+      this.activeBgmId = id;
+      return;
+    }
+
+    const startNow = () => {
+      this.stopBgmNodes();
+      this.activeBgmId = id;
+      if (!prefs.bgm) return;
+      this.kickKeepAlive();
+
+      const ctx = this.ensureWebAudio();
+      if (id === "custom_mp3") {
+        if (ctx && this.customMp3Buffer) {
+          const src = ctx.createBufferSource();
+          src.buffer = this.customMp3Buffer;
+          src.loop = true;
+          src.connect(this.bgmGain);
+          src.start(0);
+          this.bgmNode = src;
+          this.bgmStarted = true;
+          return;
+        }
+        if (this.customMp3Url) {
+          if (!this.bgmFallbackAudio) {
+            this.bgmFallbackAudio = new Audio();
+            this.bgmFallbackAudio.loop = true;
+          }
+          this.bgmFallbackAudio.src = this.customMp3Url;
+          this.bgmFallbackAudio.volume = prefs.bgmVol;
+          this.bgmFallbackAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+          return;
+        }
+      }
+
+      if (ctx) {
+        const ab = this.getBgmAudioBuffer(ctx, id);
+        const src = ctx.createBufferSource();
+        src.buffer = ab;
+        src.loop = true;
+        src.connect(this.bgmGain);
+        src.start(0);
+        this.bgmNode = src;
+        this.bgmStarted = true;
+      }
+    };
+
+    const ctx = this.ensureWebAudio();
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().then(startNow).catch(startNow);
+    } else {
+      startNow();
+    }
+  },
+
+  syncAmbient() {
+    this.init();
+    const id = prefs.ambient || "off";
+    if (this.ambNode) {
+      try { this.ambNode.stop(); this.ambNode.disconnect(); } catch (e) {}
+      this.ambNode = null;
+    }
+    this.activeAmbId = id;
+    if (id === "off") return;
+
+    const startAmb = () => {
+      const ctx = this.ensureWebAudio();
+      if (!ctx) return;
+      this.kickKeepAlive();
+      if (!this.ambBufferCache[id]) {
+        const samples = this.buildAmbientSamples(id);
+        const ab = ctx.createBuffer(1, samples.length, this.SR);
+        ab.getChannelData(0).set(samples);
+        this.ambBufferCache[id] = ab;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = this.ambBufferCache[id];
+      src.loop = true;
+      src.connect(this.ambGain);
+      src.start(0);
+      this.ambNode = src;
+    };
+
+    const ctx = this.ensureWebAudio();
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().then(startAmb).catch(() => {});
+    } else {
+      startAmb();
+    }
   },
 
   unlockFromGesture() {
     this.init();
     this.ensureWebAudio();
-    if (prefs.bgm && this.bgmAudio && this.bgmAudio.paused) {
+    this.kickKeepAlive();
+    if (prefs.bgm && !this.bgmNode && (!this.bgmFallbackAudio || this.bgmFallbackAudio.paused)) {
       this.loadBgmTrack(prefs.bgmTrack || "starlight", true);
+    }
+    if (prefs.ambient && prefs.ambient !== "off" && !this.ambNode) {
+      this.syncAmbient();
     }
   },
 
   syncBGM() {
     this.init();
-    if (!this.bgmAudio) return;
     if (prefs.bgm) {
       this.loadBgmTrack(prefs.bgmTrack || "starlight", true);
     } else {
-      this.bgmAudio.pause();
+      this.stopBgmNodes();
     }
+  },
+
+  pauseAll() {
+    this.stopBgmNodes();
+    if (this.ambNode) {
+      try { this.ambNode.stop(); this.ambNode.disconnect(); } catch (e) {}
+      this.ambNode = null;
+    }
+    if (this.keepAliveAudio) this.keepAliveAudio.pause();
+  },
+
+  resumeAll() {
+    if (!this.bgmStarted && prefs.ambient === "off") return;
+    if (prefs.bgm) this.loadBgmTrack(prefs.bgmTrack || "starlight", true);
+    if (prefs.ambient && prefs.ambient !== "off") this.syncAmbient();
+  },
+
+  getCachedAudioBuffer(ctx, key) {
+    if (this.sfxAudioBuffers[key]) return this.sfxAudioBuffers[key];
+    const samples = this.sfxSamples[key];
+    if (!samples) return null;
+    const ab = ctx.createBuffer(1, samples.length, this.SR);
+    ab.getChannelData(0).set(samples);
+    this.sfxAudioBuffers[key] = ab;
+    return ab;
   },
 
   playBufferWebAudio(key) {
     const ctx = this.ensureWebAudio();
-    const item = this.sfxSamples[key];
-    if (!ctx || !item) return false;
+    const samples = this.sfxSamples[key];
+    if (!ctx || !samples) return false;
 
     const fire = () => {
       try {
@@ -3025,46 +3971,33 @@ const Sound = {
         if (!ab) return;
         const src = ctx.createBufferSource();
         src.buffer = ab;
-        const g = ctx.createGain();
-        g.gain.value = item.vol;
-        src.connect(g);
-        g.connect(this.compressor || ctx.destination);
+        src.connect(this.sfxGain || this.compressor || ctx.destination);
         src.start(0);
       } catch (e) {}
     };
 
-    if (ctx.state === "running") {
-      fire();
-      return true;
-    }
-    if (ctx.state === "suspended") {
-      ctx.resume().then(fire).catch(() => {});
-      return true;
-    }
+    if (ctx.state === "running") { fire(); return true; }
+    if (ctx.state === "suspended") { ctx.resume().then(fire).catch(() => {}); return true; }
     return false;
   },
 
   playSFX(key, fromTimer = false) {
-    if (!prefs.sound) return;
+    if (!prefs.sound || prefs.sfxVol <= 0.01) return;
     this.init();
     this.setPlaybackSession();
     if (this.playBufferWebAudio(key)) return;
     if (fromTimer) return;
-
     const pool = this.sfxPools[key];
     if (pool && pool.els.length) {
       const a = pool.els[pool.idx % pool.els.length];
       pool.idx++;
-      try {
-        a.currentTime = 0;
-        const p = a.play();
-        if (p && p.catch) p.catch(() => {});
-      } catch (e) {}
+      try { a.currentTime = 0; a.play().catch(() => {}); } catch (e) {}
     }
   },
 
   tap() { this.playSFX("tap"); },
   shuffle() { this.playSFX("shuffle"); },
+  pulse() { this.playSFX("pulse", true); },
   pick() { this.playSFX("pick"); },
   flip(reversed, fromTimer = false) { this.playSFX(reversed ? "flipRev" : "flipUp", fromTimer); },
   complete() { this.playSFX("complete", true); }
@@ -3075,13 +4008,12 @@ const Sound = {
   window.addEventListener(ev, () => Sound.unlockFromGesture(), { once: true, passive: true });
 });
 
-// Pause BGM cleanly when app goes to background, resume when returning
+// Pause BGM & Ambient cleanly when app goes to background, resume when returning
 document.addEventListener("visibilitychange", () => {
-  if (!Sound.bgmAudio) return;
   if (document.hidden) {
-    Sound.bgmAudio.pause();
-  } else if (prefs.bgm && Sound.bgmStarted) {
-    Sound.bgmAudio.play().catch(() => {});
+    Sound.pauseAll();
+  } else {
+    Sound.resumeAll();
   }
 });
 
@@ -3098,6 +4030,9 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && location.h
 let svgUidCounter = 0;
 
 function renderCardBackSVG(themeKey = prefs.theme) {
+  if (prefs.useDeckBack && state.activeDeckObj && state.activeDeckObj.cards && state.activeDeckObj.cards.back && themeKey === prefs.theme) {
+    return `<div class="custom-art-card"><img src="${state.activeDeckObj.cards.back}" alt="牌背" /><div class="custom-art-frame"></div></div>`;
+  }
   const th = BACK_THEMES[themeKey] || BACK_THEMES.midnight;
   const uid = "bk" + (++svgUidCounter);
   let centerArt = "";
@@ -3669,7 +4604,11 @@ function getMinorScene(card) {
   return { c1, c2, c3, art };
 }
 
-function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
+function renderCardFrontSVG(card, styleKey = prefs.frontStyle, ignoreCustomDeck = false) {
+  if (!ignoreCustomDeck && state.activeDeckObj && state.activeDeckObj.cards && state.activeDeckObj.cards[String(card.id)]) {
+    const src = state.activeDeckObj.cards[String(card.id)];
+    return `<div class="custom-art-card"><img src="${src}" alt="${card.name}" /><div class="custom-art-frame"></div><div class="custom-art-label">${card.numeral} · ${card.name}</div></div>`;
+  }
   const uid = "cf" + (++svgUidCounter);
   const scene = card.arcana === "major" ? getMajorScene(card.id, uid) : getMinorScene(card);
   const st = styleKey || "stained";
@@ -3687,23 +4626,36 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
   let frameDecor = "";
   let showLeadLines = true;
 
+  let behindArt = "";
   if (st === "ink") {
-    baseFill = "#f4eee0";
-    borderCol = "#3a3f46";
-    badgeFill = "#f7f2e7";
-    plaqueFill = "rgba(247,242,231,0.92)";
-    titleCol = "#22262b";
-    subCol = "#6f747d";
-    bgStop1 = "#e9e2d2";
-    bgStop2 = "#c4c9cf";
-    glowCol = "#ffffff";
+    // High-Contrast Eastern Ink Wash (宣纸留白 + 远景淡墨云雾 + 焦墨勾边前景 + 朱砂印)
+    baseFill = "#f6f1e4";
+    borderCol = "#262a30";
+    badgeFill = "#f9f5eb";
+    plaqueFill = "rgba(249,245,235,0.96)";
+    titleCol = "#1a1e24";
+    subCol = "#5c626b";
+    bgStop1 = "#f5efe1";
+    bgStop2 = "#e5dcc9";
+    glowCol = "#fffdf7";
     showLeadLines = false;
-    extraDefs = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.38 0.34 0.14 0 0.05  0.34 0.34 0.16 0 0.05  0.30 0.32 0.24 0 0.06  0 0 0 1 0"/></filter>
-                 <filter id="${uid}mist"><feGaussianBlur stdDeviation="8"/></filter>`;
-    artFilter = `filter="url(#${uid}flt)" opacity="0.88"`;
-    overlayTint = `<ellipse cx="64" cy="236" rx="58" ry="18" fill="#f7f2e7" opacity="0.65" filter="url(#${uid}mist)"/>
-                   <ellipse cx="142" cy="70" rx="46" ry="14" fill="#f7f2e7" opacity="0.52" filter="url(#${uid}mist)"/>`;
-    frameDecor = `<rect x="160" y="232" width="16" height="22" rx="2" fill="#b83b2a" opacity="0.88"/>
+    // Remap bright fills to rich sumi-ink tones + add crisp 1.15px dark calligraphy contour around EVERY element!
+    extraDefs = `<filter id="${uid}flt" x="-12%" y="-12%" width="124%" height="124%">
+                   <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+                   <feFlood flood-color="#1b1f25" flood-opacity="0.90" result="inkCol"/>
+                   <feComposite in="inkCol" in2="thick" operator="in" result="outline"/>
+                   <feColorMatrix in="SourceGraphic" type="matrix" result="toned"
+                     values="0.34 0.16 0.05 0 0.06  0.16 0.26 0.09 0 0.05  0.13 0.19 0.22 0 0.06  0 0 0 1 0"/>
+                   <feMerge><feMergeNode in="outline"/><feMergeNode in="toned"/></feMerge>
+                 </filter>
+                 <filter id="${uid}mist"><feGaussianBlur stdDeviation="7"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    // Mist and distant ink mountains sit BEHIND the foreground subject so nothing is obscured!
+    behindArt = `<path d="M16,242 Q58,196 104,224 Q146,188 184,226 L184,264 L16,264 Z" fill="#9ea4ad" opacity="0.22"/>
+                 <ellipse cx="64" cy="238" rx="54" ry="14" fill="#f8f4ea" opacity="0.58" filter="url(#${uid}mist)"/>
+                 <ellipse cx="140" cy="68" rx="44" ry="12" fill="#f8f4ea" opacity="0.48" filter="url(#${uid}mist)"/>`;
+    overlayTint = "";
+    frameDecor = `<rect x="160" y="232" width="16" height="22" rx="2" fill="#b83b2a" opacity="0.92"/>
                   <text x="168" y="246" text-anchor="middle" fill="#f7f2e7" font-size="8" font-family="Noto Serif SC, serif">印</text>`;
   } else if (st === "botanical") {
     baseFill = "#182b22";
@@ -3813,6 +4765,7 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
       <rect x="16" y="18" width="168" height="246" fill="url(#${uid}bg)"/>
       <rect x="16" y="18" width="168" height="246" fill="url(#${uid}glow)"/>
       ${showLeadLines ? `<line x1="100" y1="20" x2="100" y2="262" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/><circle cx="100" cy="148" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>` : ""}
+      ${behindArt}
       <g ${artFilter}>${scene.art}</g>
       ${overlayTint}
     </g>
@@ -3917,13 +4870,20 @@ function initSetupUI() {
   $("customSpreadBox").classList.toggle("show", state.spreadId === "custom");
   renderCustomLabels();
 
-  // Live Card Design Preview (Back + Star XVII Front sample)
+  // Live Card Design Preview (Back + Front sample; auto-showcases custom image deck if active)
   const curBack = BACK_THEMES[prefs.theme] || BACK_THEMES.midnight;
   const curFront = FRONT_STYLES[prefs.frontStyle] || FRONT_STYLES.stained;
   $("previewBackCard").innerHTML = renderCardBackSVG(prefs.theme);
-  $("previewBackName").textContent = curBack.name;
-  $("previewFrontCard").innerHTML = renderCardFrontSVG(CARDS[17], prefs.frontStyle); // XVII The Star showcase
-  $("previewFrontName").textContent = curFront.name;
+  $("previewBackName").textContent = (prefs.useDeckBack && state.activeDeckObj && state.activeDeckObj.hasBack)
+    ? `${state.activeDeckObj.name} · 牌背`
+    : curBack.name;
+  let sampleCard = CARDS[17];
+  if (state.activeDeckObj && state.activeDeckObj.cards && !state.activeDeckObj.cards["17"]) {
+    const firstId = Object.keys(state.activeDeckObj.cards).find(k => k !== "back");
+    if (firstId !== undefined && CARDS[+firstId]) sampleCard = CARDS[+firstId];
+  }
+  $("previewFrontCard").innerHTML = renderCardFrontSVG(sampleCard, prefs.frontStyle);
+  $("previewFrontName").textContent = state.activeDeckObj ? state.activeDeckObj.name : curFront.name;
 
   // 9 Card Back Themes
   $("themeRow").innerHTML = Object.entries(BACK_THEMES).map(([k, v]) => `
@@ -3938,6 +4898,7 @@ function initSetupUI() {
       Haptics.tap();
       Sound.tap();
       prefs.theme = btn.dataset.theme;
+      prefs.useDeckBack = false;
       savePrefs();
       initSetupUI();
       showToast(`已切换牌背：${BACK_THEMES[prefs.theme].name}`);
@@ -3957,6 +4918,10 @@ function initSetupUI() {
       Haptics.tap();
       Sound.tap();
       prefs.frontStyle = btn.dataset.style;
+      if (prefs.activeDeckId) {
+        prefs.activeDeckId = "";
+        state.activeDeckObj = null;
+      }
       savePrefs();
       initSetupUI();
       showToast(`已切换牌面风格：${FRONT_STYLES[prefs.frontStyle].name}`);
@@ -3976,9 +4941,13 @@ function initSetupUI() {
   $("btnStartRitual").textContent = isTable ? "✦ 铺开桌布 · 进入占卜桌 ✦" : "✦ 开始洗牌与占卜 ✦";
   renderClothUI();
 
+  // Sync active Custom Image Deck banner
+  updateDeckPackBanner();
+
   // Segmented toggles
   syncSegmented("deckModeSeg", prefs.deckMode);
   syncSegmented("revModeSeg", prefs.revMode);
+  syncSegmented("cutModeSeg", prefs.cutDeck);
   syncHeaderIcons();
 }
 
@@ -3999,7 +4968,7 @@ function syncSegmented(id, val) {
 }
 
 function syncHeaderIcons() {
-  $("btnBgm").classList.toggle("off", !prefs.bgm);
+  $("btnBgm").classList.toggle("off", !prefs.bgm && prefs.ambient === "off");
   $("btnSound").textContent = prefs.sound ? "🔊" : "🔇";
   $("btnSound").classList.toggle("off", !prefs.sound);
   const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
@@ -4008,6 +4977,9 @@ function syncHeaderIcons() {
 }
 
 function getBgmTrackObj(id = prefs.bgmTrack) {
+  if (id === "custom_mp3" && prefs.customMp3Name) {
+    return { id: "custom_mp3", name: "本地：" + prefs.customMp3Name.replace(/\.[^.]+$/, "").slice(0, 10), desc: prefs.customMp3Name, icon: "🎧" };
+  }
   return BGM_TRACKS.find(t => t.id === id) || BGM_TRACKS[0];
 }
 
@@ -4024,14 +4996,33 @@ function selectBgmTrack(trackId) {
   showToast(`已切换背景音乐：${obj.name}`);
 }
 
+function selectAmbientTrack(ambId) {
+  Haptics.tap();
+  Sound.tap();
+  prefs.ambient = ambId;
+  savePrefs();
+  syncHeaderIcons();
+  Sound.syncAmbient();
+  renderBgmUI();
+  const obj = AMBIENT_TRACKS.find(a => a.id === ambId) || AMBIENT_TRACKS[0];
+  showToast(ambId === "off" ? "环境白噪音已关闭" : `已叠加环境音：${obj.name}`);
+}
+
 function renderBgmUI() {
   const cur = getBgmTrackObj();
+  const ambObj = AMBIENT_TRACKS.find(a => a.id === prefs.ambient) || AMBIENT_TRACKS[0];
+
   if ($("bgmCurrentHint")) $("bgmCurrentHint").textContent = prefs.bgm ? `${cur.icon} ${cur.name}` : "已关闭";
-  if ($("readingBgmName")) $("readingBgmName").textContent = prefs.bgm ? cur.name : "音乐已关";
-  if ($("tableBgmName")) $("tableBgmName").textContent = prefs.bgm ? cur.name : "已关";
+  if ($("ambCurrentHint")) $("ambCurrentHint").textContent = prefs.ambient !== "off" ? `${ambObj.icon} ${ambObj.name}` : "已关闭";
+  if ($("readingBgmName")) $("readingBgmName").textContent = prefs.bgm ? cur.name : (prefs.ambient !== "off" ? ambObj.name : "调音台");
+  if ($("tableBgmName")) $("tableBgmName").textContent = prefs.bgm ? cur.name : (prefs.ambient !== "off" ? ambObj.name : "调音");
+
+  const allTracks = prefs.customMp3Name
+    ? [{ id: "custom_mp3", name: "本地音乐", desc: prefs.customMp3Name, icon: "🎧" }, ...BGM_TRACKS]
+    : BGM_TRACKS;
 
   if ($("bgmRow")) {
-    $("bgmRow").innerHTML = BGM_TRACKS.map(t => `
+    $("bgmRow").innerHTML = allTracks.map(t => `
       <button class="bgm-chip ${prefs.bgmTrack === t.id && prefs.bgm ? "active" : ""}" data-bgm="${t.id}">
         <span>${t.icon}</span>
         <span>${t.name}</span>
@@ -4042,20 +5033,58 @@ function renderBgmUI() {
     });
   }
 
+  if ($("ambRow")) {
+    $("ambRow").innerHTML = AMBIENT_TRACKS.map(a => `
+      <button class="bgm-chip ${prefs.ambient === a.id ? "active" : ""}" data-amb="${a.id}">
+        <span>${a.icon}</span>
+        <span>${a.name}</span>
+      </button>
+    `).join("");
+    $("ambRow").querySelectorAll(".bgm-chip").forEach(btn => {
+      btn.onclick = () => selectAmbientTrack(btn.dataset.amb);
+    });
+  }
+
+  // Sync Mixer Modal sliders, ambient grid, tracks list & custom MP3 row
+  if ($("volBgmSlider")) {
+    $("volBgmSlider").value = Math.round(prefs.bgmVol * 100);
+    $("volBgmVal").textContent = Math.round(prefs.bgmVol * 100) + "%";
+    $("volSfxSlider").value = Math.round(prefs.sfxVol * 100);
+    $("volSfxVal").textContent = Math.round(prefs.sfxVol * 100) + "%";
+    $("volAmbSlider").value = Math.round(prefs.ambVol * 100);
+    $("volAmbVal").textContent = Math.round(prefs.ambVol * 100) + "%";
+  }
+
+  if ($("ambModalGrid")) {
+    $("ambModalGrid").innerHTML = AMBIENT_TRACKS.map(a => `
+      <button class="amb-chip ${prefs.ambient === a.id ? "active" : ""}" data-amb="${a.id}">${a.icon} ${a.name}</button>
+    `).join("");
+    $("ambModalGrid").querySelectorAll(".amb-chip").forEach(btn => {
+      btn.onclick = () => selectAmbientTrack(btn.dataset.amb);
+    });
+  }
+
+  if ($("customMp3Status")) {
+    $("customMp3Status").textContent = prefs.customMp3Name
+      ? `🎧 已导入：${prefs.customMp3Name}`
+      : "📂 导入手机本地音乐（MP3/M4A/WAV）";
+    $("btnClearMp3").style.display = prefs.customMp3Name ? "inline-block" : "none";
+  }
+
   if ($("bgmModalList")) {
-    $("bgmModalList").innerHTML = BGM_TRACKS.map(t => `
+    $("bgmModalList").innerHTML = allTracks.map(t => `
       <div class="bgm-option-item ${prefs.bgmTrack === t.id && prefs.bgm ? "active" : ""}" data-bgm="${t.id}">
         <div>
           <div class="bgm-option-name">${t.icon} ${t.name}</div>
           <div class="bgm-option-desc">${t.desc}</div>
         </div>
-        <span style="font-size:13px;color:var(--gold-bright);">${prefs.bgmTrack === t.id && prefs.bgm ? "播放中" : "试听"}</span>
+        <span style="font-size:12.5px;color:var(--gold-bright);">${prefs.bgmTrack === t.id && prefs.bgm ? "播放中" : "试听"}</span>
       </div>
     `).join("") + `
       <div class="bgm-option-item ${!prefs.bgm ? "active" : ""}" data-bgm="off">
         <div>
           <div class="bgm-option-name" style="color:var(--text-sub);">🔇 关闭背景音乐</div>
-          <div class="bgm-option-desc">仅保留翻牌与抽牌交互音效</div>
+          <div class="bgm-option-desc">仅保留环境音与交互音效</div>
         </div>
         <span style="font-size:12px;color:var(--text-sub);">${!prefs.bgm ? "已关闭" : "关闭"}</span>
       </div>
@@ -4103,10 +5132,252 @@ function prepareFreshDeck() {
   state.remainingDeck = full.slice();
 }
 
+// =========================================================
+// 5B. STARDUST PARTICLE FX ENGINE (0% CPU WHEN IDLE)
+// =========================================================
+const FX = {
+  particles: [],
+  running: false,
+  burst(x, y, count = 20, spread = 4.2) {
+    const c = $("fxCanvas");
+    if (!c) return;
+    if (c.width !== window.innerWidth || c.height !== window.innerHeight) {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    const colors = ["#ffe6a3", "#e4c171", "#fff7dc", "#b9c9ff", "#f5c6d3"];
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = (0.45 + Math.random()) * spread;
+      this.particles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.8,
+        r: 1.4 + Math.random() * 2.4,
+        life: 1.0,
+        decay: 0.018 + Math.random() * 0.018,
+        color: colors[i % colors.length]
+      });
+    }
+    if (!this.running) {
+      this.running = true;
+      requestAnimationFrame(() => this.tick());
+    }
+  },
+  burstAtElement(el, count = 18) {
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    this.burst(r.left + r.width / 2, r.top + r.height / 2, count, 3.8);
+  },
+  tick() {
+    const c = $("fxCanvas");
+    if (!c) { this.running = false; return; }
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (let i = this.particles.length - 1; i >= 0; i--) {
+      const p = this.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.965;
+      p.vy = p.vy * 0.965 + 0.035;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        this.particles.splice(i, 1);
+        continue;
+      }
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (0.5 + 0.5 * p.life), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (this.particles.length > 0) {
+      requestAnimationFrame(() => this.tick());
+    } else {
+      this.running = false;
+    }
+  }
+};
+
+// Interactive Long-Press Intent-Focus Shuffle Controller
+const ShuffleRitual = {
+  holding: false,
+  startTs: 0,
+  rafId: null,
+  pulseTimer: null,
+  ringLen: 653.45,
+
+  resetUI() {
+    this.stopHoldTimers();
+    this.holding = false;
+    $("shuffleHoldStage").style.display = "flex";
+    $("cutDeckStage").classList.remove("show");
+    $("shuffleFocusZone").classList.remove("holding");
+    $("shuffleDeck").classList.add("idle");
+    $("shuffleDeck").classList.remove("active-hold");
+    $("shuffleRingProg").style.strokeDashoffset = String(this.ringLen);
+    $("shuffleHint").textContent = "长按牌堆 · 凝聚意念";
+    $("shuffleSub").textContent = "按住牌堆默念你的问题，感到时机成熟时松手定格牌序";
+  },
+
+  stopHoldTimers() {
+    if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+    if (this.pulseTimer) { clearInterval(this.pulseTimer); this.pulseTimer = null; }
+  },
+
+  beginHold() {
+    if (state.view !== "shuffle" || this.holding) return;
+    Sound.unlockFromGesture();
+    this.holding = true;
+    this.startTs = performance.now();
+    $("shuffleFocusZone").classList.add("holding");
+    $("shuffleDeck").classList.remove("idle");
+    $("shuffleDeck").classList.add("active-hold");
+    $("shuffleHint").textContent = "意念凝聚中 · 继续按住或松手定格";
+    $("shuffleSub").textContent = "牌序正随你的呼吸持续洗混…";
+    Haptics.tap();
+    Sound.shuffle();
+
+    this.pulseTimer = setInterval(() => {
+      if (!this.holding) return;
+      // Continuously mix deck while meditating
+      state.shuffledDeck = shuffleArray(state.shuffledDeck);
+      Haptics.tap();
+      Sound.pulse();
+      FX.burstAtElement($("shuffleFocusZone"), 10);
+    }, 380);
+
+    const stepRing = () => {
+      if (!this.holding) return;
+      const elapsed = performance.now() - this.startTs;
+      const prog = Math.min(1, elapsed / 1350);
+      $("shuffleRingProg").style.strokeDashoffset = String((this.ringLen * (1 - prog)).toFixed(1));
+      if (prog >= 1) {
+        $("shuffleHint").textContent = "✦ 能量已充盈 · 松手定格牌序 ✦";
+      }
+      this.rafId = requestAnimationFrame(stepRing);
+    };
+    this.rafId = requestAnimationFrame(stepRing);
+  },
+
+  endHold() {
+    if (!this.holding) return;
+    const elapsed = performance.now() - this.startTs;
+    this.holding = false;
+    this.stopHoldTimers();
+    $("shuffleFocusZone").classList.remove("holding");
+    $("shuffleDeck").classList.remove("active-hold");
+    $("shuffleDeck").classList.add("idle");
+
+    if (elapsed < 380) {
+      $("shuffleRingProg").style.strokeDashoffset = String(this.ringLen);
+      $("shuffleHint").textContent = "请长按至少 1 秒以凝聚意念";
+      $("shuffleSub").textContent = "或点击下方「快速自动洗牌」直接进入";
+      return;
+    }
+    this.finishShuffle();
+  },
+
+  quickAuto() {
+    if (state.view !== "shuffle") return;
+    Sound.unlockFromGesture();
+    this.stopHoldTimers();
+    this.holding = false;
+    Haptics.shuffle();
+    Sound.shuffle();
+    $("shuffleFocusZone").classList.add("holding");
+    $("shuffleDeck").classList.remove("idle");
+    $("shuffleDeck").classList.add("active-hold");
+    $("shuffleHint").textContent = "静心呼吸 · 正在自动洗牌";
+    $("shuffleRingProg").style.strokeDashoffset = "0";
+    FX.burstAtElement($("shuffleFocusZone"), 24);
+    setTimeout(() => {
+      if (state.view === "shuffle") this.finishShuffle();
+    }, 850);
+  },
+
+  finishShuffle() {
+    prepareFreshDeck();
+    FX.burstAtElement($("shuffleFocusZone"), 32);
+    Haptics.pick();
+    Sound.pick();
+    if (prefs.cutDeck === "on") {
+      enterCutDeckStage();
+    } else {
+      proceedAfterShuffleAndCut();
+    }
+  }
+};
+
+function enterCutDeckStage() {
+  $("shuffleHoldStage").style.display = "none";
+  $("cutDeckStage").classList.add("show");
+  const full = state.shuffledDeck.slice();
+  const n = full.length;
+  const c1 = Math.floor(n * (0.28 + Math.random() * 0.08));
+  const c2 = Math.floor(n * (0.62 + Math.random() * 0.08));
+  state.cutPiles = [full.slice(0, c1), full.slice(c1, c2), full.slice(c2)];
+  state.cutChosenOrder = [];
+  renderCutPiles();
+}
+
+function renderCutPiles() {
+  const names = ["左叠", "中叠", "右叠"];
+  const backMarkup = renderCardBackSVG(prefs.theme);
+  $("cutDeckHint").textContent = `请按直觉依次点选 3 叠牌，重新叠合牌堆（已选 ${state.cutChosenOrder.length}/3）`;
+  $("cutPilesRow").innerHTML = state.cutPiles.map((pile, i) => {
+    const orderIdx = state.cutChosenOrder.indexOf(i);
+    const picked = orderIdx >= 0;
+    return `
+      <div class="cut-pile ${picked ? "picked" : ""}" data-pile="${i}">
+        <div class="cut-pile-stack">
+          <div class="cp-layer">${backMarkup}</div>
+          <div class="cp-layer">${backMarkup}</div>
+          <div class="cp-layer">${backMarkup}</div>
+        </div>
+        <span class="cut-pile-badge">${picked ? `第 ${orderIdx + 1} 叠` : `${names[i]} (${pile.length}张)`}</span>
+      </div>`;
+  }).join("");
+
+  $("cutPilesRow").querySelectorAll(".cut-pile").forEach(el => {
+    el.onclick = () => {
+      const idx = +el.dataset.pile;
+      if (state.cutChosenOrder.includes(idx)) return;
+      Haptics.pick();
+      Sound.pick();
+      FX.burstAtElement(el, 16);
+      state.cutChosenOrder.push(idx);
+      renderCutPiles();
+      if (state.cutChosenOrder.length === 3) {
+        // Re-stack deck in user's exact cut order, update shadow card to new bottom card!
+        const restacked = [];
+        state.cutChosenOrder.forEach(pIdx => restacked.push(...state.cutPiles[pIdx]));
+        if (state.shadowCard) restacked.push(state.shadowCard.card);
+        const newBottom = restacked.pop();
+        state.shadowCard = {
+          card: newBottom,
+          reversed: prefs.revMode === "both" ? Math.random() < 0.38 : false,
+          revealed: false
+        };
+        state.shuffledDeck = restacked;
+        state.remainingDeck = restacked.slice();
+        setTimeout(() => proceedAfterShuffleAndCut(), 420);
+      }
+    };
+  });
+}
+
+function proceedAfterShuffleAndCut() {
+  if (state.setupMode === "table") {
+    enterTableMode(false);
+  } else {
+    enterDrawStage();
+  }
+}
+
 function startRitual() {
   Sound.unlockFromGesture();
-  Haptics.shuffle();
-  Sound.shuffle();
   state.question = $("questionInput").value.trim();
   prepareFreshDeck();
   state.pickedIndices = [];
@@ -4116,19 +5387,10 @@ function startRitual() {
   state.currentNote = "";
   state.savedCurrentReading = false;
 
-  // Render shuffle cards with active back theme
-  const backSVG = renderCardBackSVG(prefs.theme);
-  $("shuffleDeck").innerHTML = Array.from({ length: 5 }, () => `<div class="shuffle-card">${backSVG}</div>`).join("");
+  const backMarkup = renderCardBackSVG(prefs.theme);
+  $("shuffleDeck").innerHTML = Array.from({ length: 5 }, () => `<div class="shuffle-card">${backMarkup}</div>`).join("");
+  ShuffleRitual.resetUI();
   switchView("shuffle");
-
-  setTimeout(() => {
-    if (state.view !== "shuffle") return;
-    if (state.setupMode === "table") {
-      enterTableMode(false);
-    } else {
-      enterDrawStage();
-    }
-  }, 1450);
 }
 
 function enterDrawStage() {
@@ -4173,7 +5435,7 @@ function pickCardAt(deckIdx, el) {
   Haptics.pick();
   Sound.pick();
   state.pickedIndices.push(deckIdx);
-  if (el) el.classList.add("picked");
+  if (el) { el.classList.add("picked"); FX.burstAtElement(el, 14); }
 
   const card = state.shuffledDeck[deckIdx];
   const reversed = prefs.revMode === "both" ? Math.random() < 0.38 : false;
@@ -4383,6 +5645,7 @@ function flipSingleCard(idx, isClarifier = false) {
   item.flipped = true;
   if (item.reversed) Haptics.flipRev(); else Haptics.flipUp();
   Sound.flip(item.reversed);
+  FX.burst(window.innerWidth * 0.5, window.innerHeight * 0.42, 16, 3.6);
 
   renderSpreadBoard();
   renderClarifiers();
@@ -4928,11 +6191,167 @@ function renderTableView() {
     surface.appendChild(el);
   });
 
+  renderTableDeckRail();
   renderTableSelectedBar();
   renderEnergyStats("table");
   renderMeaningList("tableMeaningList", state.tableCards);
   updateNotePanelsVisibility();
   renderBottomBar();
+}
+
+function renderTableDeckRail() {
+  const rail = $("tableDeckRail");
+  const remainEl = $("tableDockRemain");
+  if (!rail) return;
+  const remain = state.remainingDeck ? state.remainingDeck.length : 0;
+  if (remainEl) remainEl.textContent = remain > 0 ? `剩余 ${remain} 张` : "牌堆已空";
+
+  if (!remain) {
+    rail.innerHTML = `<div style="width:100%;text-align:center;font-size:12px;color:var(--text-sub);padding:24px 0;">整副牌已全部抽完，可点击「重洗」开始新牌局</div>`;
+    return;
+  }
+
+  const backMarkup = renderCardBackSVG(prefs.theme);
+  rail.innerHTML = state.remainingDeck.map((_, idx) => {
+    const tilt = ((idx % 7) - 3) * 1.0;
+    return `<div class="table-rail-card" data-ridx="${idx}" style="transform:rotate(${tilt}deg)">${backMarkup}</div>`;
+  }).join("");
+
+  rail.querySelectorAll(".table-rail-card").forEach(cardEl => {
+    bindTableDeckDragOut(cardEl, +cardEl.dataset.ridx);
+  });
+}
+
+function placeCardFromDeckOntoTable(deckIdx, dropClientX, dropClientY) {
+  if (!state.remainingDeck || deckIdx < 0 || deckIdx >= state.remainingDeck.length) return;
+  const [card] = state.remainingDeck.splice(deckIdx, 1);
+  if (!card) return;
+
+  Sound.unlockFromGesture();
+  Haptics.pick();
+  Sound.pick();
+
+  const reversed = prefs.revMode === "both" ? Math.random() < 0.38 : false;
+  const surf = $("tableSurface");
+  const rect = surf.getBoundingClientRect();
+  const maxX = Math.max(8, surf.clientWidth - 90);
+  const maxY = Math.max(8, surf.clientHeight - 182);
+
+  let x = (dropClientX - rect.left) - 41;
+  let y = (dropClientY - rect.top) - 86;
+  x = Math.max(6, Math.min(maxX, x));
+  y = Math.max(6, Math.min(maxY, y));
+
+  const n = state.tableCards.length;
+  const tc = {
+    uid: "tc_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+    card,
+    reversed,
+    flipped: false,
+    x, y,
+    rotated: false,
+    slotLabel: `牌位 ${n + 1}`,
+    z: ++state.tableNextZ
+  };
+  state.tableCards.push(tc);
+  state.tableSelectedUid = tc.uid;
+  FX.burst(dropClientX, dropClientY, 20, 4.0);
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+}
+
+function bindTableDeckDragOut(cardEl, deckIdx) {
+  let startX = 0, startY = 0, mode = "idle", ghost = null, lastX = 0, lastY = 0;
+
+  const createGhost = (x, y) => {
+    ghost = document.createElement("div");
+    ghost.className = "drag-ghost-card";
+    ghost.innerHTML = renderCardBackSVG(prefs.theme);
+    ghost.style.left = x + "px";
+    ghost.style.top = y + "px";
+    document.body.appendChild(ghost);
+    cardEl.classList.add("dragging-src");
+    Haptics.tap();
+  };
+
+  const cleanupGhost = () => {
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    ghost = null;
+    cardEl.classList.remove("dragging-src");
+    $("tableSurface").classList.remove("drop-active");
+  };
+
+  const onMove = (cx, cy, preventFn) => {
+    lastX = cx; lastY = cy;
+    const dx = cx - startX;
+    const dy = cy - startY;
+    if (mode === "pending") {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.08) {
+        mode = "scroll";
+        return;
+      }
+      if (dy < -16 && Math.abs(dy) > Math.abs(dx) * 1.1) {
+        mode = "drag";
+        preventFn();
+        createGhost(cx, cy);
+      }
+    }
+    if (mode === "drag" && ghost) {
+      preventFn();
+      ghost.style.left = cx + "px";
+      ghost.style.top = cy + "px";
+      const rect = $("tableSurface").getBoundingClientRect();
+      const over = cx >= rect.left - 12 && cx <= rect.right + 12 && cy >= rect.top - 24 && cy <= rect.bottom + 44;
+      $("tableSurface").classList.toggle("drop-active", over);
+    }
+  };
+
+  const onEnd = () => {
+    if (mode === "drag") {
+      const rect = $("tableSurface").getBoundingClientRect();
+      const validDrop = lastX >= rect.left - 16 && lastX <= rect.right + 16 && lastY >= rect.top - 30 && lastY <= rect.bottom + 55;
+      cleanupGhost();
+      mode = "idle";
+      if (validDrop) {
+        placeCardFromDeckOntoTable(deckIdx, lastX, Math.min(rect.bottom - 50, lastY));
+      }
+      return;
+    }
+    cleanupGhost();
+    mode = "idle";
+  };
+
+  // Touch events (smooth native horizontal scroll + clean upward pull-to-table on iOS & Android)
+  cardEl.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) return;
+    startX = lastX = e.touches[0].clientX;
+    startY = lastY = e.touches[0].clientY;
+    mode = "pending";
+  }, { passive: true });
+
+  cardEl.addEventListener("touchmove", e => {
+    if (mode === "idle" || mode === "scroll" || !e.touches.length) return;
+    onMove(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
+  }, { passive: false });
+
+  cardEl.addEventListener("touchend", onEnd, { passive: true });
+  cardEl.addEventListener("touchcancel", () => { cleanupGhost(); mode = "idle"; }, { passive: true });
+
+  // Mouse fallback for desktop browser testing
+  cardEl.addEventListener("mousedown", e => {
+    if (e.button !== 0) return;
+    startX = lastX = e.clientX;
+    startY = lastY = e.clientY;
+    mode = "pending";
+    const mm = ev => onMove(ev.clientX, ev.clientY, () => ev.preventDefault());
+    const mu = () => {
+      window.removeEventListener("mousemove", mm);
+      window.removeEventListener("mouseup", mu);
+      onEnd();
+    };
+    window.addEventListener("mousemove", mm);
+    window.addEventListener("mouseup", mu);
+  });
 }
 
 function bindTableCardDrag(el, tc, idx) {
@@ -5712,12 +7131,24 @@ async function generatePoster(mode = "reading") {
     const dateStr = new Date().toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
 
     const allNeeded = [...mainCards, ...clarCards];
-    const cardImgs = await Promise.all(allNeeded.map(item => {
-      const svg = item.flipped ? renderCardFrontSVG(item.card, prefs.frontStyle) : renderCardBackSVG(prefs.theme);
-      return svgToImage(svg, 400, 672);
-    }));
+    const loadPosterCardImg = (item, w = 400, h = 672) => {
+      const deckCards = state.activeDeckObj && state.activeDeckObj.cards;
+      if (item.flipped && deckCards && deckCards[String(item.card.id)]) {
+        return loadImgUrl(deckCards[String(item.card.id)]);
+      }
+      if (!item.flipped && prefs.useDeckBack && deckCards && deckCards.back) {
+        return loadImgUrl(deckCards.back);
+      }
+      const svg = item.flipped ? renderCardFrontSVG(item.card, prefs.frontStyle, true) : renderCardBackSVG(prefs.theme);
+      if (svg.startsWith("<div")) {
+        const m = svg.match(/src="([^"]+)"/);
+        if (m) return loadImgUrl(m[1]);
+      }
+      return svgToImage(svg, w, h);
+    };
+    const cardImgs = await Promise.all(allNeeded.map(item => loadPosterCardImg(item, 400, 672)));
     const shadowImg = (state.shadowCard && state.shadowCard.revealed)
-      ? await svgToImage(renderCardFrontSVG(state.shadowCard.card, prefs.frontStyle), 300, 504)
+      ? await loadPosterCardImg({ card: state.shadowCard.card, flipped: true }, 300, 504)
       : null;
 
     const mCanvas = document.createElement("canvas");
@@ -5808,7 +7239,7 @@ async function generatePoster(mode = "reading") {
 
     ctx.fillStyle = "#a8b0c8";
     ctx.font = '24px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(`${dateStr}  ·  ${FRONT_STYLES[prefs.frontStyle]?.name || "彩绘琉璃"}`, W / 2, 166);
+    ctx.fillText(`${dateStr}  ·  ${state.activeDeckObj ? state.activeDeckObj.name : (FRONT_STYLES[prefs.frontStyle]?.name || "彩绘琉璃")}`, W / 2, 166);
 
     ctx.strokeStyle = "rgba(228, 193, 113, 0.35)";
     ctx.lineWidth = 1.5;
@@ -6071,19 +7502,393 @@ async function sharePosterImage() {
   downloadPosterImage();
 }
 
+
+// =========================================================
+// 8E. CUSTOM IMAGE DECK SKIN ENGINE (MULTI-IMAGE + ZERO-DEP ZIP + AUTO-MATCHER)
+// =========================================================
+const DeckManager = {
+  buildNamingReferenceText() {
+    const lines = [
+      "【星穹塔罗 · 78张图片卡包编号与命名对照表】",
+      "支持：00~77编号 / 中文牌名 / 英文牌名（JPG、PNG、WebP 或打包为 .zip）",
+      "自定义牌背：back.jpg 或 牌背.png",
+      "----------------------------------------"
+    ];
+    CARDS.forEach(c => {
+      const idStr = String(c.id).padStart(2, "0");
+      lines.push(`${idStr}  ${c.name}  (${c.en})`);
+    });
+    return lines.join("\n");
+  },
+
+  matchFilename(filename) {
+    const baseRaw = (filename || "").split(/[\\/]/).pop().replace(/\.[^.]+$/, "").trim();
+    if (!baseRaw || baseRaw.startsWith(".") || filename.includes("__MACOSX")) return null;
+
+    const lower = baseRaw.toLowerCase();
+    const compact = lower.replace(/[\s_\-\.]+/g, "");
+
+    // 1. Card back match
+    if (/^(back|cardback|cover|card_back|tarotback)$/.test(compact) || /(牌背|卡背|背面)/.test(baseRaw)) {
+      return "back";
+    }
+
+    // 2. Chinese card name & common aliases (check longer names first so 权杖十 matches before 权杖)
+    const zhNorm = baseRaw
+      .replace(/魔法师/g, "魔术师")
+      .replace(/女皇(?!帝)/g, "皇后")
+      .replace(/隐者/g, "隐士")
+      .replace(/吊人/g, "倒吊人")
+      .replace(/钱币|五角星|金币/g, "星币")
+      .replace(/首牌|一(?=$|[^0-9])/g, "王牌")
+      .replace(/侍卫|随从/g, "侍从")
+      .replace(/皇后(?=$)/g, "皇后");
+
+    // Suit + rank Chinese shorthand like 权杖A / 圣杯10 / 宝剑Q / 星币K
+    const suitZhMap = { "权杖": 22, "圣杯": 36, "宝剑": 50, "星币": 64 };
+    const rankZhMap = {
+      "王牌": 1, "ace": 1, "a": 1, "1": 1, "01": 1, "一": 1,
+      "二": 2, "2": 2, "02": 2, "三": 3, "3": 3, "03": 3, "四": 4, "4": 4, "04": 4,
+      "五": 5, "5": 5, "05": 5, "六": 6, "6": 6, "06": 6, "七": 7, "7": 7, "07": 7,
+      "八": 8, "8": 8, "08": 8, "九": 9, "9": 9, "09": 9, "十": 10, "10": 10,
+      "侍从": 11, "page": 11, "p": 11, "11": 11,
+      "骑士": 12, "knight": 12, "kn": 12, "12": 12,
+      "王后": 13, "皇后": 13, "queen": 13, "q": 13, "13": 13,
+      "国王": 14, "皇帝": 14, "king": 14, "k": 14, "14": 14
+    };
+    for (const [sZh, baseId] of Object.entries(suitZhMap)) {
+      if (zhNorm.includes(sZh)) {
+        const rest = zhNorm.replace(sZh, "").replace(/[\s_\-\.]+/g, "").toLowerCase();
+        if (rankZhMap[rest] !== undefined) return String(baseId + rankZhMap[rest] - 1);
+      }
+    }
+
+    const sortedCards = CARDS.slice().sort((a, b) => b.name.length - a.name.length);
+    for (const c of sortedCards) {
+      if (zhNorm.includes(c.name)) return String(c.id);
+    }
+
+    // 3. English Rider-Waite name & suit+rank shorthand (e.g., "00_the_fool", "ace_of_wands", "wands01", "cups_queen")
+    const enNorm = lower.replace(/[^a-z0-9]+/g, " ").trim();
+    const sortedEn = CARDS.slice().sort((a, b) => b.en.length - a.en.length);
+    for (const c of sortedEn) {
+      const target = c.en.toLowerCase();
+      const targetNoThe = target.replace(/^the\s+/, "");
+      if (enNorm === target || enNorm === targetNoThe || enNorm.includes(target) || (targetNoThe.length >= 4 && enNorm.includes(targetNoThe))) {
+        return String(c.id);
+      }
+    }
+    const suitEnMap = { wands: 22, wand: 22, cups: 36, cup: 36, swords: 50, sword: 50, pentacles: 64, pentacle: 64, coins: 64, coin: 64 };
+    const rankWordMap = {
+      ace: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+      page: 11, knight: 12, queen: 13, king: 14
+    };
+    const mSuit = enNorm.match(/\b(wands?|cups?|swords?|pentacles?|coins?)\b/);
+    if (mSuit) {
+      const baseId = suitEnMap[mSuit[1]];
+      const mNum = enNorm.match(/\b(1[0-4]|0?[1-9])\b/);
+      if (mNum) return String(baseId + parseInt(mNum[1], 10) - 1);
+      for (const [rw, rv] of Object.entries(rankWordMap)) {
+        if (new RegExp(`\\b${rw}\\b`).test(enNorm)) return String(baseId + rv - 1);
+      }
+    }
+    // Compact suit+digits like wands01 / cups14 / sw03
+    const mComp = compact.match(/^(wands?|cups?|swords?|pentacles?|coins?)(1[0-4]|0?[1-9]|ace|page|knight|queen|king)$/);
+    if (mComp) {
+      const baseId = suitEnMap[mComp[1]];
+      const rv = rankWordMap[mComp[2]] || parseInt(mComp[2], 10);
+      if (rv >= 1 && rv <= 14) return String(baseId + rv - 1);
+    }
+
+    // 4. Pure or leading numeric index 0..77 (e.g., "00", "0", "21_world", "77.jpg", "major_05", "ar17")
+    const mLead = baseRaw.match(/^(?:major|maj|ar|rws|tarot|card)?[\s_\-]*(\d{1,2})(?:$|[\s_\-\.])/i);
+    if (mLead) {
+      const num = parseInt(mLead[1], 10);
+      if (num >= 0 && num <= 77) return String(num);
+    }
+    return null;
+  },
+
+  compressImageBlob(blob) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const targetW = 420, targetH = 705;
+          const cv = document.createElement("canvas");
+          cv.width = targetW;
+          cv.height = targetH;
+          const ctx = cv.getContext("2d");
+          ctx.fillStyle = "#0b1022";
+          ctx.fillRect(0, 0, targetW, targetH);
+          // Smart center-cover crop to exact tarot aspect ratio 10:16.8
+          const sc = Math.max(targetW / img.width, targetH / img.height);
+          const dw = img.width * sc, dh = img.height * sc;
+          ctx.drawImage(img, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
+          const dataUrl = cv.toDataURL("image/jpeg", 0.82);
+          URL.revokeObjectURL(url);
+          resolve(dataUrl);
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = err => { URL.revokeObjectURL(url); reject(err); };
+      img.src = url;
+    });
+  },
+
+  // Zero-dependency ZIP extractor (supports Store method 0 & Deflate method 8 via native DecompressionStream)
+  async extractZipImages(zipFile) {
+    const ab = await zipFile.arrayBuffer();
+    const bytes = new Uint8Array(ab);
+    const dv = new DataView(ab);
+
+    // Locate End of Central Directory (EOCD: 0x06054b50)
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65558); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("无效的 ZIP 压缩包");
+
+    const entryCount = dv.getUint16(eocd + 10, true);
+    const cdOffset = dv.getUint32(eocd + 16, true);
+    const dec = new TextDecoder("utf-8", { fatal: false });
+    const outFiles = [];
+
+    let ptr = cdOffset;
+    for (let idx = 0; idx < entryCount && ptr + 46 <= bytes.length; idx++) {
+      if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+      const method = dv.getUint16(ptr + 10, true);
+      const compSize = dv.getUint32(ptr + 20, true);
+      const nameLen = dv.getUint16(ptr + 28, true);
+      const extraLen = dv.getUint16(ptr + 30, true);
+      const commentLen = dv.getUint16(ptr + 32, true);
+      const localOff = dv.getUint32(ptr + 42, true);
+      const fname = dec.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commentLen;
+
+      if (fname.endsWith("/") || fname.includes("__MACOSX")) continue;
+      if (!/\.(jpe?g|png|webp|gif)$/i.test(fname)) continue;
+
+      const lNameLen = dv.getUint16(localOff + 26, true);
+      const lExtraLen = dv.getUint16(localOff + 28, true);
+      const dataStart = localOff + 30 + lNameLen + lExtraLen;
+      const compBytes = bytes.subarray(dataStart, dataStart + compSize);
+
+      let rawBytes = null;
+      if (method === 0) {
+        rawBytes = compBytes;
+      } else if (method === 8) {
+        if (typeof DecompressionStream === "undefined") {
+          throw new Error("当前浏览器内核不支持直接解压，请先在手机里解压后再使用「多选图片导入」");
+        }
+        const ds = new DecompressionStream("deflate-raw");
+        const stream = new Blob([compBytes]).stream().pipeThrough(ds);
+        rawBytes = new Uint8Array(await new Response(stream).arrayBuffer());
+      } else {
+        continue;
+      }
+
+      const ext = fname.split(".").pop().toLowerCase();
+      const mime = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+      outFiles.push({ name: fname, blob: new Blob([rawBytes], { type: mime }) });
+    }
+    return outFiles;
+  },
+
+  async importEntries(entries, existingDeckId = null) {
+    const bar = $("deckProgressBar");
+    bar.classList.add("show");
+    bar.textContent = `正在扫描 ${entries.length} 个文件…`;
+
+    let deckObj = null;
+    if (existingDeckId) {
+      deckObj = state.savedDecks.find(d => d.id === existingDeckId);
+      if (deckObj) deckObj = { ...deckObj, cards: { ...deckObj.cards } };
+    }
+    if (!deckObj) {
+      const customName = ($("deckPackNameInput").value || "").trim() || `我的图片卡包 ${state.savedDecks.length + 1}`;
+      deckObj = { id: "deck_" + Date.now(), name: customName, createdAt: Date.now(), cards: {} };
+    }
+
+    let matched = 0, unmatchedNames = [];
+    for (let i = 0; i < entries.length; i++) {
+      const item = entries[i];
+      const key = this.matchFilename(item.name);
+      if (key === null) {
+        unmatchedNames.push(item.name.split(/[\\/]/).pop());
+        continue;
+      }
+      bar.textContent = `正在处理 (${i + 1}/${entries.length})：${item.name.split(/[\\/]/).pop()}`;
+      try {
+        const dataUrl = await this.compressImageBlob(item.blob);
+        deckObj.cards[key] = dataUrl;
+        matched++;
+      } catch (e) {}
+    }
+
+    if (matched === 0) {
+      bar.textContent = `未识别到有效牌名文件。请参照上方指南使用 00~77 编号或中文/英文牌名。`;
+      showToast("未匹配到塔罗牌文件名，请查看命名指南");
+      return;
+    }
+
+    const cardCount = Object.keys(deckObj.cards).filter(k => k !== "back").length;
+    deckObj.matchedCount = cardCount;
+    deckObj.hasBack = !!deckObj.cards.back;
+    await TarotDB.put("decks", deckObj);
+
+    $("deckPackNameInput").value = "";
+    await this.loadAllDecks();
+    this.activateDeck(deckObj.id, false);
+    renderDeckManagerList();
+
+    const extraTip = unmatchedNames.length ? `（跳过 ${unmatchedNames.length} 个未识别文件）` : "";
+    bar.textContent = `✓ 成功导入「${deckObj.name}」：已覆盖 ${cardCount}/78 张牌面${deckObj.hasBack ? " + 自定义牌背" : ""}${extraTip}`;
+    showToast(`卡包「${deckObj.name}」已启用！`);
+  },
+
+  async loadAllDecks() {
+    let list = [];
+    try { list = await TarotDB.getAll("decks"); } catch (e) { list = []; }
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    // Optional auto-discovery of repo-bundled decks in ./decks/manifest.json (non-blocking)
+    try {
+      const resp = await fetch("./decks/manifest.json", { cache: "no-cache" });
+      if (resp && resp.ok) {
+        const repoDecks = await resp.json();
+        if (Array.isArray(repoDecks)) {
+          repoDecks.forEach(rd => {
+            if (rd && rd.id && rd.name && rd.cards && !list.some(x => x.id === rd.id)) {
+              list.push({ ...rd, isRepoDeck: true, matchedCount: Object.keys(rd.cards).filter(k => k !== "back").length, hasBack: !!rd.cards.back });
+            }
+          });
+        }
+      }
+    } catch (_) {}
+
+    state.savedDecks = list;
+    if (prefs.activeDeckId) {
+      const found = list.find(d => d.id === prefs.activeDeckId);
+      state.activeDeckObj = found || null;
+      if (!found) { prefs.activeDeckId = ""; savePrefs(); }
+    } else {
+      state.activeDeckObj = null;
+    }
+    updateDeckPackBanner();
+  },
+
+  activateDeck(deckId, notify = true) {
+    if (!deckId) {
+      prefs.activeDeckId = "";
+      state.activeDeckObj = null;
+    } else {
+      const found = state.savedDecks.find(d => d.id === deckId);
+      if (!found) return;
+      prefs.activeDeckId = found.id;
+      prefs.useDeckBack = !!found.hasBack;
+      state.activeDeckObj = found;
+    }
+    savePrefs();
+    updateDeckPackBanner();
+    renderDeckManagerList();
+    if (state.view === "setup") initSetupUI();
+    else if (state.view === "reading") { renderSpreadBoard(); renderClarifiers(); }
+    else if (state.view === "table") renderTableView();
+    else if (state.view === "encyc") renderEncycGrid();
+    if (notify) showToast(state.activeDeckObj ? `已启用卡包：${state.activeDeckObj.name}` : "已切回内置矢量牌面风格");
+  },
+
+  async deleteDeck(deckId) {
+    await TarotDB.del("decks", deckId);
+    if (prefs.activeDeckId === deckId) {
+      prefs.activeDeckId = "";
+      state.activeDeckObj = null;
+      savePrefs();
+    }
+    await this.loadAllDecks();
+    renderDeckManagerList();
+    if (state.view === "setup") initSetupUI();
+    showToast("已删除该图片卡包");
+  }
+};
+
+function updateDeckPackBanner() {
+  const lbl = $("activeDeckPackLabel");
+  const sub = $("activeDeckPackSub");
+  if (!lbl || !sub) return;
+  if (state.activeDeckObj) {
+    const d = state.activeDeckObj;
+    lbl.textContent = `🎨 当前图片卡包：${d.name}`;
+    sub.textContent = `已覆盖 ${d.matchedCount || 0}/78 张牌面${d.hasBack ? " · 含自定义牌背" : ""}（缺省牌自动用矢量补全）`;
+  } else {
+    lbl.textContent = "🖼️ 图片卡包换肤（支持油画 / 拟物 / 经典韦特）";
+    sub.textContent = state.savedDecks.length
+      ? `已存 ${state.savedDecks.length} 套卡包 · 当前使用内置矢量风格`
+      : "可导入本地图片或 .zip 卡包，离线替换全部或部分牌面";
+  }
+}
+
+function renderDeckManagerList() {
+  const box = $("savedDecksList");
+  if (!box) return;
+  if (!state.savedDecks.length) {
+    box.innerHTML = `<div style="text-align:center;font-size:12px;color:var(--text-sub);padding:18px 8px;">尚未导入任何图片卡包，可点击上方按钮上传图片或 .zip</div>`;
+    return;
+  }
+  box.innerHTML = state.savedDecks.map(d => {
+    const isAct = prefs.activeDeckId === d.id;
+    const sampleUrl = d.cards["17"] || d.cards["0"] || Object.values(d.cards)[0] || "";
+    return `
+      <div class="saved-deck-item ${isAct ? "active" : ""}">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+          <div class="saved-deck-thumb">${sampleUrl ? `<img src="${sampleUrl}" alt=""/>` : ""}</div>
+          <div style="min-width:0;">
+            <div class="bgm-option-name" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
+            <div class="bgm-option-desc">${d.matchedCount || 0}/78 张牌面${d.hasBack ? " · 含牌背" : ""}${d.isRepoDeck ? " · 仓库内置" : ""}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:5px;flex-shrink:0;">
+          <button class="mini-act-btn" data-use-deck="${d.id}" style="${isAct ? "border-color:var(--gold-bright);color:var(--gold-bright);" : ""}">${isAct ? "使用中" : "启用"}</button>
+          ${!d.isRepoDeck ? `<button class="mini-act-btn" data-add-deck="${d.id}" title="向此卡包补充或替换图片">＋补图</button>` : ""}
+          ${!d.isRepoDeck ? `<button class="mini-act-btn danger" data-del-deck="${d.id}">删</button>` : ""}
+        </div>
+      </div>`;
+  }).join("");
+
+  box.querySelectorAll("[data-use-deck]").forEach(btn => {
+    btn.onclick = () => { Haptics.tap(); Sound.tap(); DeckManager.activateDeck(btn.dataset.useDeck, true); };
+  });
+  box.querySelectorAll("[data-add-deck]").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      state.appendTargetDeckId = btn.dataset.addDeck;
+      $("deckAppendInput").click();
+    };
+  });
+  box.querySelectorAll("[data-del-deck]").forEach(btn => {
+    btn.onclick = () => {
+      if (!confirm("确定删除这套本地图片卡包吗？")) return;
+      Haptics.tap();
+      DeckManager.deleteDeck(btn.dataset.delDeck);
+    };
+  });
+}
+
 // =========================================================
 // 9. EVENT BINDINGS & STARFIELD
 // =========================================================
 $("brandHome").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
 $("btnStartRitual").onclick = startRitual;
 $("btnBgm").onclick = () => {
-  prefs.bgm = !prefs.bgm;
-  savePrefs();
-  syncHeaderIcons();
   Haptics.tap();
-  Sound.syncBGM();
+  Sound.tap();
+  Sound.unlockFromGesture();
   renderBgmUI();
-  showToast(prefs.bgm ? `背景音乐已开启：${getBgmTrackObj().name}` : "背景音乐已关闭");
+  $("bgmModalBackdrop").classList.add("open");
 };
 $("btnReadingBgm").onclick = () => {
   Haptics.tap();
@@ -6395,6 +8200,129 @@ $("posterCloseBtn").onclick = () => $("posterModalBackdrop").classList.remove("o
 $("posterModalBackdrop").onclick = e => { if (e.target === $("posterModalBackdrop")) $("posterModalBackdrop").classList.remove("open"); };
 $("btnDownloadPoster").onclick = downloadPosterImage;
 $("btnSharePoster").onclick = sharePosterImage;
+
+
+// ==================== v3.2 EVENT BINDINGS ====================
+// Cut Deck Setup Option
+$("cutModeSeg").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => {
+    Haptics.tap(); Sound.tap();
+    prefs.cutDeck = b.dataset.val;
+    savePrefs();
+    syncSegmented("cutModeSeg", prefs.cutDeck);
+  };
+});
+
+// Interactive Long-Press Shuffle Zone
+const sfz = $("shuffleFocusZone");
+sfz.addEventListener("pointerdown", e => { e.preventDefault(); ShuffleRitual.beginHold(); });
+window.addEventListener("pointerup", () => { if (ShuffleRitual.holding) ShuffleRitual.endHold(); });
+window.addEventListener("pointercancel", () => { if (ShuffleRitual.holding) ShuffleRitual.endHold(); });
+$("btnQuickAutoShuffle").onclick = () => ShuffleRitual.quickAuto();
+
+// Setup Mixer Button & Real-Time Independent Volume Sliders
+$("btnSetupOpenMixer").onclick = () => {
+  Haptics.tap(); Sound.tap(); Sound.unlockFromGesture();
+  renderBgmUI();
+  $("bgmModalBackdrop").classList.add("open");
+};
+$("volBgmSlider").oninput = e => {
+  prefs.bgmVol = (+e.target.value) / 100;
+  $("volBgmVal").textContent = e.target.value + "%";
+  Sound.applyVolumes();
+  savePrefs();
+};
+$("volSfxSlider").oninput = e => {
+  prefs.sfxVol = (+e.target.value) / 100;
+  $("volSfxVal").textContent = e.target.value + "%";
+  Sound.applyVolumes();
+  savePrefs();
+};
+$("volSfxSlider").onchange = () => { if (prefs.sound) Sound.tap(); };
+$("volAmbSlider").oninput = e => {
+  prefs.ambVol = (+e.target.value) / 100;
+  $("volAmbVal").textContent = e.target.value + "%";
+  Sound.applyVolumes();
+  savePrefs();
+};
+
+// Local MP3 Import & Clear
+$("btnImportMp3").onclick = () => { Haptics.tap(); $("mp3FileInput").click(); };
+$("mp3FileInput").onchange = e => {
+  if (e.target.files && e.target.files[0]) Sound.importCustomMp3File(e.target.files[0]);
+  e.target.value = "";
+};
+$("btnClearMp3").onclick = () => { Haptics.tap(); Sound.clearCustomMp3(); };
+
+// Custom Image Deck Skin Manager Bindings
+$("btnOpenDeckManager").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  $("deckProgressBar").classList.remove("show");
+  if (!$("namingTableBox").textContent) {
+    $("namingTableBox").textContent = DeckManager.buildNamingReferenceText();
+  }
+  renderDeckManagerList();
+  $("deckPackModalBackdrop").classList.add("open");
+};
+$("deckPackCloseBtn").onclick = () => $("deckPackModalBackdrop").classList.remove("open");
+$("deckPackModalBackdrop").onclick = e => { if (e.target === $("deckPackModalBackdrop")) $("deckPackModalBackdrop").classList.remove("open"); };
+$("btnToggleNamingTable").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const box = $("namingTableBox");
+  const show = box.classList.toggle("show");
+  $("btnToggleNamingTable").textContent = show ? "🔼 收起编号对照表" : "📋 查看 00–77 编号对照表";
+};
+$("btnCopyNamingTable").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const txt = DeckManager.buildNamingReferenceText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("已复制完整 78 张编号与命名对照表")).catch(() => showToast("请点查看后长按复制"));
+  } else {
+    showToast("请点查看后长按复制");
+  }
+};
+$("btnUseVectorDeck").onclick = () => { Haptics.tap(); Sound.tap(); DeckManager.activateDeck("", true); };
+$("btnImportDeckImages").onclick = () => { Haptics.tap(); $("deckImagesInput").click(); };
+$("btnImportDeckZip").onclick = () => { Haptics.tap(); $("deckZipInput").click(); };
+
+$("deckImagesInput").onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = "";
+  if (!files.length) return;
+  await DeckManager.importEntries(files.map(f => ({ name: f.name, blob: f })), null);
+};
+$("deckAppendInput").onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  e.target.value = "";
+  const tid = state.appendTargetDeckId;
+  state.appendTargetDeckId = null;
+  if (!files.length || !tid) return;
+  await DeckManager.importEntries(files.map(f => ({ name: f.name, blob: f })), tid);
+};
+$("deckZipInput").onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  $("deckProgressBar").classList.add("show");
+  $("deckProgressBar").textContent = "正在解压 .zip 卡包…";
+  try {
+    const entries = await DeckManager.extractZipImages(f);
+    if (!entries.length) {
+      $("deckProgressBar").textContent = "压缩包里未找到 JPG / PNG / WebP 图片文件";
+      return;
+    }
+    await DeckManager.importEntries(entries, null);
+  } catch (err) {
+    $("deckProgressBar").textContent = "解压失败：" + (err.message || "请先在手机解压后使用多选图片导入");
+  }
+};
+
+// Async hydrate IndexedDB Custom Decks & Local MP3 on startup
+(async function hydrateOfflineMedia() {
+  await DeckManager.loadAllDecks();
+  if (state.activeDeckObj && state.view === "setup") initSetupUI();
+  await Sound.loadCustomMp3FromDB();
+})();
 
 initSetupUI();
 </script>
