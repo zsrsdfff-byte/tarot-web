@@ -640,11 +640,11 @@ main {
   .spread-board.cols-5 { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Classic Celtic Cross Responsive Layout */
+/* Classic Celtic Cross Responsive Layout (Zero-Overlap Precision Geometry) */
 .celtic-classic-wrap {
   width: 100%;
-  overflow-x: auto;
-  padding: 8px 0 14px;
+  overflow: hidden;
+  padding: 6px 0 12px;
   display: none;
 }
 .celtic-classic-wrap.show { display: block; }
@@ -652,34 +652,118 @@ main {
 .celtic-classic {
   position: relative;
   width: 620px;
-  height: 760px;
+  height: 1004px;
   margin: 0 auto;
   transform-origin: top left;
 }
+.celtic-classic-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
 .celtic-classic .card-slot {
   position: absolute;
-  width: 112px;
+  width: 98px;
+  max-width: 98px;
+  gap: 4px;
+  z-index: 3;
+}
+.celtic-classic .slot-tag {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  max-width: 122px;
+  line-height: 1.35;
+  flex-shrink: 0;
 }
 .celtic-classic .tarot-card-3d {
-  width: 112px;
-  height: 188px;
+  width: 98px;
+  height: 165px;
+  aspect-ratio: auto;
 }
-/* Positions for Celtic Cross (1..10) */
-.celtic-classic .cc-0 { left: 165px; top: 270px; z-index: 2; }
-.celtic-classic .cc-1 { left: 165px; top: 270px; z-index: 4; }
-.celtic-classic .cc-1 .tarot-card-3d { transform: rotate(90deg) scale(0.92); transition: transform 0.35s ease; }
-.celtic-classic .cc-1.focused,
-.celtic-classic .cc-1:hover { z-index: 12; }
-.celtic-classic .cc-1.focused .tarot-card-3d,
-.celtic-classic .cc-1:hover .tarot-card-3d { transform: rotate(0deg) scale(1.02); }
-.celtic-classic .cc-2 { left: 165px; top: 495px; }
-.celtic-classic .cc-3 { left: 16px;  top: 270px; }
-.celtic-classic .cc-4 { left: 165px; top: 42px; }
-.celtic-classic .cc-5 { left: 318px; top: 270px; }
-.celtic-classic .cc-6 { left: 486px; top: 550px; }
-.celtic-classic .cc-7 { left: 486px; top: 374px; }
-.celtic-classic .cc-8 { left: 486px; top: 198px; }
-.celtic-classic .cc-9 { left: 486px; top: 22px; }
+.celtic-classic .card-caption {
+  min-height: 38px;
+  width: 122px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+.celtic-classic .card-title-line {
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.celtic-classic .orient-badge {
+  font-size: 10.5px;
+  padding: 1px 6px;
+}
+
+/* Cross Positions (Left Area: x=0..476, Right Staff: x=504..602) */
+.celtic-classic .cc-0 { left: 186px; top: 385px; z-index: 4; }
+.celtic-classic .cc-1 {
+  position: absolute;
+  left: 186px;
+  top: 411px; /* Exact center match with cc-0 card face (385 + 22 tag + 4 gap) */
+  width: 98px;
+  height: 165px;
+  z-index: 6;
+  pointer-events: none;
+}
+.celtic-classic .cc-1 .tarot-card-3d {
+  width: 98px;
+  height: 165px;
+  pointer-events: auto;
+  transform: rotate(90deg) scale(0.84);
+  transition: transform 0.35s ease;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.72));
+}
+.celtic-classic .cc-1:hover,
+.celtic-classic .cc-1.focused { z-index: 15; }
+.celtic-classic .cc-1:hover .tarot-card-3d,
+.celtic-classic .cc-1.focused .tarot-card-3d { transform: rotate(0deg) scale(0.98); }
+
+/* Dedicated Non-Overlapping Info Callout for Card #2 in Upper-Right Empty Quadrant */
+.cc1-callout {
+  position: absolute;
+  left: 318px;
+  top: 252px;
+  width: 150px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(18, 25, 48, 0.94);
+  border: 1px solid rgba(228, 193, 113, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  z-index: 7;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.cc1-callout:active { transform: scale(0.96); }
+.cc1-callout .slot-tag {
+  max-width: 100%;
+  background: rgba(228, 193, 113, 0.16);
+}
+.cc1-callout .card-caption {
+  min-height: 32px;
+  width: 100%;
+}
+
+.celtic-classic .cc-2 { left: 186px; top: 678px; }
+.celtic-classic .cc-3 { left: 14px;  top: 385px; }
+.celtic-classic .cc-4 { left: 186px; top: 92px; }
+.celtic-classic .cc-5 { left: 358px; top: 385px; }
+
+/* Right Staff Column (Bottom-to-Top: 7, 8, 9, 10 with clean vertical spacing) */
+.celtic-classic .cc-9 { left: 504px; top: 15px; }
+.celtic-classic .cc-8 { left: 504px; top: 262px; }
+.celtic-classic .cc-7 { left: 504px; top: 509px; }
+.celtic-classic .cc-6 { left: 504px; top: 756px; }
 
 /* Card Slot & 3D Flip */
 .card-slot {
@@ -1072,7 +1156,7 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v2.2 柔音版</span>
+      <span>彩绘典藏 · 78张全库 · v2.3 精修版</span>
     </div>
   </div>
   <div class="header-actions">
@@ -1357,10 +1441,12 @@ const Sound = {
   SR: 22050,
   ready: false,
   ctx: null,
+  compressor: null,
   bgmAudio: null,
   bgmStarted: false,
   sfxPools: {},
-  sfxBuffers: {},
+  sfxSamples: {},
+  sfxAudioBuffers: {},
 
   setPlaybackSession() {
     try {
@@ -1378,8 +1464,8 @@ const Sound = {
     writeStr(8, "WAVE");
     writeStr(12, "fmt ");
     v.setUint32(16, 16, true);
-    v.setUint16(20, 1, true); // PCM
-    v.setUint16(22, 1, true); // mono
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
     v.setUint32(24, this.SR, true);
     v.setUint32(28, this.SR * 2, true);
     v.setUint16(32, 2, true);
@@ -1401,9 +1487,9 @@ const Sound = {
     const i0 = Math.max(0, Math.floor(startSec * sr));
     const n = Math.floor(durSec * sr);
     const i1 = Math.min(arr.length, i0 + n);
-    const attSec = kind === "pad" ? 0.55 : kind === "soft" ? 0.028 : kind === "drop" ? 0.022 : 0.008;
+    const attSec = kind === "pad" ? 0.55 : kind === "soft" ? 0.018 : kind === "crystal" ? 0.006 : 0.008;
     const att = Math.max(1, Math.floor(attSec * sr));
-    const tailFade = Math.max(1, Math.floor(0.035 * sr));
+    const tailFade = Math.max(1, Math.floor(0.025 * sr));
 
     for (let i = i0; i < i1; i++) {
       const k = i - i0;
@@ -1416,7 +1502,7 @@ const Sound = {
         else env = 1;
         env *= (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.35 * t));
       } else {
-        const decayRate = kind === "drop" ? 22.0 : kind === "soft" ? 4.6 : 3.2;
+        const decayRate = kind === "crystal" ? 24.0 : kind === "soft" ? 4.4 : 3.2;
         if (k < att) {
           env = 0.5 - 0.5 * Math.cos(Math.PI * (k / att));
         } else {
@@ -1430,12 +1516,11 @@ const Sound = {
       let wave;
       if (kind === "pad") {
         wave = 0.68 * Math.sin(w) + 0.22 * Math.sin(w * 2) + 0.10 * Math.sin(w * 1.004);
-      } else if (kind === "drop") {
-        // Pure silky felt droplet — zero clicks, zero harsh overtones
-        wave = 0.94 * Math.sin(w) + 0.06 * Math.sin(w * 2);
+      } else if (kind === "crystal") {
+        // Clear silky crystal-wood touch — sits cleanly above BGM without any harshness
+        wave = 0.78 * Math.sin(w) + 0.18 * Math.sin(w * 2) * Math.exp(-t * 14) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 28);
       } else if (kind === "soft") {
-        // Warm mellow velvet harp — zero metallic ringing
-        wave = 0.86 * Math.sin(w) + 0.14 * Math.sin(w * 2);
+        wave = 0.78 * Math.sin(w) + 0.18 * Math.sin(w * 2) + 0.04 * Math.sin(w * 3) * Math.exp(-t * 10);
       } else {
         wave = 0.62 * Math.sin(w) + 0.24 * Math.sin(w * 2) + 0.10 * Math.sin(w * 3) + 0.04 * Math.sin(w * 4);
       }
@@ -1443,7 +1528,7 @@ const Sound = {
     }
   },
 
-  normalize(arr, targetPeak = 0.22) {
+  normalize(arr, targetPeak = 0.36) {
     let peak = 0;
     for (let i = 0; i < arr.length; i++) {
       const a = Math.abs(arr[i]);
@@ -1456,50 +1541,50 @@ const Sound = {
     return arr;
   },
 
-  // Feather-light warm felt droplet (PCM-baked low peak so even iOS stays super soft)
+  // Crisp yet silky D5+A5 crystal-wood droplet (clearly audible over BGM, never startling)
   buildTap() {
-    const arr = new Float32Array(Math.floor(this.SR * 0.18));
-    this.addNote(arr, 329.63, 0.0, 0.16, 1.0, "drop"); // E4 mellow felt touch
-    return this.normalize(arr, 0.14);
+    const arr = new Float32Array(Math.floor(this.SR * 0.16));
+    this.addNote(arr, 587.33, 0.0, 0.14, 0.80, "crystal");   // D5
+    this.addNote(arr, 880.00, 0.012, 0.11, 0.30, "crystal"); // A5 gentle shimmer
+    return this.normalize(arr, 0.36);
   },
 
-  // Gentle velvet harp pluck for drawing a card
+  // Clear warm kalimba pluck for picking a card
   buildPick() {
-    const arr = new Float32Array(Math.floor(this.SR * 0.56));
-    this.addNote(arr, 329.63, 0.00, 0.48, 0.72, "soft"); // E4
-    this.addNote(arr, 440.00, 0.06, 0.45, 0.50, "soft"); // A4
-    return this.normalize(arr, 0.20);
+    const arr = new Float32Array(Math.floor(this.SR * 0.52));
+    this.addNote(arr, 523.25, 0.00, 0.44, 0.72, "soft"); // C5
+    this.addNote(arr, 659.25, 0.055, 0.42, 0.55, "soft"); // E5
+    return this.normalize(arr, 0.40);
   },
 
-  // 100% noise-free silky harp cascade for shuffling (no static/white noise at all!)
+  // 100% noise-free harp breeze for shuffling
   buildShuffle() {
-    const arr = new Float32Array(Math.floor(this.SR * 1.48));
-    const notes = [220.0, 261.63, 293.66, 329.63, 392.0, 440.0, 392.0, 329.63];
-    notes.forEach((f, idx) => {
-      this.addNote(arr, f, 0.05 + idx * 0.145, 0.44, 0.65, "soft");
-    });
-    return this.normalize(arr, 0.20);
+    const arr = new Float32Array(Math.floor(this.SR * 1.45));
+    const notes = [392.0, 440.0, 523.25, 587.33, 659.25, 587.33, 523.25, 440.0];
+    notes.forEach((f, idx) => this.addNote(arr, f, 0.05 + idx * 0.145, 0.42, 0.65, "soft"));
+    return this.normalize(arr, 0.36);
   },
 
-  // Warm soothing chord for revealing a card
+  // Luminous mid-high felt-harp chord for revealing a card
   buildFlip(reversed) {
-    const arr = new Float32Array(Math.floor(this.SR * 1.35));
+    const arr = new Float32Array(Math.floor(this.SR * 1.32));
     const notes = reversed
-      ? [220.00, 261.63, 329.63, 392.00]
-      : [261.63, 329.63, 392.00, 493.88];
-    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.08, 1.05, 0.55 - idx * 0.05, "soft"));
-    return this.normalize(arr, 0.24);
+      ? [329.63, 392.00, 493.88, 659.25] // Serene Em7
+      : [392.00, 493.88, 587.33, 783.99]; // Radiant Gmaj7
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.075, 1.0, 0.55 - idx * 0.04, "soft"));
+    return this.normalize(arr, 0.42);
   },
 
-  // Gentle concluding harp bloom when all cards are revealed
+  // Serene concluding harp bloom when all cards are revealed
   buildComplete() {
-    const arr = new Float32Array(Math.floor(this.SR * 2.1));
-    const notes = [261.63, 329.63, 392.00, 440.00, 523.25, 659.25];
-    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.11, 1.35, 0.48 - idx * 0.03, "soft"));
-    return this.normalize(arr, 0.25);
+    const arr = new Float32Array(Math.floor(this.SR * 2.0));
+    const notes = [392.00, 440.00, 523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.10, 1.30, 0.48 - idx * 0.03, "soft"));
+    return this.normalize(arr, 0.44);
   },
 
-  // Original beloved 16s celestial ambient BGM (kept untouched!)
+  // Original celestial BGM with gentle volume baked directly into PCM (0.22 peak)
+  // so iOS (which ignores HTMLAudio.volume) and Android play at the EXACT same cozy level!
   buildBGM() {
     const sr = this.SR;
     const totalSec = 16.0;
@@ -1521,7 +1606,7 @@ const Sound = {
       arr[i] *= k;
       arr[arr.length - 1 - i] *= k;
     }
-    return this.normalize(arr, 0.42);
+    return this.normalize(arr, 0.22);
   },
 
   init() {
@@ -1529,8 +1614,8 @@ const Sound = {
     this.ready = true;
     this.setPlaybackSession();
 
-    const makePool = (key, samples, count = 2, vol = 0.85) => {
-      this.sfxBuffers[key] = { samples, vol };
+    const makePool = (key, samples, count = 2, vol = 0.95) => {
+      this.sfxSamples[key] = { samples, vol };
       const url = this.encodeWavUrl(samples);
       this.sfxPools[key] = {
         idx: 0,
@@ -1543,19 +1628,18 @@ const Sound = {
       };
     };
 
-    // Gentle volumes are already baked into PCM so iOS & Android sound equally soft!
-    makePool("tap", this.buildTap(), 2, 0.72);
-    makePool("pick", this.buildPick(), 2, 0.82);
-    makePool("shuffle", this.buildShuffle(), 1, 0.82);
-    makePool("flipUp", this.buildFlip(false), 2, 0.86);
-    makePool("flipRev", this.buildFlip(true), 2, 0.86);
-    makePool("complete", this.buildComplete(), 1, 0.88);
+    makePool("tap", this.buildTap(), 2, 0.95);
+    makePool("pick", this.buildPick(), 2, 0.95);
+    makePool("shuffle", this.buildShuffle(), 1, 0.92);
+    makePool("flipUp", this.buildFlip(false), 2, 0.95);
+    makePool("flipRev", this.buildFlip(true), 2, 0.95);
+    makePool("complete", this.buildComplete(), 1, 0.95);
 
     const bgmUrl = this.encodeWavUrl(this.buildBGM());
     const bgm = new Audio(bgmUrl);
     bgm.loop = true;
     bgm.preload = "auto";
-    bgm.volume = 0.36;
+    bgm.volume = 1.0; // Volume already calibrated cleanly in PCM (0.22 peak)
     this.bgmAudio = bgm;
   },
 
@@ -1563,12 +1647,33 @@ const Sound = {
     this.setPlaybackSession();
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) this.ctx = new AC();
+      if (AC) {
+        this.ctx = new AC();
+        // Gentle soft-limiter prevents clipping when tapping rapidly
+        if (this.ctx.createDynamicsCompressor) {
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -10;
+          comp.knee.value = 18;
+          comp.ratio.value = 4;
+          comp.connect(this.ctx.destination);
+          this.compressor = comp;
+        }
+      }
     }
     if (this.ctx && this.ctx.state === "suspended") {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  },
+
+  getCachedAudioBuffer(ctx, key) {
+    if (this.sfxAudioBuffers[key]) return this.sfxAudioBuffers[key];
+    const item = this.sfxSamples[key];
+    if (!item) return null;
+    const ab = ctx.createBuffer(1, item.samples.length, this.SR);
+    ab.getChannelData(0).set(item.samples);
+    this.sfxAudioBuffers[key] = ab;
+    return ab;
   },
 
   unlockFromGesture() {
@@ -1592,29 +1697,40 @@ const Sound = {
 
   playBufferWebAudio(key) {
     const ctx = this.ensureWebAudio();
-    const item = this.sfxBuffers[key];
-    if (!ctx || !item || ctx.state !== "running") return false;
-    try {
-      const ab = ctx.createBuffer(1, item.samples.length, this.SR);
-      ab.getChannelData(0).set(item.samples);
-      const src = ctx.createBufferSource();
-      src.buffer = ab;
-      const g = ctx.createGain();
-      g.gain.value = item.vol;
-      src.connect(g);
-      g.connect(ctx.destination);
-      src.start(0);
+    const item = this.sfxSamples[key];
+    if (!ctx || !item) return false;
+
+    const fire = () => {
+      try {
+        const ab = this.getCachedAudioBuffer(ctx, key);
+        if (!ab) return;
+        const src = ctx.createBufferSource();
+        src.buffer = ab;
+        const g = ctx.createGain();
+        g.gain.value = item.vol;
+        src.connect(g);
+        g.connect(this.compressor || ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    };
+
+    if (ctx.state === "running") {
+      fire();
       return true;
-    } catch (e) {
-      return false;
     }
+    if (ctx.state === "suspended") {
+      ctx.resume().then(fire).catch(() => {});
+      return true;
+    }
+    return false;
   },
 
   playSFX(key, fromTimer = false) {
     if (!prefs.sound) return;
     this.init();
     this.setPlaybackSession();
-    // Prefer Web Audio mixer when running: zero audio-element clicks/ducking & exact volume on iOS+Android
+    // Always route SFX through Web Audio mixer so it layers cleanly on top of BGM
+    // without ever pausing, ducking, or getting drowned out by the BGM stream
     if (this.playBufferWebAudio(key)) return;
     if (fromTimer) return;
 
@@ -2296,7 +2412,44 @@ function renderSpreadBoard() {
     board.style.display = "none";
     celticWrap.classList.add("show");
     const cc = $("celticClassic");
-    cc.innerHTML = state.drawn.map((item, idx) => buildCardSlotHTML(item, idx, `cc-${idx}`)).join("");
+    const c2 = state.drawn[1];
+    const c2Caption = c2.flipped
+      ? `<div class="card-title-line">${c2.card.name}</div>
+         <span class="orient-badge ${c2.reversed ? "rev" : "up"}">${c2.reversed ? "逆位" : "正位"} · ${c2.card.element}</span>`
+      : `<div class="tap-hint">轻触横牌或此处翻开</div>`;
+
+    const guideSvg = `
+      <svg class="celtic-classic-bg" viewBox="0 0 620 1004" xmlns="http://www.w3.org/2000/svg">
+        <line x1="482" y1="24" x2="482" y2="980" stroke="rgba(228,193,113,0.22)" stroke-width="1.2" stroke-dasharray="4 6"/>
+        <path d="M332,334 L298,438" fill="none" stroke="rgba(228,193,113,0.62)" stroke-width="1.6" stroke-dasharray="4 4"/>
+        <circle cx="332" cy="334" r="3.5" fill="#ffe6a3"/>
+        <circle cx="298" cy="438" r="3.5" fill="#ffe6a3"/>
+      </svg>`;
+
+    const slotsHtml = state.drawn.map((item, idx) => {
+      if (idx === 1) {
+        const backSVG = renderCardBackSVG(prefs.theme);
+        const frontSVG = renderCardFrontSVG(item.card);
+        return `
+          <div class="cc-1" data-idx="1">
+            <div class="tarot-card-3d ${item.flipped ? "flipped" : ""}" data-idx="1">
+              <div class="tarot-card-inner">
+                <div class="card-face card-back">${backSVG}</div>
+                <div class="card-face card-front">
+                  <div class="card-art-wrap ${item.reversed ? "is-reversed" : ""}">${frontSVG}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cc1-callout" data-idx="1" title="查看第2张牌">
+            <div class="slot-tag">${item.slotLabel}</div>
+            <div class="card-caption">${c2Caption}</div>
+          </div>`;
+      }
+      return buildCardSlotHTML(item, idx, `cc-${idx}`);
+    }).join("");
+
+    cc.innerHTML = guideSvg + slotsHtml;
     scaleCelticBoard();
     bindCardSlotEvents(cc);
   } else {
@@ -2321,7 +2474,7 @@ function scaleCelticBoard() {
   if (avail > 0 && avail < 620) {
     const sc = avail / 620;
     cc.style.transform = `scale(${sc})`;
-    cc.style.marginBottom = `${Math.round(760 * (sc - 1))}px`;
+    cc.style.marginBottom = `${Math.round(1004 * (sc - 1))}px`;
   } else {
     cc.style.transform = "none";
     cc.style.marginBottom = "0px";
@@ -2329,16 +2482,29 @@ function scaleCelticBoard() {
 }
 
 function bindCardSlotEvents(container) {
-  container.querySelectorAll(".tarot-card-3d").forEach(el => {
-    el.onclick = () => {
-      const idx = +el.dataset.idx;
-      const item = state.drawn[idx];
-      if (!item.flipped) {
-        flipSingleCard(idx);
-      } else {
-        Haptics.tap();
-        openDetailModal(idx);
-      }
+  const handleCardActivate = (idx) => {
+    const item = state.drawn[idx];
+    if (!item) return;
+    if (!item.flipped) {
+      flipSingleCard(idx);
+    } else {
+      Haptics.tap();
+      Sound.tap();
+      openDetailModal(idx);
+    }
+  };
+  container.querySelectorAll(".tarot-card-3d, .cc1-callout").forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      handleCardActivate(+el.dataset.idx);
+    };
+  });
+  container.querySelectorAll(".card-slot .slot-tag, .card-slot .card-caption").forEach(el => {
+    el.style.cursor = "pointer";
+    el.onclick = (e) => {
+      e.stopPropagation();
+      const slot = el.closest(".card-slot");
+      if (slot) handleCardActivate(+slot.dataset.idx);
     };
   });
 }
@@ -2445,7 +2611,7 @@ function renderBottomBar() {
       <button class="btn-secondary" id="bbBackSetup">重新设置</button>
       <button class="btn-primary" id="bbQuickDraw">✦ 随机代抽剩余牌</button>
     `;
-    $("bbBackSetup").onclick = () => { Haptics.tap(); switchView("setup"); };
+    $("bbBackSetup").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     $("bbQuickDraw").onclick = () => { Haptics.tap(); quickAutoDraw(); };
   } else if (state.view === "reading") {
     const allFlipped = state.drawn.every(d => d.flipped);
@@ -2456,7 +2622,7 @@ function renderBottomBar() {
         ? `<button class="btn-primary" id="bbCopyResult">📋 一键复制完整解读</button>`
         : `<button class="btn-primary" id="bbFlipAll">✦ 一键翻开全部卡牌</button>`}
     `;
-    $("bbNewDraw").onclick = () => { Haptics.tap(); switchView("setup"); };
+    $("bbNewDraw").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     if (allFlipped) {
       $("bbCopyResult").onclick = copyReadingText;
     } else {
@@ -2629,7 +2795,7 @@ function openHistoryDrawer() {
 // =========================================================
 // 9. EVENT BINDINGS & STARFIELD
 // =========================================================
-$("brandHome").onclick = () => { Haptics.tap(); switchView("setup"); };
+$("brandHome").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
 $("btnStartRitual").onclick = startRitual;
 $("btnBgm").onclick = () => {
   prefs.bgm = !prefs.bgm;
@@ -2678,7 +2844,7 @@ $("revModeSeg").querySelectorAll(".seg-btn").forEach(b => {
   b.onclick = () => { Haptics.tap(); Sound.tap(); prefs.revMode = b.dataset.val; savePrefs(); syncSegmented("revModeSeg", prefs.revMode); };
 });
 $("celticToggle").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => { Haptics.tap(); state.celticMode = b.dataset.val; syncSegmented("celticToggle", state.celticMode); renderSpreadBoard(); };
+  b.onclick = () => { Haptics.tap(); Sound.tap(); state.celticMode = b.dataset.val; syncSegmented("celticToggle", state.celticMode); renderSpreadBoard(); };
 });
 
 window.addEventListener("resize", () => {
