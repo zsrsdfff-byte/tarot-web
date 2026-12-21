@@ -44,15 +44,23 @@ input, textarea {
   -webkit-user-select: text;
 }
 
-html, body {
+html {
   width: 100%;
-  min-height: 100%;
+  height: auto;
+  background: var(--bg-deep);
+  overflow-x: clip;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  height: auto;
   background: var(--bg-deep);
   color: var(--text-main);
   font-family: var(--font-sans);
-  overscroll-behavior: none;
-  overflow-x: hidden;
-  touch-action: manipulation;
+  overflow: visible;
 }
 
 /* Ambient starfield background */
@@ -61,6 +69,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
+  pointer-events: none;
   background:
     radial-gradient(circle at 20% 15%, rgba(62, 48, 128, 0.28), transparent 45%),
     radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.12), transparent 42%),
@@ -353,6 +362,8 @@ main {
   gap: 9px;
   overflow-x: auto;
   padding: 4px 2px 6px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
 .theme-row::-webkit-scrollbar { display: none; }
@@ -422,6 +433,7 @@ main {
   justify-content: center;
   text-align: center;
   gap: 24px;
+  overflow: hidden;
 }
 
 .shuffle-deck {
@@ -488,8 +500,9 @@ main {
 /* Touch-Friendly Horizontal Card Rail */
 .deck-rail-wrap {
   position: relative;
-  margin: 14px -14px 16px;
+  margin: 14px 0 16px;
   padding: 22px 0 26px;
+  overflow: hidden;
 }
 .deck-rail-tip {
   text-align: center;
@@ -502,10 +515,11 @@ main {
   display: flex;
   align-items: flex-end;
   overflow-x: auto;
-  overflow-y: visible;
-  padding: 28px 34px 18px;
+  overflow-y: hidden;
+  padding: 28px 24px 18px;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
 }
 .deck-rail::-webkit-scrollbar { display: none; }
@@ -1062,8 +1076,9 @@ main {
     </div>
   </div>
   <div class="header-actions">
+    <button class="icon-btn" id="btnBgm" title="背景音乐">🎵</button>
+    <button class="icon-btn" id="btnSound" title="交互音效">🔊</button>
     <button class="icon-btn" id="btnHaptic" title="触觉震动">📳</button>
-    <button class="icon-btn" id="btnSound" title="神秘音效">🔊</button>
     <button class="icon-btn" id="btnHistory" title="占卜记录">📜</button>
   </div>
 </header>
@@ -1283,6 +1298,7 @@ const LS_HISTORY = "starlight_tarot_history_v2";
 
 let prefs = {
   theme: "midnight",
+  bgm: true,
   sound: true,
   haptic: true,
   deckMode: "full",
@@ -1338,9 +1354,206 @@ const Haptics = {
 };
 
 const Sound = {
+  SR: 22050,
+  ready: false,
   ctx: null,
-  ensure() {
-    if (!prefs.sound) return null;
+  bgmAudio: null,
+  bgmStarted: false,
+  sfxPools: {},
+  sfxBuffers: {},
+
+  setPlaybackSession() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch (e) {}
+  },
+
+  encodeWavUrl(samples) {
+    const numSamples = samples.length;
+    const buf = new ArrayBuffer(44 + numSamples * 2);
+    const v = new DataView(buf);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    v.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true); // PCM
+    v.setUint16(22, 1, true); // mono
+    v.setUint32(24, this.SR, true);
+    v.setUint32(28, this.SR * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    writeStr(36, "data");
+    v.setUint32(40, numSamples * 2, true);
+    let offset = 44;
+    for (let i = 0; i < numSamples; i++) {
+      let s = samples[i];
+      if (s > 1) s = 1; else if (s < -1) s = -1;
+      v.setInt16(offset, s < 0 ? s * 32768 : s * 32767, true);
+      offset += 2;
+    }
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  },
+
+  addNote(arr, freq, startSec, durSec, amp, kind = "harp") {
+    const sr = this.SR;
+    const i0 = Math.max(0, Math.floor(startSec * sr));
+    const n = Math.floor(durSec * sr);
+    const i1 = Math.min(arr.length, i0 + n);
+    const att = Math.max(1, Math.floor((kind === "pad" ? 0.55 : 0.008) * sr));
+    for (let i = i0; i < i1; i++) {
+      const k = i - i0;
+      const t = k / sr;
+      let env;
+      if (kind === "pad") {
+        const relStart = n - Math.floor(0.75 * sr);
+        if (k < att) env = k / att;
+        else if (k > relStart) env = Math.max(0, (n - k) / Math.max(1, n - relStart));
+        else env = 1;
+        env *= (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.35 * t));
+      } else {
+        env = k < att ? (k / att) : Math.exp(-t * (kind === "bell" ? 6.5 : 3.2));
+      }
+      const w = 2 * Math.PI * freq * t;
+      let wave;
+      if (kind === "pad") {
+        wave = 0.68 * Math.sin(w) + 0.22 * Math.sin(w * 2) + 0.10 * Math.sin(w * 1.004);
+      } else if (kind === "bell") {
+        wave = 0.65 * Math.sin(w) + 0.25 * Math.sin(w * 2.01) + 0.10 * Math.sin(w * 3.0);
+      } else {
+        wave = 0.62 * Math.sin(w) + 0.24 * Math.sin(w * 2) + 0.10 * Math.sin(w * 3) + 0.04 * Math.sin(w * 4);
+      }
+      arr[i] += wave * env * amp;
+    }
+  },
+
+  normalize(arr, targetPeak = 0.78) {
+    let peak = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const a = Math.abs(arr[i]);
+      if (a > peak) peak = a;
+    }
+    if (peak > 0.0001) {
+      const g = targetPeak / peak;
+      for (let i = 0; i < arr.length; i++) arr[i] *= g;
+    }
+    return arr;
+  },
+
+  buildTap() {
+    const arr = new Float32Array(Math.floor(this.SR * 0.14));
+    this.addNote(arr, 880, 0, 0.13, 0.7, "bell");
+    this.addNote(arr, 1318.5, 0.015, 0.11, 0.45, "bell");
+    return this.normalize(arr, 0.55);
+  },
+
+  buildPick() {
+    const arr = new Float32Array(Math.floor(this.SR * 0.55));
+    this.addNote(arr, 587.33, 0.00, 0.48, 0.65, "bell");
+    this.addNote(arr, 880.00, 0.055, 0.46, 0.55, "bell");
+    this.addNote(arr, 1174.66, 0.11, 0.42, 0.35, "bell");
+    return this.normalize(arr, 0.72);
+  },
+
+  buildShuffle() {
+    const sr = this.SR;
+    const arr = new Float32Array(Math.floor(sr * 1.45));
+    let lp = 0;
+    for (let c = 0; c < 7; c++) {
+      const i0 = Math.floor((0.04 + c * 0.185) * sr);
+      const len = Math.floor(0.11 * sr);
+      for (let k = 0; k < len && i0 + k < arr.length; k++) {
+        const t = k / len;
+        const env = Math.sin(Math.PI * t) * Math.exp(-t * 1.8);
+        const white = Math.random() * 2 - 1;
+        lp = lp * 0.62 + white * 0.38;
+        const hp = white - lp;
+        const thump = Math.sin(2 * Math.PI * (150 - 50 * t) * (k / sr)) * Math.exp(-t * 8) * 0.32;
+        arr[i0 + k] += (hp * 0.75 + thump) * env;
+      }
+    }
+    return this.normalize(arr, 0.72);
+  },
+
+  buildFlip(reversed) {
+    const arr = new Float32Array(Math.floor(this.SR * 1.25));
+    const notes = reversed
+      ? [440.0, 523.25, 659.25, 783.99, 622.25]  // Mystical minor shimmer
+      : [523.25, 659.25, 783.99, 987.77, 1046.5]; // Warm radiant Cmaj7 harp
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.065, 0.95, 0.55, "harp"));
+    return this.normalize(arr, 0.78);
+  },
+
+  buildComplete() {
+    const arr = new Float32Array(Math.floor(this.SR * 1.9));
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.5];
+    notes.forEach((f, idx) => this.addNote(arr, f, idx * 0.095, 1.15, 0.5, "harp"));
+    return this.normalize(arr, 0.80);
+  },
+
+  buildBGM() {
+    // 16-second seamless celestial harp & warm pad ambient loop
+    const sr = this.SR;
+    const totalSec = 16.0;
+    const arr = new Float32Array(Math.floor(sr * totalSec));
+    const chords = [
+      { pad: [110.0, 164.81, 261.63, 329.63], arp: [329.63, 440.0, 493.88, 523.25, 659.25, 523.25, 493.88, 440.0] }, // Am9
+      { pad: [87.31, 130.81, 220.0,  329.63], arp: [349.23, 440.0, 523.25, 659.25, 880.0,  659.25, 523.25, 440.0] }, // Fmaj7
+      { pad: [130.81, 196.0, 293.66, 329.63], arp: [392.0,  523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25] }, // Cmaj9
+      { pad: [82.41, 123.47, 196.0,  293.66], arp: [329.63, 392.0, 493.88, 587.33, 783.99, 587.33, 493.88, 392.0] }  // Em7
+    ];
+    chords.forEach((ch, b) => {
+      const t0 = b * 4.0;
+      ch.pad.forEach((f, j) => this.addNote(arr, f, t0, 4.15, j === 0 ? 0.24 : 0.16, "pad"));
+      ch.arp.forEach((f, s) => this.addNote(arr, f, t0 + s * 0.5, 1.55, 0.15, "harp"));
+    });
+    // Smooth 40ms edge fade for click-free loop seam
+    const fade = Math.floor(sr * 0.04);
+    for (let i = 0; i < fade; i++) {
+      const k = i / fade;
+      arr[i] *= k;
+      arr[arr.length - 1 - i] *= k;
+    }
+    return this.normalize(arr, 0.42);
+  },
+
+  init() {
+    if (this.ready) return;
+    this.ready = true;
+    this.setPlaybackSession();
+
+    const makePool = (key, samples, count = 2, vol = 0.9) => {
+      this.sfxBuffers[key] = samples;
+      const url = this.encodeWavUrl(samples);
+      this.sfxPools[key] = {
+        idx: 0,
+        els: Array.from({ length: count }, () => {
+          const a = new Audio(url);
+          a.preload = "auto";
+          a.volume = vol;
+          return a;
+        })
+      };
+    };
+
+    makePool("tap", this.buildTap(), 2, 0.72);
+    makePool("pick", this.buildPick(), 3, 0.88);
+    makePool("shuffle", this.buildShuffle(), 1, 0.88);
+    makePool("flipUp", this.buildFlip(false), 3, 0.92);
+    makePool("flipRev", this.buildFlip(true), 3, 0.92);
+    makePool("complete", this.buildComplete(), 1, 0.95);
+
+    const bgmUrl = this.encodeWavUrl(this.buildBGM());
+    const bgm = new Audio(bgmUrl);
+    bgm.loop = true;
+    bgm.preload = "auto";
+    bgm.volume = 0.36;
+    this.bgmAudio = bgm;
+  },
+
+  ensureWebAudio() {
+    this.setPlaybackSession();
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
@@ -1350,66 +1563,91 @@ const Sound = {
     }
     return this.ctx;
   },
-  tone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
-    const ctx = this.ensure();
-    if (!ctx) return;
-    const t = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(vol, t + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t);
-    osc.stop(t + dur + 0.02);
+
+  unlockFromGesture() {
+    this.init();
+    this.ensureWebAudio();
+    if (prefs.bgm && this.bgmAudio && this.bgmAudio.paused) {
+      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+    }
   },
-  noise(dur = 0.06, vol = 0.04, delay = 0) {
-    const ctx = this.ensure();
-    if (!ctx) return;
-    const t = ctx.currentTime + delay;
-    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
-    const data = buf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-    const src = ctx.createBufferSource();
-    src.buffer = buf;
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 1800;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(vol, t);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    src.start(t);
+
+  syncBGM() {
+    this.init();
+    if (!this.bgmAudio) return;
+    if (prefs.bgm) {
+      this.setPlaybackSession();
+      this.bgmAudio.play().then(() => { this.bgmStarted = true; }).catch(() => {});
+    } else {
+      this.bgmAudio.pause();
+    }
   },
-  shuffle() {
-    for (let i = 0; i < 6; i++) this.noise(0.055, 0.035, i * 0.11);
+
+  playBufferWebAudio(key, gainVal = 0.85) {
+    const ctx = this.ensureWebAudio();
+    const samples = this.sfxBuffers[key];
+    if (!ctx || !samples) return false;
+    try {
+      const ab = ctx.createBuffer(1, samples.length, this.SR);
+      ab.getChannelData(0).set(samples);
+      const src = ctx.createBufferSource();
+      src.buffer = ab;
+      const g = ctx.createGain();
+      g.gain.value = gainVal;
+      src.connect(g);
+      g.connect(ctx.destination);
+      src.start(0);
+      return true;
+    } catch (e) {
+      return false;
+    }
   },
-  pick() {
-    this.noise(0.05, 0.03);
-    this.tone(523.25, 0.22, "triangle", 0.06);
+
+  playSFX(key, fromTimer = false) {
+    if (!prefs.sound) return;
+    this.init();
+    this.setPlaybackSession();
+    // For timer-triggered chimes (flipAll / complete), Web Audio avoids iOS gesture restriction
+    if (fromTimer && this.playBufferWebAudio(key, 0.9)) return;
+
+    const pool = this.sfxPools[key];
+    if (pool && pool.els.length) {
+      const a = pool.els[pool.idx % pool.els.length];
+      pool.idx++;
+      try {
+        a.currentTime = 0;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => this.playBufferWebAudio(key, 0.9));
+        return;
+      } catch (e) {}
+    }
+    this.playBufferWebAudio(key, 0.9);
   },
-  flip(reversed) {
-    this.noise(0.04, 0.025);
-    const chord = reversed ? [392.0, 466.16, 587.33] : [440.0, 554.37, 659.25];
-    chord.forEach((f, i) => this.tone(f, 0.55, "sine", 0.055, i * 0.055));
-  },
-  complete() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.72, "triangle", 0.05, i * 0.08));
-  }
+
+  tap() { this.playSFX("tap"); },
+  shuffle() { this.playSFX("shuffle"); },
+  pick() { this.playSFX("pick"); },
+  flip(reversed, fromTimer = false) { this.playSFX(reversed ? "flipRev" : "flipUp", fromTimer); },
+  complete() { this.playSFX("complete", true); }
 };
 
-// Unlock audio cleanly on first touch
-["pointerdown", "touchstart", "click"].forEach(ev => {
-  window.addEventListener(ev, () => { if (prefs.sound) Sound.ensure(); }, { once: true, passive: true });
+// Unlock audio & gently start BGM on the very first touch anywhere
+["touchstart", "pointerdown", "click"].forEach(ev => {
+  window.addEventListener(ev, () => Sound.unlockFromGesture(), { once: true, passive: true });
 });
 
-// Register Service Worker for offline PWA launch on iPhone & Android
-if ("serviceWorker" in navigator) {
+// Pause BGM cleanly when app goes to background, resume when returning
+document.addEventListener("visibilitychange", () => {
+  if (!Sound.bgmAudio) return;
+  if (document.hidden) {
+    Sound.bgmAudio.pause();
+  } else if (prefs.bgm && Sound.bgmStarted) {
+    Sound.bgmAudio.play().catch(() => {});
+  }
+});
+
+// Register Service Worker only on hosted HTTPS web (iOS/Android PWA), skip inside local Capacitor Android APK
+if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname !== "localhost") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
@@ -1791,7 +2029,7 @@ function switchView(name) {
   state.view = name;
   ["viewSetup", "viewShuffle", "viewDraw", "viewReading"].forEach(id => $(id).classList.remove("active"));
   $("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo(0, 0);
   renderBottomBar();
 }
 
@@ -1823,6 +2061,7 @@ function initSetupUI() {
   grid.querySelectorAll(".spread-card").forEach(el => {
     el.onclick = () => {
       Haptics.tap();
+      Sound.tap();
       state.spreadId = el.dataset.id;
       initSetupUI();
     };
@@ -1844,6 +2083,7 @@ function initSetupUI() {
   $("themeRow").querySelectorAll(".theme-chip").forEach(btn => {
     btn.onclick = () => {
       Haptics.tap();
+      Sound.tap();
       prefs.theme = btn.dataset.theme;
       savePrefs();
       initSetupUI();
@@ -1874,6 +2114,7 @@ function syncSegmented(id, val) {
 }
 
 function syncHeaderIcons() {
+  $("btnBgm").classList.toggle("off", !prefs.bgm);
   $("btnSound").textContent = prefs.sound ? "🔊" : "🔇";
   $("btnSound").classList.toggle("off", !prefs.sound);
   const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
@@ -1892,6 +2133,7 @@ function shuffleArray(arr) {
 }
 
 function startRitual() {
+  Sound.unlockFromGesture();
   Haptics.shuffle();
   Sound.shuffle();
   state.question = $("questionInput").value.trim();
@@ -2113,7 +2355,7 @@ function flipAllCards() {
   unflipped.forEach((idx, step) => {
     setTimeout(() => {
       state.drawn[idx].flipped = true;
-      Sound.flip(state.drawn[idx].reversed);
+      Sound.flip(state.drawn[idx].reversed, true);
       if (step === 0) Haptics.flipUp();
       renderSpreadBoard();
       renderMeaningList();
@@ -2383,12 +2625,21 @@ function openHistoryDrawer() {
 // =========================================================
 $("brandHome").onclick = () => { Haptics.tap(); switchView("setup"); };
 $("btnStartRitual").onclick = startRitual;
+$("btnBgm").onclick = () => {
+  prefs.bgm = !prefs.bgm;
+  savePrefs();
+  syncHeaderIcons();
+  Haptics.tap();
+  Sound.syncBGM();
+  showToast(prefs.bgm ? "星穹背景音乐已开启" : "背景音乐已关闭");
+};
 $("btnSound").onclick = () => {
   prefs.sound = !prefs.sound;
   savePrefs();
   syncHeaderIcons();
   Haptics.tap();
-  showToast(prefs.sound ? "神秘音效已开启" : "音效已静音");
+  if (prefs.sound) Sound.tap();
+  showToast(prefs.sound ? "交互音效已开启" : "交互音效已静音");
 };
 $("btnHaptic").onclick = () => {
   prefs.haptic = !prefs.haptic;
