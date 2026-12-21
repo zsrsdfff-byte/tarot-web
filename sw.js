@@ -1,4 +1,4 @@
-const CACHE_NAME = 'starlight-tarot-v3';
+const CACHE_NAME = 'starlight-tarot-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -22,11 +22,10 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Network-first with offline cache fallback so updates apply immediately
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then(resp => {
         if (resp && resp.status === 200 && resp.type === 'basic') {
           const clone = resp.clone();
