@@ -1269,6 +1269,507 @@ main {
   white-space: nowrap;
 }
 
+
+/* ==================== v3.0 CORE UPGRADES CSS ==================== */
+/* Mode Switcher at Top of Setup */
+.mode-switch-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px;
+  border-radius: 16px;
+  background: rgba(12, 17, 34, 0.88);
+  border: 1px solid rgba(228, 193, 113, 0.24);
+}
+.mode-tab-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 10px;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.mode-tab-btn small {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: normal;
+  opacity: 0.78;
+}
+.mode-tab-btn.active {
+  background: linear-gradient(135deg, rgba(201, 158, 72, 0.24), rgba(230, 197, 118, 0.14));
+  color: var(--gold-bright);
+  border: 1px solid rgba(228, 193, 113, 0.52);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.16);
+}
+
+/* Tablecloth Preview & Textures (6 Built-in Offline Cloths + Custom Photo) */
+.cloth-preview-strip {
+  height: 76px;
+  border-radius: 13px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(228, 193, 113, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.48);
+}
+.cloth-preview-badge {
+  background: rgba(8, 12, 26, 0.72);
+  border: 1px solid rgba(228, 193, 113, 0.45);
+  color: var(--gold-bright);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  backdrop-filter: blur(6px);
+}
+.cloth-velvet_navy {
+  background-color: #0b1430;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(44, 62, 128, 0.55) 0%, rgba(10, 16, 40, 0.92) 72%),
+    repeating-linear-gradient(45deg, rgba(228, 193, 113, 0.03) 0px, rgba(228, 193, 113, 0.03) 1px, transparent 1px, transparent 14px),
+    repeating-linear-gradient(-45deg, rgba(228, 193, 113, 0.03) 0px, rgba(228, 193, 113, 0.03) 1px, transparent 1px, transparent 14px);
+}
+.cloth-velvet_crimson {
+  background-color: #360b18;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(118, 24, 48, 0.65) 0%, rgba(36, 7, 16, 0.95) 75%),
+    repeating-linear-gradient(60deg, rgba(255, 224, 150, 0.035) 0px, rgba(255, 224, 150, 0.035) 1px, transparent 1px, transparent 16px);
+}
+.cloth-baize_emerald {
+  background-color: #0c3228;
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(28, 92, 74, 0.58) 0%, rgba(8, 34, 27, 0.95) 76%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px);
+}
+.cloth-walnut_wood {
+  background-color: #2b1a10;
+  background-image:
+    radial-gradient(circle at 50% 40%, rgba(92, 56, 32, 0.42) 0%, rgba(28, 16, 9, 0.88) 78%),
+    repeating-linear-gradient(90deg, rgba(255, 210, 160, 0.035) 0px, rgba(255, 210, 160, 0.035) 2px, transparent 2px, transparent 11px),
+    repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 3px, transparent 3px, transparent 23px);
+}
+.cloth-linen_ivory {
+  background-color: #dcd0b8;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(246, 239, 224, 0.72) 0%, rgba(204, 188, 158, 0.85) 82%),
+    repeating-linear-gradient(0deg, rgba(95, 72, 42, 0.05) 0px, rgba(95, 72, 42, 0.05) 1px, transparent 1px, transparent 5px),
+    repeating-linear-gradient(90deg, rgba(95, 72, 42, 0.05) 0px, rgba(95, 72, 42, 0.05) 1px, transparent 1px, transparent 5px);
+}
+.cloth-dunhuang_silk {
+  background-color: #3d1814;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(26, 76, 86, 0.56) 0%, rgba(62, 22, 16, 0.90) 76%),
+    repeating-linear-gradient(45deg, rgba(242, 195, 107, 0.065) 0px, rgba(242, 195, 107, 0.065) 1px, transparent 1px, transparent 18px),
+    repeating-linear-gradient(-45deg, rgba(110, 210, 196, 0.055) 0px, rgba(110, 210, 196, 0.055) 1px, transparent 1px, transparent 18px);
+}
+.cloth-custom_photo {
+  background-color: #0b1022;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.cloth-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.cloth-upload-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(228, 193, 113, 0.45);
+  background: rgba(18, 25, 48, 0.8);
+  color: var(--gold-bright);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Free Tarot Table Mode Stage */
+.table-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.table-title-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.table-title-wrap small {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+.table-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.table-surface {
+  position: relative;
+  width: 100%;
+  height: 470px;
+  border-radius: 18px;
+  border: 2px solid rgba(228, 193, 113, 0.42);
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.56), 0 12px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  touch-action: none;
+  margin-bottom: 10px;
+  transition: height 0.25s ease;
+}
+.table-surface.tall {
+  height: 670px;
+}
+.table-surface::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.22);
+  pointer-events: none;
+}
+.table-empty-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+  color: rgba(255, 236, 186, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+.table-empty-hint strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.table-empty-hint span {
+  font-size: 12px;
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+.table-card {
+  position: absolute;
+  width: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.table-card.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.75));
+}
+.table-card.selected .tarot-card-inner {
+  box-shadow: 0 0 0 2.5px var(--gold-bright), 0 10px 24px rgba(228, 193, 113, 0.42);
+}
+.table-card .slot-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  max-width: 104px;
+  background: rgba(10, 14, 30, 0.90);
+  border-color: rgba(228, 193, 113, 0.38);
+}
+.table-card .tarot-card-3d {
+  width: 82px;
+  height: 138px;
+  aspect-ratio: auto;
+  transition: transform 0.28s ease;
+}
+.table-card.rotated .tarot-card-3d {
+  transform: rotate(90deg) scale(0.92);
+}
+.table-card .table-mini-cap {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(8, 12, 26, 0.88);
+  color: var(--gold-bright);
+  border: 1px solid rgba(228, 193, 113, 0.28);
+  white-space: nowrap;
+  max-width: 106px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Selected Card Bar below Table */
+.table-selected-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(24, 32, 62, 0.94);
+  border: 1px solid rgba(228, 193, 113, 0.42);
+  margin-bottom: 10px;
+}
+.table-selected-bar.show { display: flex; }
+.tsb-info {
+  font-size: 12.5px;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+.tsb-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mini-act-btn {
+  border: 1px solid rgba(228, 193, 113, 0.32);
+  background: rgba(12, 18, 36, 0.88);
+  color: var(--text-main);
+  font-size: 11.5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.mini-act-btn:active { transform: scale(0.94); }
+.mini-act-btn.danger { color: var(--danger); border-color: rgba(226, 125, 139, 0.35); }
+
+.table-deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.table-deck-controls .btn-draw-one {
+  flex: 1.5;
+  min-width: 150px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #b88936 0%, #e7c572 52%, #c9973e 100%);
+  color: #141008;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+}
+.table-deck-controls .btn-draw-one:active { transform: scale(0.97); }
+.table-deck-controls .btn-secondary {
+  padding: 10px 11px;
+  font-size: 12px;
+}
+
+/* Clarifier (补牌/追问) Section */
+.clarifier-panel {
+  background: var(--bg-panel);
+  border: 1px dashed rgba(228, 193, 113, 0.34);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.clarifier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.clarifier-head span {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--gold-bright);
+}
+.clarifier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 10px;
+  justify-items: center;
+  margin-top: 10px;
+}
+@media (min-width: 600px) {
+  .clarifier-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Element & Arcana Energy Statistics Bar */
+.energy-panel {
+  background: var(--bg-panel);
+  border: 1px solid rgba(228, 193, 113, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.energy-bar-track {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(8, 12, 26, 0.8);
+  margin: 8px 0 10px;
+  gap: 2px;
+}
+.eb-seg { height: 100%; transition: width 0.35s ease; }
+.eb-fire { background: linear-gradient(90deg, #e67e22, #f5b041); }
+.eb-water { background: linear-gradient(90deg, #2980b9, #5dade2); }
+.eb-air { background: linear-gradient(90deg, #7d6be6, #b8b5ff); }
+.eb-earth { background: linear-gradient(90deg, #229954, #58d68d); }
+.energy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.e-pill {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: rgba(12, 18, 36, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+.energy-insight {
+  font-size: 12px;
+  color: var(--gold-bright);
+  line-height: 1.55;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(228, 193, 113, 0.08);
+}
+
+/* Diary Note Panel (占卜日记 & 事后验牌复盘) */
+.note-panel {
+  background: var(--bg-panel);
+  border: 1px solid rgba(228, 193, 113, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.note-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid rgba(228, 193, 113, 0.24);
+  background: rgba(8, 12, 26, 0.78);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+.note-textarea:focus { border-color: var(--gold); }
+.note-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  gap: 8px;
+}
+.note-status {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+/* History Backup Controls & Note Snippet */
+.drawer-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.drawer-tools button {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.history-note-snip {
+  font-size: 11.5px;
+  color: #b7c3e0;
+  background: rgba(8, 12, 26, 0.55);
+  border-left: 2px solid var(--gold);
+  padding: 4px 8px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.history-mode-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(130, 155, 235, 0.18);
+  color: #b9c9ff;
+  margin-right: 4px;
+}
+
+/* Shadow Card Modal & Generic Dialogs */
+.dialog-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(175deg, #131a34, #0a0f20);
+  border: 1px solid rgba(228, 193, 113, 0.36);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+.dialog-field {
+  margin-bottom: 12px;
+}
+.dialog-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.dialog-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 193, 113, 0.28);
+  background: rgba(8, 12, 26, 0.9);
+  color: var(--text-main);
+  font-size: 13px;
+  outline: none;
+}
+.shadow-card-stage {
+  width: 186px;
+  margin: 8px auto 14px;
+}
+.backup-code-box {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 193, 113, 0.26);
+  background: rgba(8, 12, 26, 0.85);
+  color: #d6dff5;
+  font-family: monospace;
+  font-size: 11.5px;
+  resize: vertical;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1308,7 +1809,7 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v2.4.1 进阶版</span>
+      <span>彩绘典藏 · 78张全库 · v3.0 核心版</span>
     </div>
   </div>
   <div class="header-actions">
@@ -1322,6 +1823,17 @@ main {
 <main>
   <!-- VIEW 1: SETUP -->
   <section id="viewSetup" class="view active">
+    <div class="mode-switch-bar" id="modeSwitchBar">
+      <button class="mode-tab-btn active" data-mode="spread">
+        <span>✦ 经典牌阵</span>
+        <small>标准引导 · 支持补牌与底牌</small>
+      </button>
+      <button class="mode-tab-btn" data-mode="table">
+        <span>🪄 自由占卜桌</span>
+        <small>随心抽牌 · 自由拖拽与换桌布</small>
+      </button>
+    </div>
+
     <div class="panel">
       <div class="section-title">
         <span>✦ 心中默念你的问题</span>
@@ -1330,7 +1842,7 @@ main {
       <input id="questionInput" class="question-input" type="text" maxlength="80" placeholder="例如：接下来一个月我最需要关注什么？" />
     </div>
 
-    <div class="panel">
+    <div class="panel" id="setupSpreadPanel">
       <div class="section-title">
         <span>✦ 选择牌阵</span>
         <small id="selectedSpreadHint">每日指引 · 1张</small>
@@ -1343,6 +1855,22 @@ main {
           <input type="range" id="customCountRange" min="1" max="10" value="3" />
         </div>
         <div class="custom-labels-grid" id="customLabelsGrid"></div>
+      </div>
+    </div>
+
+
+    <div class="panel" id="setupClothPanel" style="display:none;">
+      <div class="section-title">
+        <span>✦ 选择占卜桌布</span>
+        <small id="setupClothHint">午夜天鹅绒</small>
+      </div>
+      <div class="cloth-preview-strip cloth-velvet_navy" id="setupClothPreview">
+        <span class="cloth-preview-badge" id="setupClothPreviewLabel">午夜天鹅绒</span>
+      </div>
+      <div class="theme-row" id="setupClothRow"></div>
+      <div class="cloth-upload-row">
+        <button class="cloth-upload-btn" id="btnUploadClothSetup">🖼️ 从手机相册选图当桌布</button>
+        <button class="mini-act-btn danger" id="btnClearClothSetup" style="display:none;">清除自定义图片</button>
       </div>
     </div>
 
@@ -1436,6 +1964,7 @@ main {
     <div class="reading-meta">
       <div class="reading-title" id="readingTitle">时间之流</div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button class="bgm-pill-mini" id="btnReadingShadow" title="查看牌堆底牌">🎴 底牌</button>
         <button class="bgm-pill-mini" id="btnReadingBgm" title="切换背景音乐">🎵 <span id="readingBgmName">星穹竖琴</span> ▾</button>
         <div class="segmented layout-toggle" id="celticToggle">
           <button class="seg-btn active" data-val="grid">网格平铺</button>
@@ -1454,7 +1983,94 @@ main {
       轻触卡牌逐张翻开，点击已翻开的卡牌可放大查看高清彩绘与深度解读
     </div>
 
+    <!-- Clarifier / Follow-up Cards -->
+    <div class="clarifier-panel" id="clarifierPanel">
+      <div class="clarifier-head">
+        <span>✦ 补牌 / 追问牌</span>
+        <button class="bgm-pill-mini" id="btnOpenClarifier">＋ 抽取补牌 <small id="remainDeckBadge" style="opacity:0.8;"></small></button>
+      </div>
+      <div id="clarifierEmptyHint" style="font-size:12px;color:var(--text-sub);">如需对某张牌深入追问，可从同一副剩余牌堆继续补抽 1～3 张。</div>
+      <div class="clarifier-grid" id="clarifierGrid"></div>
+    </div>
+
+    <!-- Energy Statistics -->
+    <div class="energy-panel" id="readingEnergyStats" style="display:none;"></div>
+
+    <!-- Diary & Verification Notes -->
+    <div class="note-panel" id="readingNotePanel" style="display:none;">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>📝 占卜笔记 / 验牌复盘</span>
+        <small>自动保存至本地记录</small>
+      </div>
+      <textarea id="readingNoteInput" class="note-textarea" placeholder="记录此刻的现实背景、直觉灵感，或过几天回来补充事后验牌复盘…"></textarea>
+      <div class="note-footer">
+        <span class="note-status" id="readingNoteStatus"></span>
+        <button class="btn-secondary" id="btnSaveReadingNote" style="padding:6px 12px;font-size:12px;">💾 保存笔记</button>
+      </div>
+    </div>
+
     <div class="meaning-list" id="meaningList"></div>
+  </section>
+
+  <!-- VIEW 5: FREE TAROT TABLE MODE -->
+  <section id="viewTable" class="view">
+    <div class="table-header-bar">
+      <div class="table-title-wrap">
+        <h2>🪄 自由占卜桌</h2>
+        <small id="tableCountInfo">桌上 0 张 · 牌堆剩余 78 张</small>
+      </div>
+      <div class="table-tools-row">
+        <button class="bgm-pill-mini" id="btnTableCloth">🧵 桌布</button>
+        <button class="bgm-pill-mini" id="btnTableShadow">🎴 底牌</button>
+        <button class="bgm-pill-mini" id="btnTableTidy">📐 整理</button>
+        <button class="bgm-pill-mini" id="btnTableBgm">🎵 <span id="tableBgmName">星穹竖琴</span></button>
+      </div>
+    </div>
+
+    <div class="reading-question" id="tableQuestionBar" style="margin-bottom:10px;cursor:pointer;" title="点击编辑问题">
+      点击此处可补充本次占卜问题（选填）
+    </div>
+
+    <div class="table-surface cloth-velvet_navy" id="tableSurface">
+      <div class="table-empty-hint" id="tableEmptyHint">
+        <strong>✦ 你的专属占卜桌已铺好 ✦</strong>
+        <span>点击下方「抽一张牌上桌」，单指按住卡牌自由拖动摆放<br/>轻触牌背翻开，再次轻触可横置、改标签或查看完整解读</span>
+      </div>
+    </div>
+
+    <div class="table-selected-bar" id="tableSelectedBar">
+      <span class="tsb-info" id="tsbInfo">已选：牌位 1</span>
+      <div class="tsb-btns">
+        <button class="mini-act-btn" id="btnTsbRotate">↻ 横置</button>
+        <button class="mini-act-btn" id="btnTsbLabel">🏷️ 改标签</button>
+        <button class="mini-act-btn" id="btnTsbDetail">🔍 解读</button>
+        <button class="mini-act-btn danger" id="btnTsbReturn">↩️ 收回</button>
+      </div>
+    </div>
+
+    <div class="table-deck-controls">
+      <button class="btn-draw-one" id="btnTableDrawOne">＋ 抽一张牌上桌</button>
+      <button class="btn-secondary" id="btnTableFlipAll">✦ 全翻</button>
+      <button class="btn-secondary" id="btnTableHeight">↕ 加高</button>
+      <button class="btn-secondary" id="btnTableSave">💾 存记录</button>
+      <button class="btn-secondary" id="btnTableReset">🔀 重洗</button>
+    </div>
+
+    <div class="energy-panel" id="tableEnergyStats" style="display:none;"></div>
+
+    <div class="note-panel" id="tableNotePanel" style="display:none;">
+      <div class="section-title" style="margin-bottom:8px;">
+        <span>📝 占卜桌笔记 / 验牌复盘</span>
+        <small>随牌阵布局一并保存</small>
+      </div>
+      <textarea id="tableNoteInput" class="note-textarea" placeholder="记录这组自由牌阵的现实背景、直觉联想或事后验牌心得…"></textarea>
+      <div class="note-footer">
+        <span class="note-status" id="tableNoteStatus"></span>
+        <button class="btn-secondary" id="btnSaveTableNote" style="padding:6px 12px;font-size:12px;">💾 保存记录与笔记</button>
+      </div>
+    </div>
+
+    <div class="meaning-list" id="tableMeaningList"></div>
   </section>
 </main>
 
@@ -1500,6 +2116,10 @@ main {
       <h3>占卜记录</h3>
       <button class="modal-close" id="historyCloseBtn">×</button>
     </div>
+    <div class="drawer-tools">
+      <button class="btn-secondary" id="btnOpenExport">📤 导出备份</button>
+      <button class="btn-secondary" id="btnOpenImport">📥 导入恢复</button>
+    </div>
     <div class="drawer-list" id="historyList"></div>
   </div>
 </div>
@@ -1514,6 +2134,95 @@ main {
     <div class="bgm-list" id="bgmModalList"></div>
   </div>
 </div>
+
+<!-- Clarifier Modal (抽取补牌/追问牌) -->
+<div class="modal-backdrop" id="clarifierModalBackdrop">
+  <div class="dialog-modal">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label">✦ 抽取补牌 / 追问牌</span>
+      <button class="modal-close" id="clarifierCloseBtn">×</button>
+    </div>
+    <div class="dialog-field">
+      <label>补牌对象</label>
+      <select class="dialog-select" id="clarifierTargetSelect"></select>
+    </div>
+    <div class="dialog-field">
+      <label>抽取张数</label>
+      <div class="segmented" id="clarifierCountSeg" style="width:100%;justify-content:space-around;">
+        <button class="seg-btn active" data-val="1" style="flex:1;">抽 1 张</button>
+        <button class="seg-btn" data-val="2" style="flex:1;">抽 2 张</button>
+        <button class="seg-btn" data-val="3" style="flex:1;">抽 3 张</button>
+      </div>
+    </div>
+    <div class="dialog-field">
+      <label>追问标签（选填）</label>
+      <input class="question-input" id="clarifierLabelInput" type="text" maxlength="24" placeholder="例如：对方真实想法 / 破局关键" />
+    </div>
+    <button class="btn-primary" id="btnConfirmClarifier" style="padding:13px;font-size:15px;">✦ 从剩余牌堆抽取 ✦</button>
+  </div>
+</div>
+
+<!-- Shadow Card Modal (牌堆底牌) -->
+<div class="modal-backdrop" id="shadowModalBackdrop">
+  <div class="dialog-modal" style="text-align:center;">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label">🎴 牌堆底牌 · 潜意识大背景</span>
+      <button class="modal-close" id="shadowCloseBtn">×</button>
+    </div>
+    <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">洗牌后位于牌堆最底部的牌，常揭示整场占卜隐藏的底层能量与情绪底色。</p>
+    <div class="shadow-card-stage" id="shadowCardStage"></div>
+    <div id="shadowDetailBody" style="text-align:left;"></div>
+  </div>
+</div>
+
+<!-- Tablecloth Picker Modal -->
+<div class="modal-backdrop" id="clothModalBackdrop">
+  <div class="dialog-modal">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label">🧵 切换占卜桌布</span>
+      <button class="modal-close" id="clothModalCloseBtn">×</button>
+    </div>
+    <div class="bgm-list" id="clothModalList"></div>
+    <div class="cloth-upload-row" style="margin-top:12px;">
+      <button class="cloth-upload-btn" id="btnUploadClothModal" style="flex:1;text-align:center;">🖼️ 从手机相册选图当桌布</button>
+      <button class="mini-act-btn danger" id="btnClearClothModal" style="display:none;">清除图片</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup / Restore Modal -->
+<div class="modal-backdrop" id="backupModalBackdrop">
+  <div class="dialog-modal">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label" id="backupModalTitle">📤 备份与跨设备迁移</span>
+      <button class="modal-close" id="backupCloseBtn">×</button>
+    </div>
+    <div id="backupExportPane">
+      <p style="font-size:12.5px;color:var(--text-sub);line-height:1.6;margin-bottom:10px;">
+        可将全部占卜记录与日记笔记导出，用于防丢失备份，或在<strong>安卓与苹果手机之间同步迁移</strong>。
+      </p>
+      <textarea class="backup-code-box" id="backupExportCode" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-primary" id="btnCopyBackupCode" style="flex:1.2;padding:11px;font-size:13.5px;">📋 复制备份码</button>
+        <button class="btn-secondary" id="btnDownloadBackupFile" style="flex:1;font-size:12.5px;">💾 下载 JSON</button>
+      </div>
+    </div>
+    <div id="backupImportPane" style="display:none;">
+      <p style="font-size:12.5px;color:var(--text-sub);line-height:1.6;margin-bottom:10px;">
+        粘贴从另一台手机复制的备份码，或选择之前导出的 <code>.json</code> 文件。导入会自动合并去重，<strong>不会覆盖</strong>现有记录。
+      </p>
+      <textarea class="backup-code-box" id="backupImportCode" placeholder="在此粘贴备份码…"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="btn-secondary" id="btnPickBackupFile" style="flex:0.9;font-size:12.5px;">📂 选 JSON 文件</button>
+        <button class="btn-primary" id="btnRunImport" style="flex:1.2;padding:11px;font-size:13.5px;">✦ 合并导入记录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden File Inputs for Custom Tablecloth & JSON Backup Restore -->
+<input type="file" id="clothFileInput" accept="image/*" style="display:none;" />
+<input type="file" id="backupFileInput" accept=".json,application/json,text/plain" style="display:none;" />
 
 <div class="toast" id="toast"></div>
 
@@ -1585,11 +2294,21 @@ const BGM_TRACKS = [
   { id: "tide",      name: "海潮夜曲", desc: "微凉安定的深夜电钢与暖流铺底", icon: "🌊" }
 ];
 
+const TABLE_CLOTHS = [
+  { id: "velvet_navy",    name: "午夜天鹅绒", desc: "深邃星夜蓝绒布配淡金暗纹", swatch: "linear-gradient(135deg,#1b2a5c,#090f24)" },
+  { id: "velvet_crimson", name: "绯红丝绒",   desc: "典雅酒红丝绒与温暖烛光晕", swatch: "linear-gradient(135deg,#6e1931,#240710)" },
+  { id: "baize_emerald",  name: "墨绿占卜绒", desc: "复古神秘学森林绿桌绒质感", swatch: "linear-gradient(135deg,#1a5948,#08221b)" },
+  { id: "walnut_wood",    name: "胡桃木桌",   desc: "沉稳自然深胡桃原木纹理",   swatch: "linear-gradient(135deg,#5a3822,#1f120a)" },
+  { id: "linen_ivory",    name: "米白亚麻",   desc: "清爽治愈的自然织纹米白布艺", swatch: "linear-gradient(135deg,#efe6d4,#c9b99b)" },
+  { id: "dunhuang_silk",  name: "敦煌织锦",   desc: "赤金青绿撞色东方织锦纹样", swatch: "linear-gradient(135deg,#8a3022,#194c56)" }
+];
+
 // =========================================================
 // 2. STATE & PERSISTENCE
 // =========================================================
 const LS_PREFS = "starlight_tarot_prefs_v2";
 const LS_HISTORY = "starlight_tarot_history_v2";
+const LS_CUSTOM_CLOTH = "starlight_tarot_custom_cloth_v1";
 
 let prefs = {
   theme: "midnight",
@@ -1599,7 +2318,8 @@ let prefs = {
   sound: true,
   haptic: true,
   deckMode: "full",
-  revMode: "both"
+  revMode: "both",
+  tableCloth: "velvet_navy"
 };
 try {
   const saved = JSON.parse(localStorage.getItem(LS_PREFS) || "{}");
@@ -1607,18 +2327,33 @@ try {
   if (prefs.bgmTrack === "strings") prefs.bgmTrack = "kalimba";
 } catch (e) {}
 
+let customClothDataUrl = "";
+try { customClothDataUrl = localStorage.getItem(LS_CUSTOM_CLOTH) || ""; } catch (e) {}
+
 let state = {
   view: "setup",
+  setupMode: "spread", // "spread" | "table"
   spreadId: "time",
   customCount: 3,
   customLabels: Array.from({ length: 10 }, (_, i) => `牌位 ${i + 1}`),
   question: "",
   shuffledDeck: [],
+  remainingDeck: [],
   pickedIndices: [],
-  drawn: [], // [{ card, reversed, flipped, slotLabel }]
+  drawn: [],        // Main spread cards: [{ card, reversed, flipped, slotLabel }]
+  clarifiers: [],   // Clarifier/follow-up cards: [{ card, reversed, flipped, slotLabel }]
+  shadowCard: null, // Bottom card of deck: { card, reversed, revealed }
   celticMode: "grid",
+  currentHistoryId: null,
+  currentNote: "",
   savedCurrentReading: false,
-  modalIdx: 0
+  modalIdx: 0,
+  clarifierDrawCount: 1,
+  // Free Table Mode state
+  tableCards: [], // [{ uid, card, reversed, flipped, x, y, rotated, slotLabel, z }]
+  tableSelectedUid: null,
+  tableNextZ: 10,
+  tableTall: false
 };
 
 function savePrefs() {
@@ -2617,7 +3352,7 @@ function showToast(msg) {
 
 function switchView(name) {
   state.view = name;
-  ["viewSetup", "viewShuffle", "viewDraw", "viewReading"].forEach(id => $(id).classList.remove("active"));
+  ["viewSetup", "viewShuffle", "viewDraw", "viewReading", "viewTable"].forEach(id => $(id).classList.remove("active"));
   $("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
   window.scrollTo(0, 0);
   renderBottomBar();
@@ -2653,7 +3388,182 @@ function initSetupUI() {
       Haptics.tap();
       Sound.tap();
       state.spreadId = el.dataset.id;
-      initSetupUI();
+      
+// ==================== v3.0 EVENT BINDINGS ====================
+$("modeSwitchBar").querySelectorAll(".mode-tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    Haptics.tap();
+    Sound.tap();
+    state.setupMode = btn.dataset.mode;
+    initSetupUI();
+  };
+});
+
+// Cloth Photo Upload & Clear
+$("btnUploadClothSetup").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
+$("btnUploadClothModal").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
+$("btnClearClothSetup").onclick = clearCustomClothPhoto;
+$("btnClearClothModal").onclick = clearCustomClothPhoto;
+$("clothFileInput").onchange = e => {
+  if (e.target.files && e.target.files[0]) handleClothPhotoUpload(e.target.files[0]);
+  e.target.value = "";
+};
+
+// Clarifier Modal
+$("btnOpenClarifier").onclick = openClarifierModal;
+$("clarifierCloseBtn").onclick = () => $("clarifierModalBackdrop").classList.remove("open");
+$("clarifierModalBackdrop").onclick = e => { if (e.target === $("clarifierModalBackdrop")) $("clarifierModalBackdrop").classList.remove("open"); };
+$("clarifierCountSeg").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => {
+    Haptics.tap(); Sound.tap();
+    state.clarifierDrawCount = +b.dataset.val;
+    syncSegmented("clarifierCountSeg", b.dataset.val);
+  };
+});
+$("btnConfirmClarifier").onclick = confirmDrawClarifiers;
+
+// Shadow Card Modal
+$("btnReadingShadow").onclick = openShadowCardModal;
+$("btnTableShadow").onclick = openShadowCardModal;
+$("shadowCloseBtn").onclick = () => $("shadowModalBackdrop").classList.remove("open");
+$("shadowModalBackdrop").onclick = e => { if (e.target === $("shadowModalBackdrop")) $("shadowModalBackdrop").classList.remove("open"); };
+
+// Diary Note Auto-Save & Manual Save
+$("readingNoteInput").onblur = () => saveActiveNote("reading");
+$("btnSaveReadingNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("reading"); showToast("占卜笔记已保存"); };
+$("tableNoteInput").onblur = () => { if (state.tableCards.length) saveActiveNote("table"); };
+$("btnSaveTableNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("table"); showToast("占卜桌布局与笔记已保存"); };
+
+// Free Tarot Table Controls
+$("btnTableCloth").onclick = () => { Haptics.tap(); Sound.tap(); renderClothUI(); $("clothModalBackdrop").classList.add("open"); };
+$("clothModalCloseBtn").onclick = () => $("clothModalBackdrop").classList.remove("open");
+$("clothModalBackdrop").onclick = e => { if (e.target === $("clothModalBackdrop")) $("clothModalBackdrop").classList.remove("open"); };
+$("btnTableTidy").onclick = tidyTableCards;
+$("btnTableBgm").onclick = () => { Haptics.tap(); Sound.tap(); renderBgmUI(); $("bgmModalBackdrop").classList.add("open"); };
+$("btnTableDrawOne").onclick = drawOneToTable;
+$("btnTableFlipAll").onclick = flipAllTableCards;
+$("btnTableHeight").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  state.tableTall = !state.tableTall;
+  $("tableSurface").classList.toggle("tall", state.tableTall);
+  $("btnTableHeight").textContent = state.tableTall ? "↕ 缩回" : "↕ 加高";
+};
+$("btnTableSave").onclick = () => { Haptics.tap(); Sound.tap(); state.currentNote = $("tableNoteInput").value.trim(); persistCurrentReading(true); };
+$("btnTableReset").onclick = () => {
+  if (state.tableCards.length && !confirm("确定清空桌面并重新洗牌吗？")) return;
+  Haptics.shuffle();
+  Sound.shuffle();
+  prepareFreshDeck();
+  state.tableCards = [];
+  state.tableSelectedUid = null;
+  state.currentHistoryId = null;
+  state.currentNote = "";
+  state.savedCurrentReading = false;
+  $("tableNoteInput").value = "";
+  $("tableNoteStatus").textContent = "";
+  renderTableView();
+  showToast("已重新洗牌并清空占卜桌");
+};
+$("tableQuestionBar").onclick = () => {
+  const next = prompt("输入本次占卜问题（留空则清除）：", state.question || "");
+  if (next !== null) {
+    state.question = next.trim();
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  }
+};
+
+// Selected Card Toolbar on Table
+$("btnTsbRotate").onclick = () => {
+  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
+  if (!tc) return;
+  Haptics.tap(); Sound.tap();
+  tc.rotated = !tc.rotated;
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+};
+$("btnTsbLabel").onclick = () => {
+  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
+  if (!tc) return;
+  const val = prompt("为这张牌设置标签（例如：对方想法、阻碍、补牌）：", tc.slotLabel || "");
+  if (val !== null && val.trim()) {
+    tc.slotLabel = val.trim().slice(0, 18);
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  }
+};
+$("btnTsbDetail").onclick = () => {
+  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
+  if (idx < 0) return;
+  const tc = state.tableCards[idx];
+  if (!tc.flipped) {
+    tc.flipped = true;
+    if (tc.reversed) Haptics.flipRev(); else Haptics.flipUp();
+    Sound.flip(tc.reversed);
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  } else {
+    Haptics.tap(); Sound.tap();
+    openDetailModal(idx);
+  }
+};
+$("btnTsbReturn").onclick = () => {
+  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
+  if (idx < 0) return;
+  Haptics.tap(); Sound.tap();
+  const [removed] = state.tableCards.splice(idx, 1);
+  if (removed && state.remainingDeck) state.remainingDeck.push(removed.card);
+  state.tableSelectedUid = null;
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+  showToast("已将卡牌收回牌堆");
+};
+
+// Backup & Restore Modal Bindings
+$("btnOpenExport").onclick = () => openBackupModal("export");
+$("btnOpenImport").onclick = () => openBackupModal("import");
+$("backupCloseBtn").onclick = () => $("backupModalBackdrop").classList.remove("open");
+$("backupModalBackdrop").onclick = e => { if (e.target === $("backupModalBackdrop")) $("backupModalBackdrop").classList.remove("open"); };
+$("btnCopyBackupCode").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const txt = $("backupExportCode").value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("已复制备份码，可发给另一台手机导入")).catch(() => {
+      $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
+    });
+  } else {
+    $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
+  }
+};
+$("btnDownloadBackupFile").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const txt = $("backupExportCode").value;
+  const blob = new Blob([txt], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `starlight-tarot-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("已触发备份文件下载");
+};
+$("btnPickBackupFile").onclick = () => { Haptics.tap(); $("backupFileInput").click(); };
+$("backupFileInput").onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { $("backupImportCode").value = rd.result || ""; showToast("已读取文件，点击「合并导入记录」确认"); };
+  rd.readAsText(f);
+  e.target.value = "";
+};
+$("btnRunImport").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  importBackupJSON($("backupImportCode").value);
+};
+
+initSetupUI();
     };
   });
 
@@ -2711,6 +3621,16 @@ function initSetupUI() {
   // 5 BGM Track Selector
   renderBgmUI();
 
+  // Setup Mode Switcher (Spread vs Free Table)
+  const isTable = state.setupMode === "table";
+  $("modeSwitchBar").querySelectorAll(".mode-tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === state.setupMode);
+  });
+  $("setupSpreadPanel").style.display = isTable ? "none" : "block";
+  $("setupClothPanel").style.display = isTable ? "block" : "none";
+  $("btnStartRitual").textContent = isTable ? "✦ 铺开桌布 · 进入占卜桌 ✦" : "✦ 开始洗牌与占卜 ✦";
+  renderClothUI();
+
   // Segmented toggles
   syncSegmented("deckModeSeg", prefs.deckMode);
   syncSegmented("revModeSeg", prefs.revMode);
@@ -2763,6 +3683,7 @@ function renderBgmUI() {
   const cur = getBgmTrackObj();
   if ($("bgmCurrentHint")) $("bgmCurrentHint").textContent = prefs.bgm ? `${cur.icon} ${cur.name}` : "已关闭";
   if ($("readingBgmName")) $("readingBgmName").textContent = prefs.bgm ? cur.name : "音乐已关";
+  if ($("tableBgmName")) $("tableBgmName").textContent = prefs.bgm ? cur.name : "已关";
 
   if ($("bgmRow")) {
     $("bgmRow").innerHTML = BGM_TRACKS.map(t => `
@@ -2823,15 +3744,31 @@ function shuffleArray(arr) {
   return a;
 }
 
+function prepareFreshDeck() {
+  const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
+  const full = shuffleArray(pool);
+  // Reserve the very bottom card as the Shadow Card (never duplicates drawn cards)
+  const bottomCard = full.pop();
+  state.shadowCard = {
+    card: bottomCard,
+    reversed: prefs.revMode === "both" ? Math.random() < 0.38 : false,
+    revealed: false
+  };
+  state.shuffledDeck = full;
+  state.remainingDeck = full.slice();
+}
+
 function startRitual() {
   Sound.unlockFromGesture();
   Haptics.shuffle();
   Sound.shuffle();
   state.question = $("questionInput").value.trim();
-  const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
-  state.shuffledDeck = shuffleArray(pool);
+  prepareFreshDeck();
   state.pickedIndices = [];
   state.drawn = [];
+  state.clarifiers = [];
+  state.currentHistoryId = null;
+  state.currentNote = "";
   state.savedCurrentReading = false;
 
   // Render shuffle cards with active back theme
@@ -2840,8 +3777,13 @@ function startRitual() {
   switchView("shuffle");
 
   setTimeout(() => {
-    if (state.view === "shuffle") enterDrawStage();
-  }, 1550);
+    if (state.view !== "shuffle") return;
+    if (state.setupMode === "table") {
+      enterTableMode(false);
+    } else {
+      enterDrawStage();
+    }
+  }, 1450);
 }
 
 function enterDrawStage() {
@@ -2900,7 +3842,8 @@ function pickCardAt(deckIdx, el) {
   renderDrawProgress();
 
   if (state.pickedIndices.length === sp.count) {
-    setTimeout(() => enterReadingStage(), 420);
+    state.remainingDeck = state.shuffledDeck.filter((_, i) => !state.pickedIndices.includes(i));
+    setTimeout(() => enterReadingStage(false), 420);
   }
 }
 
@@ -2942,9 +3885,14 @@ function enterReadingStage(restoredFromHistory = false) {
 
   if (restoredFromHistory) state.savedCurrentReading = true;
 
+  $("readingNoteInput").value = state.currentNote || "";
+  $("readingNoteStatus").textContent = state.currentNote ? "已加载历史笔记" : "";
   renderBgmUI();
   renderSpreadBoard();
+  renderClarifiers();
+  renderEnergyStats("reading");
   renderMeaningList();
+  updateNotePanelsVisibility();
   switchView("reading");
 }
 
@@ -3079,76 +4027,135 @@ function bindCardSlotEvents(container) {
   });
 }
 
-function flipSingleCard(idx) {
-  const item = state.drawn[idx];
+function getAllReadingCards() {
+  return state.view === "table" ? state.tableCards : [...state.drawn, ...state.clarifiers];
+}
+
+function flipSingleCard(idx, isClarifier = false) {
+  const list = isClarifier ? state.clarifiers : state.drawn;
+  const item = list[idx];
   if (!item || item.flipped) return;
   item.flipped = true;
   if (item.reversed) Haptics.flipRev(); else Haptics.flipUp();
   Sound.flip(item.reversed);
 
   renderSpreadBoard();
+  renderClarifiers();
+  renderEnergyStats("reading");
   renderMeaningList();
+  updateNotePanelsVisibility();
   checkAllFlipped();
 }
 
 function flipAllCards() {
-  const unflipped = state.drawn.map((d, i) => (!d.flipped ? i : -1)).filter(i => i >= 0);
-  if (!unflipped.length) return;
-  unflipped.forEach((idx, step) => {
+  const targets = [];
+  state.drawn.forEach((d, i) => { if (!d.flipped) targets.push({ isClarifier: false, idx: i }); });
+  state.clarifiers.forEach((d, i) => { if (!d.flipped) targets.push({ isClarifier: true, idx: i }); });
+  if (!targets.length) return;
+  targets.forEach((t, step) => {
     setTimeout(() => {
-      state.drawn[idx].flipped = true;
-      Sound.flip(state.drawn[idx].reversed, true);
+      const list = t.isClarifier ? state.clarifiers : state.drawn;
+      list[t.idx].flipped = true;
+      Sound.flip(list[t.idx].reversed, true);
       if (step === 0) Haptics.flipUp();
       renderSpreadBoard();
+      renderClarifiers();
+      renderEnergyStats("reading");
       renderMeaningList();
-      if (step === unflipped.length - 1) checkAllFlipped();
-    }, step * 150);
+      updateNotePanelsVisibility();
+      if (step === targets.length - 1) checkAllFlipped();
+    }, step * 140);
   });
 }
 
 function checkAllFlipped() {
-  if (state.drawn.length && state.drawn.every(d => d.flipped)) {
+  const all = [...state.drawn, ...state.clarifiers];
+  if (all.length && all.every(d => d.flipped)) {
     setTimeout(() => {
       Sound.complete();
       Haptics.complete();
-    }, 260);
-    if (!state.savedCurrentReading) {
-      persistCurrentReading();
-    }
+    }, 240);
+    persistCurrentReading(false);
+  } else if (state.savedCurrentReading) {
+    persistCurrentReading(false);
   }
 }
 
-function persistCurrentReading() {
+function persistCurrentReading(showMsg = false) {
+  const isTable = state.view === "table";
+  if (isTable && !state.tableCards.length) {
+    if (showMsg) showToast("请先抽至少一张牌放到桌上再保存");
+    return;
+  }
   state.savedCurrentReading = true;
-  const sp = getActiveSpread();
   const list = getHistory();
+  const id = state.currentHistoryId || Date.now();
+  state.currentHistoryId = id;
+  const existingIdx = list.findIndex(r => r.id === id);
+  const sp = getActiveSpread();
+
   const entry = {
-    id: Date.now(),
-    time: new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
-    spreadId: state.spreadId,
-    spreadName: sp.name,
+    id,
+    mode: isTable ? "table" : "spread",
+    time: existingIdx >= 0 ? list[existingIdx].time : new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
+    spreadId: isTable ? "table" : state.spreadId,
+    spreadName: isTable ? "自由占卜桌" : sp.name,
     question: state.question,
-    cards: state.drawn.map(d => ({
-      id: d.card.id,
-      reversed: d.reversed,
-      slotLabel: d.slotLabel
-    }))
+    note: state.currentNote || "",
+    shadowCard: state.shadowCard ? { id: state.shadowCard.card.id, reversed: state.shadowCard.reversed, revealed: !!state.shadowCard.revealed } : null,
+    cards: isTable
+      ? state.tableCards.map(tc => ({
+          id: tc.card.id,
+          reversed: tc.reversed,
+          flipped: tc.flipped,
+          slotLabel: tc.slotLabel,
+          x: Math.round(tc.x),
+          y: Math.round(tc.y),
+          rotated: !!tc.rotated
+        }))
+      : state.drawn.map(d => ({
+          id: d.card.id,
+          reversed: d.reversed,
+          slotLabel: d.slotLabel
+        })),
+    clarifiers: isTable ? [] : state.clarifiers.map(c => ({
+      id: c.card.id,
+      reversed: c.reversed,
+      flipped: c.flipped,
+      slotLabel: c.slotLabel
+    })),
+    tableCloth: isTable ? prefs.tableCloth : undefined
   };
-  list.unshift(entry);
+
+  if (existingIdx >= 0) {
+    list[existingIdx] = entry;
+  } else {
+    list.unshift(entry);
+  }
   saveHistory(list);
+  if (showMsg) showToast("已保存至本地占卜记录");
 }
 
-function renderMeaningList() {
-  const flippedItems = state.drawn
+function updateNotePanelsVisibility() {
+  const hasFlippedSpread = [...state.drawn, ...state.clarifiers].some(d => d.flipped);
+  if ($("readingNotePanel")) $("readingNotePanel").style.display = hasFlippedSpread ? "block" : "none";
+  if ($("tableNotePanel")) $("tableNotePanel").style.display = state.tableCards.length > 0 ? "block" : "none";
+}
+
+function renderMeaningList(targetElId = "meaningList", sourceArr = null) {
+  const all = sourceArr || [...state.drawn, ...state.clarifiers];
+  const flippedItems = all
     .map((d, idx) => ({ ...d, idx }))
     .filter(d => d.flipped);
 
+  const box = $(targetElId);
+  if (!box) return;
   if (!flippedItems.length) {
-    $("meaningList").innerHTML = "";
+    box.innerHTML = "";
     return;
   }
 
-  $("meaningList").innerHTML = flippedItems.map(item => `
+  box.innerHTML = flippedItems.map(item => `
     <div class="meaning-item" data-idx="${item.idx}">
       <div class="meaning-head">
         <div>
@@ -3163,12 +4170,600 @@ function renderMeaningList() {
     </div>
   `).join("");
 
-  $("meaningList").querySelectorAll(".meaning-item").forEach(el => {
+  box.querySelectorAll(".meaning-item").forEach(el => {
     el.onclick = () => {
       Haptics.tap();
+      Sound.tap();
       openDetailModal(+el.dataset.idx);
     };
   });
+}
+
+// =========================================================
+// 6B. CLARIFIER CARDS, SHADOW CARD & ENERGY STATISTICS
+// =========================================================
+function renderClarifiers() {
+  const remain = state.remainingDeck ? state.remainingDeck.length : 0;
+  if ($("remainDeckBadge")) $("remainDeckBadge").textContent = remain > 0 ? `(剩${remain}张)` : "(已抽完)";
+  if ($("btnOpenClarifier")) $("btnOpenClarifier").style.display = remain > 0 ? "inline-flex" : "none";
+
+  const grid = $("clarifierGrid");
+  const hint = $("clarifierEmptyHint");
+  if (!state.clarifiers.length) {
+    grid.innerHTML = "";
+    hint.style.display = "block";
+    return;
+  }
+  hint.style.display = "none";
+  const offset = state.drawn.length;
+  grid.innerHTML = state.clarifiers.map((item, cIdx) => buildCardSlotHTML(item, cIdx)).join("");
+  grid.querySelectorAll(".tarot-card-3d").forEach(el => {
+    el.onclick = (e) => {
+      e.stopPropagation();
+      const cIdx = +el.dataset.idx;
+      if (!state.clarifiers[cIdx].flipped) {
+        flipSingleCard(cIdx, true);
+      } else {
+        Haptics.tap();
+        Sound.tap();
+        openDetailModal(offset + cIdx);
+      }
+    };
+  });
+  grid.querySelectorAll(".card-slot .slot-tag, .card-slot .card-caption").forEach(el => {
+    el.style.cursor = "pointer";
+    el.onclick = (e) => {
+      e.stopPropagation();
+      const slot = el.closest(".card-slot");
+      if (!slot) return;
+      const cIdx = +slot.dataset.idx;
+      if (!state.clarifiers[cIdx].flipped) {
+        flipSingleCard(cIdx, true);
+      } else {
+        Haptics.tap();
+        Sound.tap();
+        openDetailModal(offset + cIdx);
+      }
+    };
+  });
+}
+
+function openClarifierModal() {
+  if (!state.remainingDeck || !state.remainingDeck.length) {
+    showToast("剩余牌堆已抽完");
+    return;
+  }
+  Haptics.tap();
+  Sound.tap();
+  const sel = $("clarifierTargetSelect");
+  sel.innerHTML = `<option value="all">针对整组牌阵追问</option>` +
+    state.drawn.map((d, i) => `<option value="${i}">针对「${d.slotLabel}」${d.flipped ? `（${d.card.name}）` : ""} 补牌</option>`).join("");
+  $("clarifierLabelInput").value = "";
+  state.clarifierDrawCount = 1;
+  syncSegmented("clarifierCountSeg", "1");
+  $("clarifierModalBackdrop").classList.add("open");
+}
+
+function confirmDrawClarifiers() {
+  const count = Math.min(state.clarifierDrawCount, state.remainingDeck.length);
+  if (count <= 0) {
+    showToast("剩余牌堆已空");
+    $("clarifierModalBackdrop").classList.remove("open");
+    return;
+  }
+  const targetVal = $("clarifierTargetSelect").value;
+  const customTxt = $("clarifierLabelInput").value.trim();
+  const baseTarget = targetVal === "all" ? "追问" : (state.drawn[+targetVal]?.slotLabel.replace(/^\d+\.\s*/, "") || "补牌");
+
+  Haptics.pick();
+  Sound.pick();
+  for (let i = 0; i < count; i++) {
+    const card = state.remainingDeck.shift();
+    if (!card) break;
+    const reversed = prefs.revMode === "both" ? Math.random() < 0.38 : false;
+    const num = state.clarifiers.length + 1;
+    const slotLabel = customTxt
+      ? (count > 1 ? `${customTxt} ${i + 1}` : customTxt)
+      : `补牌 ${num} · ${baseTarget}`;
+    state.clarifiers.push({ card, reversed, flipped: false, slotLabel });
+  }
+  $("clarifierModalBackdrop").classList.remove("open");
+  renderClarifiers();
+  renderBottomBar();
+  persistCurrentReading(false);
+  showToast(`已从剩余牌堆抽取 ${count} 张补牌`);
+}
+
+function renderEnergyStats(mode = "reading") {
+  const panel = $(mode === "table" ? "tableEnergyStats" : "readingEnergyStats");
+  if (!panel) return;
+  const cards = (mode === "table" ? state.tableCards : [...state.drawn, ...state.clarifiers]).filter(c => c.flipped);
+  if (!cards.length) {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+
+  const counts = { "火": 0, "水": 0, "风": 0, "土": 0 };
+  let majorCount = 0, revCount = 0;
+  cards.forEach(c => {
+    if (counts[c.card.element] !== undefined) counts[c.card.element]++;
+    if (c.card.arcana === "major") majorCount++;
+    if (c.reversed) revCount++;
+  });
+  const total = cards.length;
+  const pct = k => ((counts[k] / total) * 100).toFixed(1);
+
+  // Build concise, insightful Chinese energy summary
+  const elemDesc = {
+    "火": "火元素偏旺（行动力、热情与主动突破主导）",
+    "水": "水元素偏旺（情感流动、直觉与内心感受主导）",
+    "风": "风元素偏旺（理性思考、沟通与观念抉择主导）",
+    "土": "土元素偏旺（现实基础、财务工作与务实积累主导）"
+  };
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const tips = [];
+  if (sorted[0][1] > 0 && sorted[0][1] / total >= 0.4 && sorted[0][1] > sorted[1][1]) {
+    tips.push(elemDesc[sorted[0][0]]);
+  } else {
+    tips.push("四元素分布相对均衡，局势由多股力量共同作用");
+  }
+  if (total >= 3 && majorCount / total >= 0.5) {
+    tips.push("大阿卡纳占比高，提示当前处于关键阶段或深层转折");
+  }
+  if (total >= 3 && revCount / total >= 0.5) {
+    tips.push("逆位偏多，能量偏向内化、延迟或需先向内梳理阻塞");
+  }
+
+  panel.innerHTML = `
+    <div class="section-title" style="margin-bottom:4px;">
+      <span>✦ 牌阵能量统计</span>
+      <small>已翻开 ${total} 张</small>
+    </div>
+    <div class="energy-bar-track">
+      ${counts["火"] ? `<div class="eb-seg eb-fire" style="width:${pct("火")}%"></div>` : ""}
+      ${counts["水"] ? `<div class="eb-seg eb-water" style="width:${pct("水")}%"></div>` : ""}
+      ${counts["风"] ? `<div class="eb-seg eb-air" style="width:${pct("风")}%"></div>` : ""}
+      ${counts["土"] ? `<div class="eb-seg eb-earth" style="width:${pct("土")}%"></div>` : ""}
+    </div>
+    <div class="energy-pills">
+      <span class="e-pill">🔥 火 ${counts["火"]}</span>
+      <span class="e-pill">💧 水 ${counts["水"]}</span>
+      <span class="e-pill">🌬️ 风 ${counts["风"]}</span>
+      <span class="e-pill">🌿 土 ${counts["土"]}</span>
+      <span class="e-pill">✦ 大牌 ${majorCount} / 小牌 ${total - majorCount}</span>
+      <span class="e-pill">正位 ${total - revCount} / 逆位 ${revCount}</span>
+    </div>
+    <div class="energy-insight">${tips.join("；")}。</div>
+  `;
+}
+
+function openShadowCardModal() {
+  if (!state.shadowCard) {
+    showToast("当前记录未包含牌堆底牌");
+    return;
+  }
+  Haptics.tap();
+  Sound.tap();
+  renderShadowCardModal();
+  $("shadowModalBackdrop").classList.add("open");
+}
+
+function renderShadowCardModal() {
+  const sc = state.shadowCard;
+  if (!sc) return;
+  const backSVG = renderCardBackSVG(prefs.theme);
+  const frontSVG = renderCardFrontSVG(sc.card);
+  $("shadowCardStage").innerHTML = `
+    <div class="tarot-card-3d ${sc.revealed ? "flipped" : ""}" id="shadowCard3d">
+      <div class="tarot-card-inner">
+        <div class="card-face card-back">${backSVG}</div>
+        <div class="card-face card-front">
+          <div class="card-art-wrap ${sc.reversed ? "is-reversed" : ""}">${frontSVG}</div>
+        </div>
+      </div>
+    </div>
+  `;
+  $("shadowCard3d").onclick = () => {
+    if (!sc.revealed) {
+      sc.revealed = true;
+      if (sc.reversed) Haptics.flipRev(); else Haptics.flipUp();
+      Sound.flip(sc.reversed);
+      renderShadowCardModal();
+      if (state.savedCurrentReading) persistCurrentReading(false);
+    }
+  };
+  if (sc.revealed) {
+    $("shadowDetailBody").innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <div class="modal-title" style="font-size:18px;">${sc.card.name}</div>
+        <div class="modal-en">${sc.card.numeral} · ${sc.card.en}</div>
+        <div class="modal-badges" style="margin-bottom:6px;">
+          <span class="orient-badge ${sc.reversed ? "rev" : "up"}">${sc.reversed ? "逆位 Reversed" : "正位 Upright"}</span>
+          <span class="elem-badge">${sc.card.element}元素</span>
+        </div>
+      </div>
+      <div class="modal-block"><h4>关键词</h4><p>${sc.card.keywords}</p></div>
+      <div class="modal-block"><h4>潜意识底色解读</h4><p>${sc.reversed ? sc.card.reversed : sc.card.upright}</p></div>
+      <div class="modal-block"><h4>底层指引</h4><p>${sc.card.advice}</p></div>
+    `;
+  } else {
+    $("shadowDetailBody").innerHTML = `<div style="text-align:center;font-size:13px;color:var(--gold-bright);padding:8px 0;">轻触上方卡牌，揭晓本次牌堆底牌</div>`;
+  }
+}
+
+// =========================================================
+// 6C. TABLECLOTH SYSTEM & FREE TAROT TABLE MODE
+// =========================================================
+function getClothObj(id = prefs.tableCloth) {
+  if (id === "custom_photo" && customClothDataUrl) {
+    return { id: "custom_photo", name: "相册自定义桌布", desc: "使用你本地挑选的图片作为占卜桌背景" };
+  }
+  return TABLE_CLOTHS.find(c => c.id === id) || TABLE_CLOTHS[0];
+}
+
+function applyClothToElement(el, clothId = prefs.tableCloth) {
+  if (!el) return;
+  TABLE_CLOTHS.forEach(c => el.classList.remove("cloth-" + c.id));
+  el.classList.remove("cloth-custom_photo");
+  if (clothId === "custom_photo" && customClothDataUrl) {
+    el.classList.add("cloth-custom_photo");
+    el.style.backgroundImage = `linear-gradient(rgba(6,9,20,0.32), rgba(6,9,20,0.38)), url(${customClothDataUrl})`;
+  } else {
+    const valid = TABLE_CLOTHS.some(c => c.id === clothId) ? clothId : TABLE_CLOTHS[0].id;
+    el.style.backgroundImage = "";
+    el.classList.add("cloth-" + valid);
+  }
+}
+
+function selectTableCloth(clothId) {
+  Haptics.tap();
+  Sound.tap();
+  prefs.tableCloth = clothId;
+  savePrefs();
+  renderClothUI();
+  applyClothToElement($("tableSurface"), clothId);
+  if (state.view === "table" && state.savedCurrentReading) persistCurrentReading(false);
+  showToast(`已切换桌布：${getClothObj(clothId).name}`);
+}
+
+function renderClothUI() {
+  const cur = getClothObj();
+  if ($("setupClothHint")) $("setupClothHint").textContent = cur.name;
+  if ($("setupClothPreview")) applyClothToElement($("setupClothPreview"), prefs.tableCloth);
+  if ($("setupClothPreviewLabel")) $("setupClothPreviewLabel").textContent = cur.name;
+  const hasPhoto = !!customClothDataUrl;
+  if ($("btnClearClothSetup")) $("btnClearClothSetup").style.display = hasPhoto ? "inline-block" : "none";
+  if ($("btnClearClothModal")) $("btnClearClothModal").style.display = hasPhoto ? "inline-block" : "none";
+
+  const clothChips = TABLE_CLOTHS.map(c => `
+    <button class="theme-chip ${prefs.tableCloth === c.id ? "active" : ""}" data-cloth="${c.id}">
+      <span class="swatch" style="background:${c.swatch}"></span>
+      <span>${c.name}</span>
+    </button>
+  `).join("") + (hasPhoto ? `
+    <button class="theme-chip ${prefs.tableCloth === "custom_photo" ? "active" : ""}" data-cloth="custom_photo">
+      <span class="swatch" style="background:url(${customClothDataUrl}) center/cover"></span>
+      <span>相册图片</span>
+    </button>` : "");
+
+  if ($("setupClothRow")) {
+    $("setupClothRow").innerHTML = clothChips;
+    $("setupClothRow").querySelectorAll(".theme-chip").forEach(btn => {
+      btn.onclick = () => selectTableCloth(btn.dataset.cloth);
+    });
+  }
+
+  if ($("clothModalList")) {
+    $("clothModalList").innerHTML = TABLE_CLOTHS.map(c => `
+      <div class="bgm-option-item ${prefs.tableCloth === c.id ? "active" : ""}" data-cloth="${c.id}">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch" style="width:22px;height:22px;background:${c.swatch};flex-shrink:0;"></span>
+          <div>
+            <div class="bgm-option-name">${c.name}</div>
+            <div class="bgm-option-desc">${c.desc}</div>
+          </div>
+        </div>
+        <span style="font-size:12px;color:var(--gold-bright);">${prefs.tableCloth === c.id ? "使用中" : "选择"}</span>
+      </div>
+    `).join("") + (hasPhoto ? `
+      <div class="bgm-option-item ${prefs.tableCloth === "custom_photo" ? "active" : ""}" data-cloth="custom_photo">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="swatch" style="width:22px;height:22px;background:url(${customClothDataUrl}) center/cover;flex-shrink:0;"></span>
+          <div>
+            <div class="bgm-option-name">相册自定义桌布</div>
+            <div class="bgm-option-desc">已缓存的本地专属图片</div>
+          </div>
+        </div>
+        <span style="font-size:12px;color:var(--gold-bright);">${prefs.tableCloth === "custom_photo" ? "使用中" : "选择"}</span>
+      </div>` : "");
+    $("clothModalList").querySelectorAll(".bgm-option-item").forEach(el => {
+      el.onclick = () => selectTableCloth(el.dataset.cloth);
+    });
+  }
+}
+
+function handleClothPhotoUpload(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 960;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        const ratio = Math.min(maxDim / w, maxDim / h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL("image/jpeg", 0.78);
+      customClothDataUrl = dataUrl;
+      try { localStorage.setItem(LS_CUSTOM_CLOTH, dataUrl); } catch (e) {
+        showToast("图片已临时应用（超出浏览器持久容量）");
+      }
+      selectTableCloth("custom_photo");
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearCustomClothPhoto() {
+  customClothDataUrl = "";
+  try { localStorage.removeItem(LS_CUSTOM_CLOTH); } catch (e) {}
+  if (prefs.tableCloth === "custom_photo") prefs.tableCloth = "velvet_navy";
+  savePrefs();
+  renderClothUI();
+  applyClothToElement($("tableSurface"), prefs.tableCloth);
+  showToast("已清除自定义桌布图片");
+}
+
+function enterTableMode(restoredFromHistory = false) {
+  if (!restoredFromHistory) {
+    state.tableCards = [];
+    state.tableSelectedUid = null;
+    state.tableNextZ = 10;
+    state.currentHistoryId = null;
+    state.currentNote = "";
+    state.savedCurrentReading = false;
+  } else {
+    state.savedCurrentReading = true;
+  }
+  applyClothToElement($("tableSurface"), prefs.tableCloth);
+  $("tableSurface").classList.toggle("tall", state.tableTall);
+  $("tableNoteInput").value = state.currentNote || "";
+  $("tableNoteStatus").textContent = state.currentNote ? "已加载历史笔记" : "";
+  renderBgmUI();
+  renderTableView();
+  switchView("table");
+}
+
+function renderTableView() {
+  const remain = state.remainingDeck ? state.remainingDeck.length : 0;
+  $("tableCountInfo").textContent = `桌上 ${state.tableCards.length} 张 · 牌堆剩余 ${remain} 张`;
+  $("tableQuestionBar").textContent = state.question
+    ? `占卜问题：${state.question}（轻触修改）`
+    : "点击此处可补充本次占卜问题（选填）";
+
+  const surface = $("tableSurface");
+  const hint = $("tableEmptyHint");
+  hint.style.display = state.tableCards.length ? "none" : "flex";
+
+  // Remove old card DOM elements while preserving empty hint
+  surface.querySelectorAll(".table-card").forEach(n => n.remove());
+
+  const backSVG = renderCardBackSVG(prefs.theme);
+  state.tableCards.forEach((tc, idx) => {
+    const el = document.createElement("div");
+    el.className = "table-card" + (tc.rotated ? " rotated" : "") + (tc.uid === state.tableSelectedUid ? " selected" : "");
+    el.style.left = tc.x + "px";
+    el.style.top = tc.y + "px";
+    el.style.zIndex = tc.z || (10 + idx);
+    el.dataset.uid = tc.uid;
+
+    const frontSVG = renderCardFrontSVG(tc.card);
+    const capText = tc.flipped ? `${tc.card.name}${tc.reversed ? "(逆)" : ""}` : "轻触翻牌";
+    el.innerHTML = `
+      <div class="slot-tag">${tc.slotLabel}</div>
+      <div class="tarot-card-3d ${tc.flipped ? "flipped" : ""}">
+        <div class="tarot-card-inner">
+          <div class="card-face card-back">${backSVG}</div>
+          <div class="card-face card-front">
+            <div class="card-art-wrap ${tc.reversed ? "is-reversed" : ""}">${frontSVG}</div>
+          </div>
+        </div>
+      </div>
+      <div class="table-mini-cap">${capText}</div>
+    `;
+
+    bindTableCardDrag(el, tc, idx);
+    surface.appendChild(el);
+  });
+
+  renderTableSelectedBar();
+  renderEnergyStats("table");
+  renderMeaningList("tableMeaningList", state.tableCards);
+  updateNotePanelsVisibility();
+  renderBottomBar();
+}
+
+function bindTableCardDrag(el, tc, idx) {
+  let startX = 0, startY = 0, origX = 0, origY = 0, moved = false, activePointer = null;
+
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    activePointer = e.pointerId;
+    if (el.setPointerCapture) {
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    startX = e.clientX;
+    startY = e.clientY;
+    origX = tc.x;
+    origY = tc.y;
+    moved = false;
+    tc.z = ++state.tableNextZ;
+    el.style.zIndex = tc.z;
+    el.classList.add("dragging");
+  });
+
+  el.addEventListener("pointermove", e => {
+    if (activePointer !== e.pointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) > 6) moved = true;
+    if (!moved) return;
+    const surf = $("tableSurface");
+    const maxX = Math.max(8, surf.clientWidth - 90);
+    const maxY = Math.max(8, surf.clientHeight - 182);
+    tc.x = Math.max(6, Math.min(maxX, origX + dx));
+    tc.y = Math.max(6, Math.min(maxY, origY + dy));
+    el.style.left = tc.x + "px";
+    el.style.top = tc.y + "px";
+  });
+
+  const endDrag = e => {
+    if (activePointer !== e.pointerId) return;
+    activePointer = null;
+    el.classList.remove("dragging");
+    if (moved) {
+      Haptics.tap();
+      state.tableSelectedUid = tc.uid;
+      renderTableSelectedBar();
+      $("tableSurface").querySelectorAll(".table-card").forEach(n => n.classList.toggle("selected", n.dataset.uid === tc.uid));
+      if (state.savedCurrentReading) persistCurrentReading(false);
+      return;
+    }
+    // It was a tap!
+    if (!tc.flipped) {
+      tc.flipped = true;
+      state.tableSelectedUid = tc.uid;
+      if (tc.reversed) Haptics.flipRev(); else Haptics.flipUp();
+      Sound.flip(tc.reversed);
+      renderTableView();
+      if (state.savedCurrentReading) persistCurrentReading(false);
+    } else if (state.tableSelectedUid === tc.uid) {
+      // Second tap on already-selected flipped card opens Detail Modal
+      Haptics.tap();
+      Sound.tap();
+      openDetailModal(idx);
+    } else {
+      Haptics.tap();
+      Sound.tap();
+      state.tableSelectedUid = tc.uid;
+      renderTableSelectedBar();
+      $("tableSurface").querySelectorAll(".table-card").forEach(n => n.classList.toggle("selected", n.dataset.uid === tc.uid));
+    }
+  };
+
+  el.addEventListener("pointerup", endDrag);
+  el.addEventListener("pointercancel", endDrag);
+}
+
+function renderTableSelectedBar() {
+  const bar = $("tableSelectedBar");
+  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
+  if (!tc) {
+    bar.classList.remove("show");
+    return;
+  }
+  bar.classList.add("show");
+  $("tsbInfo").textContent = tc.flipped
+    ? `${tc.slotLabel} · ${tc.card.name}（${tc.reversed ? "逆位" : "正位"}）`
+    : `${tc.slotLabel}（未翻开）`;
+  $("btnTsbRotate").textContent = tc.rotated ? "↻ 竖置" : "↻ 横置";
+  $("btnTsbDetail").textContent = tc.flipped ? "🔍 解读" : "✦ 翻牌";
+}
+
+function drawOneToTable() {
+  if (!state.remainingDeck || !state.remainingDeck.length) {
+    showToast("整副牌已全部抽完，可点「重洗」重新开始");
+    return;
+  }
+  Sound.unlockFromGesture();
+  Haptics.pick();
+  Sound.pick();
+
+  const card = state.remainingDeck.shift();
+  const reversed = prefs.revMode === "both" ? Math.random() < 0.38 : false;
+  const n = state.tableCards.length;
+  const surf = $("tableSurface");
+  const w = Math.max(280, surf.clientWidth || 340);
+  const h = Math.max(420, surf.clientHeight || 470);
+  const cols = Math.max(3, Math.floor((w - 20) / 96));
+  const col = n % cols;
+  const row = Math.floor(n / cols);
+  const padX = Math.max(12, Math.floor((w - cols * 92) / 2));
+  const x = Math.min(w - 92, padX + col * 94 + ((row % 2) * 8));
+  const y = Math.min(h - 186, 18 + (row % 3) * 148 + (Math.floor(row / 3) * 22));
+
+  const tc = {
+    uid: "tc_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+    card,
+    reversed,
+    flipped: false,
+    x,
+    y,
+    rotated: false,
+    slotLabel: `牌位 ${n + 1}`,
+    z: ++state.tableNextZ
+  };
+  state.tableCards.push(tc);
+  state.tableSelectedUid = tc.uid;
+  renderTableView();
+}
+
+function tidyTableCards() {
+  if (!state.tableCards.length) return;
+  Haptics.tap();
+  Sound.tap();
+  const surf = $("tableSurface");
+  const w = Math.max(280, surf.clientWidth || 340);
+  const cols = Math.max(3, Math.floor((w - 16) / 94));
+  const totalRows = Math.ceil(state.tableCards.length / cols);
+  if (totalRows > 3 && !state.tableTall) {
+    state.tableTall = true;
+    surf.classList.add("tall");
+  }
+  const padX = Math.max(10, Math.floor((w - cols * 92) / 2));
+  state.tableCards.forEach((tc, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    tc.x = padX + col * 94;
+    tc.y = 14 + row * 190;
+    tc.rotated = false;
+  });
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+  showToast("已整齐排列桌面卡牌");
+}
+
+function flipAllTableCards() {
+  const unflipped = state.tableCards.filter(c => !c.flipped);
+  if (!unflipped.length) return;
+  unflipped.forEach((tc, step) => {
+    setTimeout(() => {
+      tc.flipped = true;
+      Sound.flip(tc.reversed, true);
+      if (step === 0) Haptics.flipUp();
+      renderTableView();
+      if (step === unflipped.length - 1) {
+        setTimeout(() => { Sound.complete(); Haptics.complete(); }, 220);
+        if (state.savedCurrentReading) persistCurrentReading(false);
+      }
+    }, step * 130);
+  });
+}
+
+function saveActiveNote(mode = "reading") {
+  const inp = $(mode === "table" ? "tableNoteInput" : "readingNoteInput");
+  const st = $(mode === "table" ? "tableNoteStatus" : "readingNoteStatus");
+  if (!inp) return;
+  state.currentNote = inp.value.trim();
+  persistCurrentReading(false);
+  if (st) st.textContent = "✓ 笔记已保存 " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
 }
 
 function renderBottomBar() {
@@ -3185,7 +4780,8 @@ function renderBottomBar() {
     $("bbBackSetup").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     $("bbQuickDraw").onclick = () => { Haptics.tap(); quickAutoDraw(); };
   } else if (state.view === "reading") {
-    const allFlipped = state.drawn.every(d => d.flipped);
+    const allCards = [...state.drawn, ...state.clarifiers];
+    const allFlipped = allCards.length > 0 && allCards.every(d => d.flipped);
     bar.classList.add("show");
     inner.classList.toggle("triple", allFlipped);
     inner.innerHTML = allFlipped
@@ -3205,39 +4801,94 @@ function renderBottomBar() {
     } else {
       $("bbFlipAll").onclick = flipAllCards;
     }
+  } else if (state.view === "table") {
+    const hasFlipped = state.tableCards.some(c => c.flipped);
+    bar.classList.add("show");
+    inner.classList.toggle("triple", hasFlipped);
+    inner.innerHTML = hasFlipped
+      ? `
+        <button class="btn-secondary" id="bbTableHome">返回</button>
+        <button class="btn-copy-brief" id="bbCopySpreadOnly">📋 仅复制牌阵</button>
+        <button class="btn-primary" id="bbCopyResult">📄 复制完整解读</button>
+      `
+      : `
+        <button class="btn-secondary" id="bbTableHome">返回首页</button>
+        <button class="btn-primary" id="bbTableDrawBar">＋ 抽一张牌放到桌上</button>
+      `;
+    $("bbTableHome").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
+    if (hasFlipped) {
+      $("bbCopySpreadOnly").onclick = () => copyReadingText(false);
+      $("bbCopyResult").onclick = () => copyReadingText(true);
+    } else {
+      $("bbTableDrawBar").onclick = drawOneToTable;
+    }
   } else {
     bar.classList.remove("show");
   }
 }
 
-// Clipboard with Android WebView fallback (supports Spread-Only vs Full Reading)
+// Clipboard with Android WebView fallback (supports Spread, Clarifiers, Shadow Card & Free Table)
 function copyReadingText(includeDetails = true) {
   Haptics.tap();
   Sound.tap();
+  const isTable = state.view === "table";
   const sp = getActiveSpread();
+  const titleName = isTable ? "自由占卜桌" : sp.name;
+  const mainList = isTable ? state.tableCards.filter(c => c.flipped) : state.drawn;
+  const clarList = isTable ? [] : state.clarifiers.filter(c => c.flipped);
+
+  if (!mainList.length) {
+    showToast("请先翻开至少一张牌");
+    return;
+  }
+
   const lines = [
-    `【星穹塔罗 · ${sp.name}】`,
+    `【星穹塔罗 · ${titleName}】`,
     state.question ? `占卜问题：${state.question}` : null
   ].filter(Boolean);
+
+  const appendCard = (d, num) => {
+    const orient = d.reversed ? "逆位" : "正位";
+    const cleanSlot = d.slotLabel.replace(/^\d+\.\s*/, "");
+    const rotNote = d.rotated ? " [横置]" : "";
+    if (includeDetails) {
+      lines.push(`${num}. [${cleanSlot}] ${d.card.name}（${orient}）${rotNote}`);
+      lines.push(`   关键词：${d.card.keywords}`);
+      lines.push(`   解读：${d.reversed ? d.card.reversed : d.card.upright}`);
+      lines.push(`   建议：${d.card.advice}`);
+    } else {
+      lines.push(`${num}. ${cleanSlot}：${d.card.name}（${orient}）${rotNote}`);
+    }
+  };
 
   if (includeDetails) {
     lines.push(`时间：${new Date().toLocaleString("zh-CN")}`);
     lines.push("------------------------");
-    state.drawn.forEach((d, i) => {
-      const orient = d.reversed ? "逆位" : "正位";
-      lines.push(`${i + 1}. [${d.slotLabel}] ${d.card.name}（${orient}）`);
-      lines.push(`   关键词：${d.card.keywords}`);
-      lines.push(`   解读：${d.reversed ? d.card.reversed : d.card.upright}`);
-      lines.push(`   建议：${d.card.advice}`);
-    });
-  } else {
-    state.drawn.forEach((d, i) => {
-      const orient = d.reversed ? "逆位" : "正位";
-      // Strip leading duplicate number like "1. " if already present in Celtic slot labels
-      const cleanSlot = d.slotLabel.replace(/^\d+\.\s*/, "");
-      lines.push(`${i + 1}. ${cleanSlot}：${d.card.name}（${orient}）`);
-    });
   }
+  mainList.forEach((d, i) => appendCard(d, i + 1));
+
+  if (clarList.length) {
+    lines.push("【补牌 / 追问】");
+    clarList.forEach((d, i) => appendCard(d, i + 1));
+  }
+
+  if (state.shadowCard && state.shadowCard.revealed) {
+    const sc = state.shadowCard;
+    const orient = sc.reversed ? "逆位" : "正位";
+    if (includeDetails) {
+      lines.push("【牌堆底牌 · 潜意识背景】");
+      lines.push(`底牌：${sc.card.name}（${orient}）`);
+      lines.push(`   解读：${sc.reversed ? sc.card.reversed : sc.card.upright}`);
+    } else {
+      lines.push(`牌堆底牌：${sc.card.name}（${orient}）`);
+    }
+  }
+
+  if (includeDetails && state.currentNote && state.currentNote.trim()) {
+    lines.push("------------------------");
+    lines.push(`【占卜笔记】\n${state.currentNote.trim()}`);
+  }
+
   const text = lines.join("\n");
   const okMsg = includeDetails ? "已复制完整占卜解读" : "已复制牌阵与卡牌名称（不含解读）";
 
@@ -3277,9 +4928,10 @@ function openDetailModal(idx) {
 }
 
 function renderDetailModal() {
-  const item = state.drawn[state.modalIdx];
+  const list = getAllReadingCards();
+  const item = list[state.modalIdx];
   if (!item) return;
-  $("modalSlotLabel").textContent = `${state.modalIdx + 1}/${state.drawn.length} · ${item.slotLabel}`;
+  $("modalSlotLabel").textContent = `${state.modalIdx + 1}/${list.length} · ${item.slotLabel}`;
   $("modalArtStage").innerHTML = `<div class="card-art-wrap ${item.reversed ? "is-reversed" : ""}">${renderCardFrontSVG(item.card)}</div>`;
   $("modalTitle").textContent = item.card.name;
   $("modalEn").textContent = `${item.card.numeral} · ${item.card.en}`;
@@ -3292,22 +4944,29 @@ function renderDetailModal() {
   $("modalMeaning").textContent = item.reversed ? item.card.reversed : item.card.upright;
   $("modalAdvice").textContent = item.card.advice;
 
-  const onlyOne = state.drawn.length <= 1;
+  const onlyOne = list.length <= 1;
   $("modalPrevBtn").style.visibility = onlyOne ? "hidden" : "visible";
   $("modalNextBtn").style.visibility = onlyOne ? "hidden" : "visible";
 }
 
 function stepModal(delta) {
-  const len = state.drawn.length;
+  const list = getAllReadingCards();
+  const len = list.length;
   if (len <= 1) return;
   Haptics.tap();
+  Sound.tap();
   let next = (state.modalIdx + delta + len) % len;
-  // Auto-flip if navigating to unflipped card
-  if (!state.drawn[next].flipped) {
-    state.drawn[next].flipped = true;
-    renderSpreadBoard();
-    renderMeaningList();
-    checkAllFlipped();
+  if (!list[next].flipped) {
+    list[next].flipped = true;
+    if (state.view === "table") {
+      renderTableView();
+    } else {
+      renderSpreadBoard();
+      renderClarifiers();
+      renderEnergyStats("reading");
+      renderMeaningList();
+      checkAllFlipped();
+    }
   }
   state.modalIdx = next;
   renderDetailModal();
@@ -3324,30 +4983,41 @@ $("detailModal").addEventListener("touchend", e => {
 }, { passive: true });
 
 // =========================================================
-// 8. HISTORY DRAWER
+// 8. HISTORY DRAWER + DIARY NOTES + BACKUP / RESTORE
 // =========================================================
 function openHistoryDrawer() {
   Haptics.tap();
+  Sound.tap();
   const list = getHistory();
   const box = $("historyList");
   if (!list.length) {
-    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:48px 12px;font-size:13px;">暂无占卜记录<br/><span style="font-size:11.5px;opacity:0.7;">完成一次翻牌后将自动保存在本地</span></div>`;
+    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:48px 12px;font-size:13px;">暂无占卜记录<br/><span style="font-size:11.5px;opacity:0.7;">完成一次占卜或点击保存后将自动存档在本地</span></div>`;
   } else {
-    box.innerHTML = list.map(rec => `
+    box.innerHTML = list.map(rec => {
+      const isTable = rec.mode === "table";
+      const clarCount = (rec.clarifiers && rec.clarifiers.length) || 0;
+      const hasShadow = rec.shadowCard && rec.shadowCard.revealed;
+      return `
       <div class="history-card" data-id="${rec.id}">
         <div class="history-top">
-          <span>${rec.spreadName} · ${rec.time}</span>
+          <span>
+            ${isTable ? `<span class="history-mode-tag">自由桌</span>` : ""}
+            ${rec.spreadName} · ${rec.time}
+          </span>
           <button class="h-del" data-del="${rec.id}">删除</button>
         </div>
         ${rec.question ? `<div class="history-q">问：${rec.question}</div>` : ""}
+        ${rec.note ? `<div class="history-note-snip">📝 ${rec.note.replace(/</g, "&lt;")}</div>` : ""}
         <div class="history-chips">
-          ${rec.cards.map(c => {
+          ${(rec.cards || []).map(c => {
             const card = CARDS[c.id] || CARDS[0];
             return `<span class="h-chip">${card.name}${c.reversed ? "(逆)" : ""}</span>`;
           }).join("")}
+          ${clarCount ? `<span class="h-chip" style="border:1px solid rgba(228,193,113,0.45);">+${clarCount}补牌</span>` : ""}
+          ${hasShadow ? `<span class="h-chip" style="background:rgba(130,155,235,0.18);color:#b9c9ff;">🎴含底牌</span>` : ""}
         </div>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
 
     box.querySelectorAll(".h-del").forEach(btn => {
       btn.onclick = e => {
@@ -3355,6 +5025,7 @@ function openHistoryDrawer() {
         Haptics.tap();
         const id = +btn.dataset.del;
         saveHistory(getHistory().filter(r => r.id !== id));
+        if (state.currentHistoryId === id) state.currentHistoryId = null;
         openHistoryDrawer();
       };
     });
@@ -3362,22 +5033,115 @@ function openHistoryDrawer() {
     box.querySelectorAll(".history-card").forEach(cardEl => {
       cardEl.onclick = () => {
         Haptics.tap();
+        Sound.tap();
         const rec = getHistory().find(r => r.id === +cardEl.dataset.id);
         if (!rec) return;
-        state.spreadId = rec.spreadId || "custom";
+
+        state.currentHistoryId = rec.id;
         state.question = rec.question || "";
-        state.drawn = rec.cards.map(c => ({
-          card: CARDS[c.id] || CARDS[0],
-          reversed: !!c.reversed,
-          flipped: true,
-          slotLabel: c.slotLabel
-        }));
+        state.currentNote = rec.note || "";
+        state.shadowCard = rec.shadowCard
+          ? { card: CARDS[rec.shadowCard.id] || CARDS[0], reversed: !!rec.shadowCard.reversed, revealed: !!rec.shadowCard.revealed }
+          : null;
+
+        // Rebuild remaining deck excluding cards already in this record so user can still draw clarifiers!
+        const usedIds = new Set([
+          ...(rec.cards || []).map(c => c.id),
+          ...(rec.clarifiers || []).map(c => c.id),
+          ...(rec.shadowCard ? [rec.shadowCard.id] : [])
+        ]);
+        const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
+        state.remainingDeck = shuffleArray(pool.filter(c => !usedIds.has(c.id)));
+
         $("historyDrawerBackdrop").classList.remove("open");
-        enterReadingStage(true);
+
+        if (rec.mode === "table") {
+          if (rec.tableCloth && (rec.tableCloth !== "custom_photo" || customClothDataUrl)) {
+            prefs.tableCloth = rec.tableCloth;
+          }
+          state.tableCards = (rec.cards || []).map((c, idx) => ({
+            uid: "tc_r_" + rec.id + "_" + idx,
+            card: CARDS[c.id] || CARDS[0],
+            reversed: !!c.reversed,
+            flipped: c.flipped !== undefined ? !!c.flipped : true,
+            slotLabel: c.slotLabel || `牌位 ${idx + 1}`,
+            x: typeof c.x === "number" ? c.x : (16 + (idx % 3) * 94),
+            y: typeof c.y === "number" ? c.y : (16 + Math.floor(idx / 3) * 185),
+            rotated: !!c.rotated,
+            z: 10 + idx
+          }));
+          state.tableNextZ = 20 + state.tableCards.length;
+          state.tableSelectedUid = null;
+          enterTableMode(true);
+        } else {
+          state.spreadId = rec.spreadId || "custom";
+          state.drawn = (rec.cards || []).map(c => ({
+            card: CARDS[c.id] || CARDS[0],
+            reversed: !!c.reversed,
+            flipped: true,
+            slotLabel: c.slotLabel
+          }));
+          state.clarifiers = (rec.clarifiers || []).map(c => ({
+            card: CARDS[c.id] || CARDS[0],
+            reversed: !!c.reversed,
+            flipped: c.flipped !== undefined ? !!c.flipped : true,
+            slotLabel: c.slotLabel
+          }));
+          enterReadingStage(true);
+        }
       };
     });
   }
   $("historyDrawerBackdrop").classList.add("open");
+}
+
+function openBackupModal(mode = "export") {
+  Haptics.tap();
+  Sound.tap();
+  const isExport = mode === "export";
+  $("backupModalTitle").textContent = isExport ? "📤 导出占卜记录备份" : "📥 导入并合并记录";
+  $("backupExportPane").style.display = isExport ? "block" : "none";
+  $("backupImportPane").style.display = isExport ? "none" : "block";
+  if (isExport) {
+    const payload = {
+      app: "StarlightTarot",
+      version: "3.0",
+      exportedAt: new Date().toISOString(),
+      history: getHistory()
+    };
+    $("backupExportCode").value = JSON.stringify(payload);
+  } else {
+    $("backupImportCode").value = "";
+  }
+  $("backupModalBackdrop").classList.add("open");
+}
+
+function importBackupJSON(rawText) {
+  try {
+    const parsed = JSON.parse(rawText.trim());
+    const incoming = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.history) ? parsed.history : null);
+    if (!incoming) throw new Error("格式不正确");
+    const existing = getHistory();
+    const existingIds = new Set(existing.map(r => r.id));
+    let added = 0, skipped = 0;
+    incoming.forEach(item => {
+      if (!item || !item.id || !Array.isArray(item.cards)) return;
+      if (existingIds.has(item.id)) {
+        skipped++;
+      } else {
+        existing.push(item);
+        existingIds.add(item.id);
+        added++;
+      }
+    });
+    existing.sort((a, b) => (b.id || 0) - (a.id || 0));
+    saveHistory(existing);
+    $("backupModalBackdrop").classList.remove("open");
+    openHistoryDrawer();
+    showToast(`导入成功：新增 ${added} 条，跳过 ${skipped} 条重复`);
+  } catch (e) {
+    showToast("备份格式无效，请检查是否复制完整");
+  }
 }
 
 // =========================================================
