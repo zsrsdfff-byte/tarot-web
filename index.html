@@ -1770,6 +1770,168 @@ main {
   resize: vertical;
 }
 
+
+/* ==================== v3.1 AESTHETICS, TEMPLATES, ENCYCLOPEDIA & POSTER CSS ==================== */
+.tpl-save-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(228, 193, 113, 0.18);
+}
+.tpl-save-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  border-radius: 9px;
+  border: 1px solid rgba(228, 193, 113, 0.24);
+  background: rgba(8, 12, 26, 0.85);
+  color: var(--text-main);
+  outline: none;
+}
+.tpl-save-row input:focus { border-color: var(--gold); }
+.tpl-save-row button {
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.spread-card .tpl-del-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(226, 125, 139, 0.18);
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.spread-card.is-tpl .spread-top {
+  padding-right: 22px;
+}
+
+/* Encyclopedia View */
+.encyc-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.encyc-top-bar h2 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--gold-bright);
+}
+.encyc-search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.encyc-search-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.26);
+  background: rgba(8, 12, 26, 0.82);
+  color: var(--text-main);
+  font-size: 13.5px;
+  outline: none;
+}
+.encyc-search-row input:focus { border-color: var(--gold); }
+.encyc-filter-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.encyc-filter-row::-webkit-scrollbar { display: none; }
+.encyc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px 8px;
+}
+@media (min-width: 600px) {
+  .encyc-grid { grid-template-columns: repeat(4, 1fr); gap: 14px 12px; }
+}
+.encyc-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.encyc-card-item:active { transform: scale(0.95); }
+.encyc-thumb {
+  width: 100%;
+  aspect-ratio: 10 / 16.8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48);
+}
+.encyc-name {
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  color: var(--text-main);
+  text-align: center;
+  line-height: 1.2;
+}
+.encyc-sub {
+  font-size: 10px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* Poster Preview Modal */
+.poster-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: linear-gradient(175deg, #131a34, #0a0f20);
+  border: 1px solid rgba(228, 193, 113, 0.42);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  text-align: center;
+}
+.poster-img-wrap {
+  width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(228, 193, 113, 0.28);
+  background: #070a14;
+  margin-bottom: 10px;
+}
+.poster-img-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+}
+.poster-tip {
+  font-size: 11.5px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.poster-actions {
+  display: flex;
+  gap: 8px;
+}
+.poster-actions button { flex: 1; padding: 11px 10px; font-size: 13px; }
+
 /* Toast */
 .toast {
   position: fixed;
@@ -1809,10 +1971,11 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v3.0 核心版</span>
+      <span>彩绘典藏 · 78张全库 · v3.1 美学版</span>
     </div>
   </div>
   <div class="header-actions">
+    <button class="icon-btn" id="btnEncyc" title="78张塔罗图鉴">📖</button>
     <button class="icon-btn" id="btnBgm" title="背景音乐">🎵</button>
     <button class="icon-btn" id="btnSound" title="交互音效">🔊</button>
     <button class="icon-btn" id="btnHaptic" title="触觉震动">📳</button>
@@ -1855,6 +2018,10 @@ main {
           <input type="range" id="customCountRange" min="1" max="10" value="3" />
         </div>
         <div class="custom-labels-grid" id="customLabelsGrid"></div>
+        <div class="tpl-save-row">
+          <input type="text" id="tplNameInput" maxlength="16" placeholder="模板名（如：情感剖析、月度运势）" />
+          <button class="btn-secondary" id="btnSaveSpreadTpl">💾 存为模板</button>
+        </div>
       </div>
     </div>
 
@@ -1877,7 +2044,7 @@ main {
     <div class="panel">
       <div class="section-title">
         <span>✦ 卡牌设计</span>
-        <small>9款图腾牌背 · 3款牌面风格</small>
+        <small>13款牌背 · 7款艺术牌面</small>
       </div>
       <div class="design-preview-bar">
         <div class="preview-mini-wrap">
@@ -1964,6 +2131,7 @@ main {
     <div class="reading-meta">
       <div class="reading-title" id="readingTitle">时间之流</div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button class="bgm-pill-mini" id="btnReadingPoster" title="生成高清牌阵海报">🖼️ 海报</button>
         <button class="bgm-pill-mini" id="btnReadingShadow" title="查看牌堆底牌">🎴 底牌</button>
         <button class="bgm-pill-mini" id="btnReadingBgm" title="切换背景音乐">🎵 <span id="readingBgmName">星穹竖琴</span> ▾</button>
         <div class="segmented layout-toggle" id="celticToggle">
@@ -2021,6 +2189,7 @@ main {
       </div>
       <div class="table-tools-row">
         <button class="bgm-pill-mini" id="btnTableCloth">🧵 桌布</button>
+        <button class="bgm-pill-mini" id="btnTablePoster">🖼️ 海报</button>
         <button class="bgm-pill-mini" id="btnTableShadow">🎴 底牌</button>
         <button class="bgm-pill-mini" id="btnTableTidy">📐 整理</button>
         <button class="bgm-pill-mini" id="btnTableBgm">🎵 <span id="tableBgmName">星穹竖琴</span></button>
@@ -2071,6 +2240,35 @@ main {
     </div>
 
     <div class="meaning-list" id="tableMeaningList"></div>
+  </section>
+
+  <!-- VIEW 6: 78-CARD TAROT ENCYCLOPEDIA -->
+  <section id="viewEncyc" class="view">
+    <div class="encyc-top-bar">
+      <h2>📖 78张韦特塔罗图鉴</h2>
+      <button class="btn-secondary" id="btnEncycBack" style="padding:7px 12px;font-size:12px;">← 返回</button>
+    </div>
+
+    <div class="panel" style="padding:13px;">
+      <div class="encyc-search-row">
+        <input type="text" id="encycSearchInput" placeholder="搜索牌名、英文名、关键词（如：太阳、直觉、圣杯）" />
+      </div>
+      <div class="encyc-filter-row" id="encycFilterRow">
+        <button class="theme-chip active" data-cat="all">全部 (78)</button>
+        <button class="theme-chip" data-cat="major">大阿卡纳 (22)</button>
+        <button class="theme-chip" data-cat="wands">权杖 · 火 (14)</button>
+        <button class="theme-chip" data-cat="cups">圣杯 · 水 (14)</button>
+        <button class="theme-chip" data-cat="swords">宝剑 · 风 (14)</button>
+        <button class="theme-chip" data-cat="pentacles">星币 · 土 (14)</button>
+      </div>
+      <div class="sub-label" style="margin:2px 0 6px;">
+        <span>切换图鉴牌面风格</span>
+        <small id="encycCountLabel">共 78 张</small>
+      </div>
+      <div class="theme-row" id="encycStyleRow"></div>
+    </div>
+
+    <div class="encyc-grid" id="encycGrid"></div>
   </section>
 </main>
 
@@ -2224,6 +2422,58 @@ main {
 <input type="file" id="clothFileInput" accept="image/*" style="display:none;" />
 <input type="file" id="backupFileInput" accept=".json,application/json,text/plain" style="display:none;" />
 
+<!-- Encyclopedia Card Inspector Modal -->
+<div class="modal-backdrop" id="encycModalBackdrop">
+  <div class="detail-modal" id="encycDetailModal">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label" id="encycModalCat">大阿卡纳 · 0</span>
+      <button class="modal-close" id="encycModalCloseBtn">×</button>
+    </div>
+    <div class="modal-art-stage" id="encycModalArt"></div>
+    <div class="modal-title" id="encycModalTitle">愚者</div>
+    <div class="modal-en" id="encycModalEn">0 · The Fool</div>
+    <div class="modal-badges" id="encycModalBadges"></div>
+    <div class="modal-block">
+      <h4>关键词</h4>
+      <p id="encycModalKw"></p>
+    </div>
+    <div class="modal-block">
+      <h4>✦ 正位深度解读</h4>
+      <p id="encycModalUp"></p>
+    </div>
+    <div class="modal-block">
+      <h4>✦ 逆位深度解读</h4>
+      <p id="encycModalRev"></p>
+    </div>
+    <div class="modal-block">
+      <h4>行动指引</h4>
+      <p id="encycModalAdv"></p>
+    </div>
+    <div class="modal-nav">
+      <button class="btn-secondary" id="encycModalPrev">← 上一张</button>
+      <button class="btn-secondary" id="encycModalNext">下一张 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- HD Spread / Table Poster Preview Modal -->
+<div class="modal-backdrop" id="posterModalBackdrop">
+  <div class="poster-modal">
+    <div class="modal-top-bar" style="margin-bottom:8px;">
+      <span class="modal-slot-label">🖼️ 占卜高清留念海报</span>
+      <button class="modal-close" id="posterCloseBtn">×</button>
+    </div>
+    <div class="poster-img-wrap" id="posterImgWrap">
+      <div style="padding:48px 16px;color:var(--gold-bright);font-size:13px;">正在绘制高清星穹海报…</div>
+    </div>
+    <div class="poster-tip">提示：苹果手机可直接 <strong>长按上方图片 → 存储到“照片”</strong>，安卓可点下方保存</div>
+    <div class="poster-actions">
+      <button class="btn-secondary" id="btnSharePoster">📤 分享海报</button>
+      <button class="btn-primary" id="btnDownloadPoster">💾 保存高清图</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2269,21 +2519,29 @@ const SPREADS = [
 ];
 
 const BACK_THEMES = {
-  midnight: { name: "午夜星穹", motif: "star",     bg1: "#182348", bg2: "#080c1c", accent: "#e8c470", accent2: "#fff0be", swatch: "linear-gradient(135deg,#1d2b5b,#080c1c)" },
-  crimson:  { name: "绯红圣殿", motif: "sun",      bg1: "#4d1224", bg2: "#1c060d", accent: "#f0c97a", accent2: "#ffe9b8", swatch: "linear-gradient(135deg,#6b1931,#1c060d)" },
-  emerald:  { name: "翡翠秘境", motif: "botanic",  bg1: "#0f3d35", bg2: "#061b18", accent: "#e4c478", accent2: "#fcf0c2", swatch: "linear-gradient(135deg,#135247,#061b18)" },
-  violet:   { name: "紫罗兰月影", motif: "moon",   bg1: "#341c58", bg2: "#130a24", accent: "#e5c2ff", accent2: "#ffe7a8", swatch: "linear-gradient(135deg,#472578,#130a24)" },
-  ivory:    { name: "象牙晨曦", motif: "sundial",  bg1: "#efe6d2", bg2: "#d6c5a3", accent: "#8c6323", accent2: "#5e3e12", swatch: "linear-gradient(135deg,#f5ecda,#cbb48a)" },
-  abyss:    { name: "深海秘蓝", motif: "compass",  bg1: "#0e344c", bg2: "#051422", accent: "#8be0f5", accent2: "#e8fbff", swatch: "linear-gradient(135deg,#135070,#051422)" },
-  obsidian: { name: "流金曜黑", motif: "hexagram", bg1: "#1c1c21", bg2: "#09090b", accent: "#d8b463", accent2: "#fff0be", swatch: "linear-gradient(135deg,#2a2826,#09090b)" },
-  sakura:   { name: "樱落雾粉", motif: "sakura",   bg1: "#4a233d", bg2: "#1d0d1a", accent: "#f7bfd8", accent2: "#fff0f6", swatch: "linear-gradient(135deg,#73365e,#1d0d1a)" },
-  dunhuang: { name: "敦煌赤金", motif: "lotus",    bg1: "#6b2318", bg2: "#172b3a", accent: "#f2c36b", accent2: "#6ed2c4", swatch: "linear-gradient(135deg,#993524,#1a4859)" }
+  midnight:   { name: "午夜星穹", motif: "star",       bg1: "#182348", bg2: "#080c1c", accent: "#e8c470", accent2: "#fff0be", swatch: "linear-gradient(135deg,#1d2b5b,#080c1c)" },
+  ink:        { name: "东方水墨", motif: "inkwash",    bg1: "#f5efe2", bg2: "#d8cdb8", accent: "#2d3238", accent2: "#b83b2a", swatch: "linear-gradient(135deg,#f3ece0,#363b42)" },
+  botanical:  { name: "森系花艺", motif: "wildflower", bg1: "#233c2f", bg2: "#101f17", accent: "#d9c28a", accent2: "#f3b5c4", swatch: "linear-gradient(135deg,#2d523e,#f0b8c6)" },
+  woodcut:    { name: "中世纪木刻", motif: "woodcut",  bg1: "#efe2c6", bg2: "#ccb68e", accent: "#2b1d12", accent2: "#7c3f23", swatch: "linear-gradient(135deg,#ebdcb9,#382517)" },
+  watercolor: { name: "水彩梦境", motif: "watercolor", bg1: "#e6d8f5", bg2: "#c2dcf2", accent: "#8c6aa8", accent2: "#f2a7b8", swatch: "linear-gradient(135deg,#f4b6c8,#a8d0f5)" },
+  crimson:    { name: "绯红圣殿", motif: "sun",        bg1: "#4d1224", bg2: "#1c060d", accent: "#f0c97a", accent2: "#ffe9b8", swatch: "linear-gradient(135deg,#6b1931,#1c060d)" },
+  emerald:    { name: "翡翠秘境", motif: "botanic",    bg1: "#0f3d35", bg2: "#061b18", accent: "#e4c478", accent2: "#fcf0c2", swatch: "linear-gradient(135deg,#135247,#061b18)" },
+  violet:     { name: "紫罗兰月影", motif: "moon",     bg1: "#341c58", bg2: "#130a24", accent: "#e5c2ff", accent2: "#ffe7a8", swatch: "linear-gradient(135deg,#472578,#130a24)" },
+  ivory:      { name: "象牙晨曦", motif: "sundial",    bg1: "#efe6d2", bg2: "#d6c5a3", accent: "#8c6323", accent2: "#5e3e12", swatch: "linear-gradient(135deg,#f5ecda,#cbb48a)" },
+  abyss:      { name: "深海秘蓝", motif: "compass",    bg1: "#0e344c", bg2: "#051422", accent: "#8be0f5", accent2: "#e8fbff", swatch: "linear-gradient(135deg,#135070,#051422)" },
+  obsidian:   { name: "流金曜黑", motif: "hexagram",   bg1: "#1c1c21", bg2: "#09090b", accent: "#d8b463", accent2: "#fff0be", swatch: "linear-gradient(135deg,#2a2826,#09090b)" },
+  sakura:     { name: "樱落雾粉", motif: "sakura",     bg1: "#4a233d", bg2: "#1d0d1a", accent: "#f7bfd8", accent2: "#fff0f6", swatch: "linear-gradient(135deg,#73365e,#1d0d1a)" },
+  dunhuang:   { name: "敦煌赤金", motif: "lotus",      bg1: "#6b2318", bg2: "#172b3a", accent: "#f2c36b", accent2: "#6ed2c4", swatch: "linear-gradient(135deg,#993524,#1a4859)" }
 };
 
 const FRONT_STYLES = {
-  stained:  { name: "彩绘琉璃", desc: "绚丽新艺术彩绘玻璃", swatch: "linear-gradient(135deg,#2e86ab,#f5b041)" },
-  goldnoir: { name: "鎏金暗夜", desc: "极简曜石黑金典藏", swatch: "linear-gradient(135deg,#17181f,#d8b463)" },
-  vintage:  { name: "羊皮卷复古", desc: "温润古籍典雅手绘", swatch: "linear-gradient(135deg,#dfd0b0,#8c5a2b)" }
+  stained:    { name: "彩绘琉璃",   desc: "绚丽新艺术彩绘玻璃",     swatch: "linear-gradient(135deg,#2e86ab,#f5b041)" },
+  ink:        { name: "东方水墨",   desc: "宣纸留白、远山淡墨与朱砂印", swatch: "linear-gradient(135deg,#f2ebe0,#2e333a)" },
+  botanical:  { name: "森系花艺",   desc: "有机藤蔓、野花与温润手绘风", swatch: "linear-gradient(135deg,#3b6b50,#f2b8c6)" },
+  woodcut:    { name: "中世纪木刻", desc: "复古雕版排线与古籍木刻质感", swatch: "linear-gradient(135deg,#e8d6b3,#2e1e12)" },
+  watercolor: { name: "水彩梦境",   desc: "柔和渐层水彩晕染、无硬框",  swatch: "linear-gradient(135deg,#f6b8cc,#9fcbf5)" },
+  goldnoir:   { name: "鎏金暗夜",   desc: "极简曜石黑金典藏",       swatch: "linear-gradient(135deg,#17181f,#d8b463)" },
+  vintage:    { name: "羊皮卷复古", desc: "温润古籍典雅手绘",       swatch: "linear-gradient(135deg,#dfd0b0,#8c5a2b)" }
 };
 
 const BGM_TRACKS = [
@@ -2309,6 +2567,7 @@ const TABLE_CLOTHS = [
 const LS_PREFS = "starlight_tarot_prefs_v2";
 const LS_HISTORY = "starlight_tarot_history_v2";
 const LS_CUSTOM_CLOTH = "starlight_tarot_custom_cloth_v1";
+const LS_TEMPLATES = "starlight_tarot_templates_v1";
 
 let prefs = {
   theme: "midnight",
@@ -2353,8 +2612,21 @@ let state = {
   tableCards: [], // [{ uid, card, reversed, flipped, x, y, rotated, slotLabel, z }]
   tableSelectedUid: null,
   tableNextZ: 10,
-  tableTall: false
+  tableTall: false,
+  encycCat: "all",
+  encycQuery: "",
+  encycFiltered: [],
+  encycModalIdx: 0,
+  lastPosterDataUrl: "",
+  prevViewBeforeEncyc: "setup"
 };
+
+function getCustomTemplates() {
+  try { return JSON.parse(localStorage.getItem(LS_TEMPLATES) || "[]"); } catch (e) { return []; }
+}
+function saveCustomTemplates(list) {
+  try { localStorage.setItem(LS_TEMPLATES, JSON.stringify(list.slice(0, 24))); } catch (e) {}
+}
 
 function savePrefs() {
   try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {}
@@ -2937,6 +3209,131 @@ function renderCardBackSVG(themeKey = prefs.theme) {
         <path d="M68,62 Q100,42 132,62 Q100,72 68,62 Z" fill="${th.accent2}" opacity="0.85"/>
         <path d="M68,274 Q100,294 132,274 Q100,264 68,274 Z" fill="${th.accent2}" opacity="0.85"/>`;
       break;
+    case "inkwash":
+      return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}bg" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f7f2e7"/>
+        <stop offset="55%" stop-color="#ebe2cf"/>
+        <stop offset="100%" stop-color="#ddd1ba"/>
+      </linearGradient>
+      <filter id="${uid}blur"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <rect width="200" height="336" rx="14" fill="url(#${uid}bg)"/>
+    <rect x="9" y="9" width="182" height="318" rx="9" fill="none" stroke="#3c4047" stroke-width="1" opacity="0.45"/>
+    <circle cx="136" cy="86" r="28" fill="#fbf8f0" opacity="0.92"/>
+    <circle cx="136" cy="86" r="30" fill="none" stroke="#7d828a" stroke-width="0.6" opacity="0.3"/>
+    <path d="M10,232 Q48,176 86,204 Q134,154 190,214 L190,326 L10,326 Z" fill="#6b727c" opacity="0.28" filter="url(#${uid}blur)"/>
+    <path d="M10,256 Q62,198 106,232 Q152,190 190,238 L190,326 L10,326 Z" fill="#3a4048" opacity="0.46"/>
+    <path d="M10,286 Q56,246 112,272 Q158,252 190,280 L190,326 L10,326 Z" fill="#23272d" opacity="0.68"/>
+    <ellipse cx="64" cy="144" rx="46" ry="12" fill="#f7f2e7" opacity="0.72" filter="url(#${uid}blur)"/>
+    <ellipse cx="132" cy="242" rx="54" ry="14" fill="#f5efe2" opacity="0.58" filter="url(#${uid}blur)"/>
+    <path d="M24,20 Q46,72 68,118" fill="none" stroke="#2a2f35" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+    <path d="M44,64 Q72,56 82,72 Q60,72 44,64 Z" fill="#2a2f35" opacity="0.72"/>
+    <path d="M56,92 Q30,96 24,114 Q44,108 56,92 Z" fill="#2a2f35" opacity="0.66"/>
+    <path d="M62,108 Q88,100 96,114 Q76,116 62,108 Z" fill="#2a2f35" opacity="0.62"/>
+    <rect x="148" y="268" width="24" height="34" rx="3" fill="#b83b2a" opacity="0.9"/>
+    <rect x="151" y="271" width="18" height="28" rx="1.5" fill="none" stroke="#f7f2e7" stroke-width="0.9" opacity="0.85"/>
+    <text x="160" y="283" text-anchor="middle" fill="#f7f2e7" font-size="9" font-family="Noto Serif SC, Songti SC, serif">星</text>
+    <text x="160" y="295" text-anchor="middle" fill="#f7f2e7" font-size="9" font-family="Noto Serif SC, Songti SC, serif">穹</text>
+  </svg>`;
+
+    case "wildflower":
+      return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="${uid}bg" cx="50%" cy="46%" r="68%">
+        <stop offset="0%" stop-color="#2a4a39"/>
+        <stop offset="100%" stop-color="#112119"/>
+      </radialGradient>
+    </defs>
+    <rect width="200" height="336" rx="14" fill="url(#${uid}bg)"/>
+    <path d="M26,304 C18,220 18,116 28,44 C54,18 146,18 172,44 C182,116 182,220 174,304 C146,320 54,320 26,304 Z" fill="none" stroke="#c8b47e" stroke-width="1.2" opacity="0.58"/>
+    <path d="M100,68 C56,74 36,124 44,174 C50,224 72,262 100,268 C128,262 150,224 156,174 C164,124 144,74 100,68 Z" fill="none" stroke="#9ec49b" stroke-width="1.6" opacity="0.72"/>
+    <g fill="#7fb084" opacity="0.76">
+      <ellipse cx="52" cy="116" rx="11" ry="5" transform="rotate(-38 52 116)"/>
+      <ellipse cx="148" cy="116" rx="11" ry="5" transform="rotate(38 148 116)"/>
+      <ellipse cx="42" cy="168" rx="12" ry="5" transform="rotate(-12 42 168)"/>
+      <ellipse cx="158" cy="168" rx="12" ry="5" transform="rotate(12 158 168)"/>
+      <ellipse cx="54" cy="222" rx="11" ry="5" transform="rotate(36 54 222)"/>
+      <ellipse cx="146" cy="222" rx="11" ry="5" transform="rotate(-36 146 222)"/>
+    </g>
+    <g transform="translate(100,168)">
+      <g fill="#f5c6d3" opacity="0.88">
+        <ellipse cx="0" cy="-22" rx="10" ry="18"/><ellipse cx="0" cy="-22" rx="10" ry="18" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-22" rx="10" ry="18" transform="rotate(144)"/><ellipse cx="0" cy="-22" rx="10" ry="18" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-22" rx="10" ry="18" transform="rotate(288)"/>
+      </g>
+      <circle cx="0" cy="0" r="10" fill="#f7dc88"/>
+      <circle cx="0" cy="0" r="4.5" fill="#7c5624"/>
+    </g>
+    <circle cx="100" cy="68" r="7" fill="#f5c6d3"/><circle cx="100" cy="68" r="3" fill="#f7dc88"/>
+    <circle cx="100" cy="268" r="7" fill="#f5c6d3"/><circle cx="100" cy="268" r="3" fill="#f7dc88"/>
+    <circle cx="66" cy="90" r="3" fill="#f7dc88" opacity="0.8"/><circle cx="134" cy="90" r="3" fill="#f7dc88" opacity="0.8"/>
+    <circle cx="66" cy="246" r="3" fill="#f7dc88" opacity="0.8"/><circle cx="134" cy="246" r="3" fill="#f7dc88" opacity="0.8"/>
+  </svg>`;
+
+    case "woodcut":
+      return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="${uid}hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#3a2818" stroke-width="0.7" opacity="0.22"/>
+      </pattern>
+      <linearGradient id="${uid}bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f2e6cb"/>
+        <stop offset="100%" stop-color="#d2be96"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="336" rx="14" fill="url(#${uid}bg)"/>
+    <rect x="10" y="10" width="180" height="316" rx="6" fill="url(#${uid}hatch)" stroke="#2c1e12" stroke-width="2.4"/>
+    <rect x="16" y="16" width="168" height="304" rx="4" fill="none" stroke="#2c1e12" stroke-width="1"/>
+    <path d="M28,58 C46,28 76,28 100,48 C124,28 154,28 172,58" fill="none" stroke="#2c1e12" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M28,278 C46,308 76,308 100,288 C124,308 154,308 172,278" fill="none" stroke="#2c1e12" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="100" cy="168" r="56" fill="#efe2c6" stroke="#2c1e12" stroke-width="2.2"/>
+    <circle cx="100" cy="168" r="48" fill="none" stroke="#2c1e12" stroke-width="1" stroke-dasharray="2 3"/>
+    <g stroke="#7c3f23" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M100,124 Q94,136 100,146"/><path d="M100,190 Q106,200 100,212"/>
+      <path d="M56,168 Q68,162 78,168"/><path d="M122,168 Q132,174 144,168"/>
+      <path d="M69,137 Q80,142 84,152"/><path d="M116,184 Q120,194 131,199"/>
+      <path d="M131,137 Q120,142 116,152"/><path d="M84,184 Q80,194 69,199"/>
+    </g>
+    <circle cx="100" cy="168" r="22" fill="#e5c17b" stroke="#2c1e12" stroke-width="2"/>
+    <path d="M92,158 A12,12 0 1,0 108,178 A9,9 0 1,1 92,158 Z" fill="#2c1e12"/>
+    <circle cx="106" cy="164" r="2.2" fill="#2c1e12"/>
+    <text x="100" y="92" text-anchor="middle" fill="#2c1e12" font-size="11" font-family="Georgia, serif" font-weight="bold" letter-spacing="3">ARCANA</text>
+    <text x="100" y="254" text-anchor="middle" fill="#2c1e12" font-size="11" font-family="Georgia, serif" font-weight="bold" letter-spacing="3">TAROT</text>
+  </svg>`;
+
+    case "watercolor":
+      return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7e6ef"/>
+        <stop offset="50%" stop-color="#e4e6fa"/>
+        <stop offset="100%" stop-color="#d4ebfa"/>
+      </linearGradient>
+      <filter id="${uid}wc"><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id="${uid}soft"><feGaussianBlur stdDeviation="5"/></filter>
+    </defs>
+    <rect width="200" height="336" rx="14" fill="url(#${uid}bg)"/>
+    <circle cx="48" cy="76" r="64" fill="#f5a9c4" opacity="0.52" filter="url(#${uid}wc)"/>
+    <circle cx="158" cy="128" r="68" fill="#a2c4f5" opacity="0.54" filter="url(#${uid}wc)"/>
+    <circle cx="72" cy="248" r="74" fill="#c7aef5" opacity="0.48" filter="url(#${uid}wc)"/>
+    <circle cx="148" cy="276" r="56" fill="#fbe0a8" opacity="0.56" filter="url(#${uid}wc)"/>
+    <rect x="12" y="12" width="176" height="312" rx="10" fill="none" stroke="#c49b56" stroke-width="0.9" opacity="0.55"/>
+    <ellipse cx="64" cy="212" rx="44" ry="18" fill="#ffffff" opacity="0.62" filter="url(#${uid}soft)"/>
+    <ellipse cx="136" cy="226" rx="48" ry="16" fill="#ffffff" opacity="0.55" filter="url(#${uid}soft)"/>
+    <path d="M108,118 A38,38 0 1,0 132,188 A29,29 0 1,1 108,118 Z" fill="#fff7dc" opacity="0.96"/>
+    <circle cx="126" cy="144" r="3.5" fill="#e5b864"/>
+    <circle cx="144" cy="124" r="2.2" fill="#e5b864" opacity="0.8"/>
+    <circle cx="62" cy="112" r="2.5" fill="#ffffff" opacity="0.9"/>
+    <circle cx="146" cy="256" r="2.5" fill="#e5b864" opacity="0.75"/>
+    <circle cx="56" cy="264" r="2" fill="#ffffff" opacity="0.85"/>
+  </svg>`;
+
     default: // Midnight Starlight (Classic 8-point Star + Crescents)
       centerArt = `
         <circle cx="100" cy="168" r="58" fill="none" stroke="${th.accent}" stroke-width="1.3" opacity="0.78"/>
@@ -3202,15 +3599,46 @@ function getMinorScene(card) {
   };
   const [c1, c2, c3] = palettes[card.suit];
   const r = card.rank;
-  let art = `<path d="M18,220 Q100,196 182,220 L182,254 L18,254 Z" fill="rgba(7,10,20,0.34)"/>`;
 
+  let bgStory = "";
+  if (card.suit === "wands") {
+    bgStory = `
+      <circle cx="148" cy="64" r="22" fill="${c3}" opacity="0.26"/>
+      <path d="M18,224 Q58,196 96,214 Q142,188 182,216 L182,262 L18,262 Z" fill="rgba(46,12,8,0.42)"/>
+      <path d="M18,238 Q100,222 182,240 L182,262 L18,262 Z" fill="rgba(24,8,6,0.48)"/>
+      <circle cx="38" cy="96" r="2.2" fill="#ffe680" opacity="0.7"/><circle cx="162" cy="132" r="1.8" fill="#ffe680" opacity="0.65"/>`;
+    if (r === 4) bgStory += `<path d="M36,78 Q100,104 164,78" fill="none" stroke="#85e0a3" stroke-width="4" stroke-dasharray="6 4" opacity="0.72"/>`;
+    if (r === 8) bgStory += `<path d="M24,132 L176,104 M24,168 L176,140" stroke="#ffe599" stroke-width="1.2" opacity="0.35"/>`;
+  } else if (card.suit === "cups") {
+    bgStory = `
+      <path d="M142,56 A15,15 0 1,0 160,74 A11,11 0 1,1 142,56 Z" fill="${c3}" opacity="0.48"/>
+      <path d="M18,212 Q60,202 100,212 T182,212 L182,262 L18,262 Z" fill="rgba(7,24,42,0.44)"/>
+      <path d="M32,232 Q66,226 100,232 T168,232" fill="none" stroke="${c3}" stroke-width="1.2" opacity="0.42"/>
+      <path d="M46,246 Q100,240 154,246" fill="none" stroke="${c3}" stroke-width="1" opacity="0.32"/>`;
+    if (r === 10) bgStory += `<path d="M32,96 A68,54 0 0,1 168,96" fill="none" stroke="#ffd166" stroke-width="3.5" opacity="0.58"/><path d="M40,96 A60,46 0 0,1 160,96" fill="none" stroke="#ff8fa3" stroke-width="2.5" opacity="0.52"/>`;
+    if (r === 7) bgStory += `<ellipse cx="64" cy="120" rx="34" ry="14" fill="#ffffff" opacity="0.16"/><ellipse cx="136" cy="156" rx="36" ry="14" fill="#ffffff" opacity="0.14"/>`;
+  } else if (card.suit === "swords") {
+    bgStory = `
+      <ellipse cx="56" cy="72" rx="36" ry="11" fill="#dbeeff" opacity="0.18"/>
+      <ellipse cx="144" cy="90" rx="40" ry="12" fill="#dbeeff" opacity="0.15"/>
+      <path d="M126,64 Q132,59 138,64 Q144,59 150,64" fill="none" stroke="#dbeeff" stroke-width="1.3" opacity="0.55"/>
+      <path d="M18,228 L66,204 L112,226 L154,198 L182,222 L182,262 L18,262 Z" fill="rgba(10,14,28,0.46)"/>`;
+    if (r === 10) bgStory += `<circle cx="100" cy="222" r="32" fill="#f7dc6f" opacity="0.32"/>`;
+    if (r === 9) bgStory += `<circle cx="44" cy="64" r="2" fill="#fff3b0" opacity="0.7"/><circle cx="158" cy="58" r="2.2" fill="#fff3b0" opacity="0.75"/>`;
+  } else {
+    bgStory = `
+      <path d="M18,218 Q62,192 108,214 Q148,196 182,216 L182,262 L18,262 Z" fill="rgba(10,32,20,0.46)"/>
+      <path d="M28,256 Q36,214 26,182 M172,256 Q164,214 174,182" fill="none" stroke="#f9e39b" stroke-width="1.6" opacity="0.52"/>
+      <circle cx="32" cy="212" r="3" fill="#f9e39b" opacity="0.6"/><circle cx="168" cy="212" r="3" fill="#f9e39b" opacity="0.6"/>`;
+    if (r === 1 || r === 9) bgStory += `<path d="M40,224 Q40,78 100,62 Q160,78 160,224" fill="none" stroke="#82e0aa" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>`;
+  }
+
+  let art = bgStory;
   if (r === 1) {
-    // Ace: glowing elemental halo + giant central emblem
     art += `<circle cx="100" cy="148" r="56" fill="rgba(255,240,190,0.14)" stroke="${c3}" stroke-width="1.8" stroke-dasharray="4 4"/>
             <circle cx="100" cy="148" r="40" fill="rgba(255,240,190,0.18)"/>
             ${suitPipSVG(card.suit, 100, 148, 2.35)}`;
   } else if (r <= 10) {
-    // Pip layout grids for 2..10
     const layouts = {
       2: [[100,108],[100,190]],
       3: [[100,92],[66,184],[134,184]],
@@ -3226,7 +3654,6 @@ function getMinorScene(card) {
     const scale = r <= 4 ? 1.15 : r <= 6 ? 1.0 : 0.84;
     pts.forEach(([x, y]) => { art += suitPipSVG(card.suit, x, y, scale); });
   } else {
-    // Court cards (Page 11, Knight 12, Queen 13, King 14): Crown + Heraldic Shield
     const crown = r === 11
       ? `<path d="M78,96 Q100,72 122,96 Z" fill="${c3}"/>`
       : r === 12
@@ -3247,7 +3674,6 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
   const scene = card.arcana === "major" ? getMajorScene(card.id, uid) : getMinorScene(card);
   const st = styleKey || "stained";
 
-  // Style-specific framing & palette treatment
   let baseFill = "#0d1122";
   let borderCol = "#e4c171";
   let badgeFill = "#101528";
@@ -3256,10 +3682,83 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
   let subCol = "#aeb7d4";
   let bgStop1 = scene.c1, bgStop2 = scene.c2, glowCol = scene.c3;
   let artFilter = "";
-  let filterDef = "";
+  let extraDefs = "";
   let overlayTint = "";
+  let frameDecor = "";
+  let showLeadLines = true;
 
-  if (st === "goldnoir") {
+  if (st === "ink") {
+    baseFill = "#f4eee0";
+    borderCol = "#3a3f46";
+    badgeFill = "#f7f2e7";
+    plaqueFill = "rgba(247,242,231,0.92)";
+    titleCol = "#22262b";
+    subCol = "#6f747d";
+    bgStop1 = "#e9e2d2";
+    bgStop2 = "#c4c9cf";
+    glowCol = "#ffffff";
+    showLeadLines = false;
+    extraDefs = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.38 0.34 0.14 0 0.05  0.34 0.34 0.16 0 0.05  0.30 0.32 0.24 0 0.06  0 0 0 1 0"/></filter>
+                 <filter id="${uid}mist"><feGaussianBlur stdDeviation="8"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)" opacity="0.88"`;
+    overlayTint = `<ellipse cx="64" cy="236" rx="58" ry="18" fill="#f7f2e7" opacity="0.65" filter="url(#${uid}mist)"/>
+                   <ellipse cx="142" cy="70" rx="46" ry="14" fill="#f7f2e7" opacity="0.52" filter="url(#${uid}mist)"/>`;
+    frameDecor = `<rect x="160" y="232" width="16" height="22" rx="2" fill="#b83b2a" opacity="0.88"/>
+                  <text x="168" y="246" text-anchor="middle" fill="#f7f2e7" font-size="8" font-family="Noto Serif SC, serif">印</text>`;
+  } else if (st === "botanical") {
+    baseFill = "#182b22";
+    borderCol = "#cbb986";
+    badgeFill = "#1e352a";
+    plaqueFill = "rgba(20,38,30,0.92)";
+    titleCol = "#f5e6c4";
+    subCol = "#a9c5b4";
+    showLeadLines = false;
+    extraDefs = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.86 0.18 0.06 0 0.02  0.10 0.88 0.10 0 0.04  0.08 0.16 0.72 0 0.02  0 0 0 1 0"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    overlayTint = `<rect x="18" y="20" width="164" height="244" fill="#2c5942" opacity="0.16"/>`;
+    frameDecor = `
+      <g fill="#8ab890" opacity="0.85">
+        <ellipse cx="26" cy="46" rx="8" ry="3.5" transform="rotate(-35 26 46)"/>
+        <ellipse cx="174" cy="46" rx="8" ry="3.5" transform="rotate(35 174 46)"/>
+        <ellipse cx="24" cy="252" rx="8" ry="3.5" transform="rotate(30 24 252)"/>
+        <ellipse cx="176" cy="252" rx="8" ry="3.5" transform="rotate(-30 176 252)"/>
+      </g>
+      <circle cx="24" cy="24" r="4" fill="#f2b8c6"/><circle cx="176" cy="24" r="4" fill="#f2b8c6"/>`;
+  } else if (st === "woodcut") {
+    baseFill = "#efe2c6";
+    borderCol = "#2b1d12";
+    badgeFill = "#f5ebd4";
+    plaqueFill = "#f5ebd4";
+    titleCol = "#2b1d12";
+    subCol = "#6b4f35";
+    bgStop1 = "#e6d5b2";
+    bgStop2 = "#cfb688";
+    glowCol = "#fff5dc";
+    showLeadLines = false;
+    extraDefs = `<pattern id="${uid}ht" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                   <line x1="0" y1="0" x2="0" y2="6" stroke="#2b1d12" stroke-width="0.65" opacity="0.22"/>
+                 </pattern>
+                 <filter id="${uid}flt"><feColorMatrix type="matrix" values="0.72 0.26 0.08 0 -0.04  0.22 0.58 0.10 0 -0.05  0.12 0.14 0.36 0 -0.05  0 0 0 1 0"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    overlayTint = `<rect x="18" y="20" width="164" height="244" fill="url(#${uid}ht)"/>`;
+    frameDecor = `<path d="M18,266 L182,266" stroke="#2b1d12" stroke-width="2"/>`;
+  } else if (st === "watercolor") {
+    baseFill = "#f5edf8";
+    borderCol = "#c79e63";
+    badgeFill = "rgba(255,252,248,0.92)";
+    plaqueFill = "rgba(255,252,248,0.88)";
+    titleCol = "#473558";
+    subCol = "#836f99";
+    bgStop1 = "#f4dce8";
+    bgStop2 = "#cde2f7";
+    glowCol = "#fff7e0";
+    showLeadLines = false;
+    extraDefs = `<filter id="${uid}wb"><feGaussianBlur stdDeviation="12"/></filter>
+                 <filter id="${uid}flt"><feColorMatrix type="matrix" values="0.92 0.14 0.08 0 0.10  0.10 0.88 0.12 0 0.08  0.12 0.14 0.94 0 0.12  0 0 0 0.92 0"/></filter>`;
+    artFilter = `filter="url(#${uid}flt)"`;
+    overlayTint = `<circle cx="48" cy="64" r="34" fill="#f7b2c8" opacity="0.32" filter="url(#${uid}wb)"/>
+                   <circle cx="152" cy="212" r="40" fill="#a8d4f8" opacity="0.34" filter="url(#${uid}wb)"/>`;
+  } else if (st === "goldnoir") {
     baseFill = "#090a0e";
     borderCol = "#e5c273";
     badgeFill = "#121319";
@@ -3269,7 +3768,7 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
     bgStop1 = "#14151c";
     bgStop2 = "#23201b";
     glowCol = "#f5d47a";
-    filterDef = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.62 0.45 0.12 0 0.04  0.48 0.38 0.10 0 0.02  0.14 0.12 0.08 0 0  0 0 0 1 0"/></filter>`;
+    extraDefs = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.62 0.45 0.12 0 0.04  0.48 0.38 0.10 0 0.02  0.14 0.12 0.08 0 0  0 0 0 1 0"/></filter>`;
     artFilter = `filter="url(#${uid}flt)"`;
     overlayTint = `<circle cx="44" cy="64" r="1.4" fill="#ffe6a3" opacity="0.7"/><circle cx="156" cy="72" r="1.6" fill="#ffe6a3" opacity="0.65"/><circle cx="144" cy="236" r="1.3" fill="#ffe6a3" opacity="0.6"/>`;
   } else if (st === "vintage") {
@@ -3279,10 +3778,14 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
     plaqueFill = "rgba(246,237,216,0.95)";
     titleCol = "#3d2610";
     subCol = "#705334";
-    filterDef = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.82 0.24 0.10 0 0.05  0.16 0.72 0.12 0 0.03  0.08 0.14 0.56 0 0.01  0 0 0 1 0"/></filter>`;
+    extraDefs = `<filter id="${uid}flt"><feColorMatrix type="matrix" values="0.82 0.24 0.10 0 0.05  0.16 0.72 0.12 0 0.03  0.08 0.14 0.56 0 0.01  0 0 0 1 0"/></filter>`;
     artFilter = `filter="url(#${uid}flt)"`;
     overlayTint = `<rect x="18" y="20" width="164" height="244" fill="#d9be8b" opacity="0.16"/>`;
   }
+
+  const archPath = st === "watercolor"
+    ? "M16,32 Q16,18 32,18 L168,18 Q184,18 184,32 L184,262 L16,262 Z"
+    : "M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z";
 
   return `
   <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -3297,41 +3800,30 @@ function renderCardFrontSVG(card, styleKey = prefs.frontStyle) {
         <stop offset="100%" stop-color="${bgStop1}" stop-opacity="0"/>
       </radialGradient>
       <clipPath id="${uid}clip">
-        <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z"/>
+        <path d="${archPath}"/>
       </clipPath>
-      ${filterDef}
+      ${extraDefs}
     </defs>
 
-    <!-- Card Base -->
     <rect width="200" height="336" rx="14" fill="${baseFill}"/>
-    <rect x="6" y="6" width="188" height="324" rx="11" fill="none" stroke="${borderCol}" stroke-width="1.8"/>
-    <rect x="11" y="11" width="178" height="314" rx="8" fill="none" stroke="${borderCol}" stroke-width="0.7" opacity="0.55"/>
+    <rect x="6" y="6" width="188" height="324" rx="11" fill="none" stroke="${borderCol}" stroke-width="${st === "woodcut" ? "2.2" : st === "watercolor" ? "0.9" : "1.8"}" opacity="${st === "watercolor" ? "0.55" : "1"}"/>
+    ${st !== "watercolor" ? `<rect x="11" y="11" width="178" height="314" rx="8" fill="none" stroke="${borderCol}" stroke-width="0.7" opacity="0.5"/>` : ""}
 
-    <!-- Corner Filigree Dots -->
-    <circle cx="22" cy="22" r="2.2" fill="${borderCol}" opacity="0.78"/>
-    <circle cx="178" cy="22" r="2.2" fill="${borderCol}" opacity="0.78"/>
-    <circle cx="22" cy="314" r="2.2" fill="${borderCol}" opacity="0.78"/>
-    <circle cx="178" cy="314" r="2.2" fill="${borderCol}" opacity="0.78"/>
-
-    <!-- Arch Artwork Window -->
     <g clip-path="url(#${uid}clip)">
-      <rect x="18" y="20" width="164" height="244" fill="url(#${uid}bg)"/>
-      <rect x="18" y="20" width="164" height="244" fill="url(#${uid}glow)"/>
-      <line x1="100" y1="20" x2="100" y2="262" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-      <circle cx="100" cy="148" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+      <rect x="16" y="18" width="168" height="246" fill="url(#${uid}bg)"/>
+      <rect x="16" y="18" width="168" height="246" fill="url(#${uid}glow)"/>
+      ${showLeadLines ? `<line x1="100" y1="20" x2="100" y2="262" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/><circle cx="100" cy="148" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>` : ""}
       <g ${artFilter}>${scene.art}</g>
       ${overlayTint}
     </g>
 
-    <!-- Arch Frame -->
-    <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z" fill="none" stroke="${borderCol}" stroke-width="1.6"/>
+    <path d="${archPath}" fill="none" stroke="${borderCol}" stroke-width="${st === "watercolor" ? "0.8" : "1.5"}" opacity="${st === "watercolor" ? "0.45" : "0.92"}"/>
+    ${frameDecor}
 
-    <!-- Top Numeral Badge -->
-    <rect x="76" y="14" width="48" height="22" rx="11" fill="${badgeFill}" stroke="${borderCol}" stroke-width="1.3"/>
+    <rect x="76" y="14" width="48" height="22" rx="11" fill="${badgeFill}" stroke="${borderCol}" stroke-width="1.2"/>
     <text x="100" y="29" text-anchor="middle" fill="${titleCol}" font-size="11.5" font-family="Georgia, serif" font-weight="bold">${card.numeral}</text>
 
-    <!-- Bottom Name Plaque -->
-    <rect x="18" y="268" width="164" height="48" rx="7" fill="${plaqueFill}" stroke="${borderCol}" stroke-width="1.1"/>
+    <rect x="18" y="268" width="164" height="48" rx="7" fill="${plaqueFill}" stroke="${borderCol}" stroke-width="${st === "watercolor" ? "0.8" : "1.1"}"/>
     <text x="100" y="290" text-anchor="middle" fill="${titleCol}" font-size="15" font-family="Noto Serif SC, Songti SC, serif" font-weight="bold" letter-spacing="1.5">${card.name}</text>
     <text x="100" y="307" text-anchor="middle" fill="${subCol}" font-size="9.5" font-family="Georgia, serif" letter-spacing="0.6">${card.en}</text>
   </svg>`;
@@ -3352,14 +3844,28 @@ function showToast(msg) {
 
 function switchView(name) {
   state.view = name;
-  ["viewSetup", "viewShuffle", "viewDraw", "viewReading", "viewTable"].forEach(id => $(id).classList.remove("active"));
+  ["viewSetup", "viewShuffle", "viewDraw", "viewReading", "viewTable", "viewEncyc"].forEach(id => $(id).classList.remove("active"));
   $("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
   window.scrollTo(0, 0);
   renderBottomBar();
 }
 
+function getAllSpreads() {
+  const tpls = getCustomTemplates().map(t => ({
+    id: t.id,
+    name: "★ " + t.name,
+    rawName: t.name,
+    count: t.slots.length,
+    desc: t.slots.slice(0, 4).join(" · ") + (t.slots.length > 4 ? "…" : ""),
+    slots: t.slots,
+    isTemplate: true
+  }));
+  return [...SPREADS, ...tpls];
+}
+
 function getActiveSpread() {
-  const base = SPREADS.find(s => s.id === state.spreadId) || SPREADS[0];
+  const all = getAllSpreads();
+  const base = all.find(s => s.id === state.spreadId) || SPREADS[0];
   if (base.id === "custom") {
     return {
       ...base,
@@ -3371,10 +3877,12 @@ function getActiveSpread() {
 }
 
 function initSetupUI() {
-  // Spread cards
+  // Spread cards (Built-in + User Saved Custom Templates)
   const grid = $("spreadGrid");
-  grid.innerHTML = SPREADS.map(s => `
-    <div class="spread-card ${s.id === state.spreadId ? "selected" : ""}" data-id="${s.id}">
+  const allSpreads = getAllSpreads();
+  grid.innerHTML = allSpreads.map(s => `
+    <div class="spread-card ${s.isTemplate ? "is-tpl" : ""} ${s.id === state.spreadId ? "selected" : ""}" data-id="${s.id}">
+      ${s.isTemplate ? `<button class="tpl-del-btn" data-del-tpl="${s.id}" title="删除模板">×</button>` : ""}
       <div class="spread-top">
         <span class="spread-name">${s.name}</span>
         <span class="spread-count">${s.id === "custom" ? state.customCount : s.count}张</span>
@@ -3383,187 +3891,24 @@ function initSetupUI() {
     </div>
   `).join("");
 
+  grid.querySelectorAll(".tpl-del-btn").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      Haptics.tap();
+      const tid = btn.dataset.delTpl;
+      saveCustomTemplates(getCustomTemplates().filter(t => t.id !== tid));
+      if (state.spreadId === tid) state.spreadId = "time";
+      initSetupUI();
+      showToast("已删除自定义牌阵模板");
+    };
+  });
+
   grid.querySelectorAll(".spread-card").forEach(el => {
     el.onclick = () => {
       Haptics.tap();
       Sound.tap();
       state.spreadId = el.dataset.id;
-      
-// ==================== v3.0 EVENT BINDINGS ====================
-$("modeSwitchBar").querySelectorAll(".mode-tab-btn").forEach(btn => {
-  btn.onclick = () => {
-    Haptics.tap();
-    Sound.tap();
-    state.setupMode = btn.dataset.mode;
-    initSetupUI();
-  };
-});
-
-// Cloth Photo Upload & Clear
-$("btnUploadClothSetup").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
-$("btnUploadClothModal").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
-$("btnClearClothSetup").onclick = clearCustomClothPhoto;
-$("btnClearClothModal").onclick = clearCustomClothPhoto;
-$("clothFileInput").onchange = e => {
-  if (e.target.files && e.target.files[0]) handleClothPhotoUpload(e.target.files[0]);
-  e.target.value = "";
-};
-
-// Clarifier Modal
-$("btnOpenClarifier").onclick = openClarifierModal;
-$("clarifierCloseBtn").onclick = () => $("clarifierModalBackdrop").classList.remove("open");
-$("clarifierModalBackdrop").onclick = e => { if (e.target === $("clarifierModalBackdrop")) $("clarifierModalBackdrop").classList.remove("open"); };
-$("clarifierCountSeg").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => {
-    Haptics.tap(); Sound.tap();
-    state.clarifierDrawCount = +b.dataset.val;
-    syncSegmented("clarifierCountSeg", b.dataset.val);
-  };
-});
-$("btnConfirmClarifier").onclick = confirmDrawClarifiers;
-
-// Shadow Card Modal
-$("btnReadingShadow").onclick = openShadowCardModal;
-$("btnTableShadow").onclick = openShadowCardModal;
-$("shadowCloseBtn").onclick = () => $("shadowModalBackdrop").classList.remove("open");
-$("shadowModalBackdrop").onclick = e => { if (e.target === $("shadowModalBackdrop")) $("shadowModalBackdrop").classList.remove("open"); };
-
-// Diary Note Auto-Save & Manual Save
-$("readingNoteInput").onblur = () => saveActiveNote("reading");
-$("btnSaveReadingNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("reading"); showToast("占卜笔记已保存"); };
-$("tableNoteInput").onblur = () => { if (state.tableCards.length) saveActiveNote("table"); };
-$("btnSaveTableNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("table"); showToast("占卜桌布局与笔记已保存"); };
-
-// Free Tarot Table Controls
-$("btnTableCloth").onclick = () => { Haptics.tap(); Sound.tap(); renderClothUI(); $("clothModalBackdrop").classList.add("open"); };
-$("clothModalCloseBtn").onclick = () => $("clothModalBackdrop").classList.remove("open");
-$("clothModalBackdrop").onclick = e => { if (e.target === $("clothModalBackdrop")) $("clothModalBackdrop").classList.remove("open"); };
-$("btnTableTidy").onclick = tidyTableCards;
-$("btnTableBgm").onclick = () => { Haptics.tap(); Sound.tap(); renderBgmUI(); $("bgmModalBackdrop").classList.add("open"); };
-$("btnTableDrawOne").onclick = drawOneToTable;
-$("btnTableFlipAll").onclick = flipAllTableCards;
-$("btnTableHeight").onclick = () => {
-  Haptics.tap(); Sound.tap();
-  state.tableTall = !state.tableTall;
-  $("tableSurface").classList.toggle("tall", state.tableTall);
-  $("btnTableHeight").textContent = state.tableTall ? "↕ 缩回" : "↕ 加高";
-};
-$("btnTableSave").onclick = () => { Haptics.tap(); Sound.tap(); state.currentNote = $("tableNoteInput").value.trim(); persistCurrentReading(true); };
-$("btnTableReset").onclick = () => {
-  if (state.tableCards.length && !confirm("确定清空桌面并重新洗牌吗？")) return;
-  Haptics.shuffle();
-  Sound.shuffle();
-  prepareFreshDeck();
-  state.tableCards = [];
-  state.tableSelectedUid = null;
-  state.currentHistoryId = null;
-  state.currentNote = "";
-  state.savedCurrentReading = false;
-  $("tableNoteInput").value = "";
-  $("tableNoteStatus").textContent = "";
-  renderTableView();
-  showToast("已重新洗牌并清空占卜桌");
-};
-$("tableQuestionBar").onclick = () => {
-  const next = prompt("输入本次占卜问题（留空则清除）：", state.question || "");
-  if (next !== null) {
-    state.question = next.trim();
-    renderTableView();
-    if (state.savedCurrentReading) persistCurrentReading(false);
-  }
-};
-
-// Selected Card Toolbar on Table
-$("btnTsbRotate").onclick = () => {
-  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
-  if (!tc) return;
-  Haptics.tap(); Sound.tap();
-  tc.rotated = !tc.rotated;
-  renderTableView();
-  if (state.savedCurrentReading) persistCurrentReading(false);
-};
-$("btnTsbLabel").onclick = () => {
-  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
-  if (!tc) return;
-  const val = prompt("为这张牌设置标签（例如：对方想法、阻碍、补牌）：", tc.slotLabel || "");
-  if (val !== null && val.trim()) {
-    tc.slotLabel = val.trim().slice(0, 18);
-    renderTableView();
-    if (state.savedCurrentReading) persistCurrentReading(false);
-  }
-};
-$("btnTsbDetail").onclick = () => {
-  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
-  if (idx < 0) return;
-  const tc = state.tableCards[idx];
-  if (!tc.flipped) {
-    tc.flipped = true;
-    if (tc.reversed) Haptics.flipRev(); else Haptics.flipUp();
-    Sound.flip(tc.reversed);
-    renderTableView();
-    if (state.savedCurrentReading) persistCurrentReading(false);
-  } else {
-    Haptics.tap(); Sound.tap();
-    openDetailModal(idx);
-  }
-};
-$("btnTsbReturn").onclick = () => {
-  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
-  if (idx < 0) return;
-  Haptics.tap(); Sound.tap();
-  const [removed] = state.tableCards.splice(idx, 1);
-  if (removed && state.remainingDeck) state.remainingDeck.push(removed.card);
-  state.tableSelectedUid = null;
-  renderTableView();
-  if (state.savedCurrentReading) persistCurrentReading(false);
-  showToast("已将卡牌收回牌堆");
-};
-
-// Backup & Restore Modal Bindings
-$("btnOpenExport").onclick = () => openBackupModal("export");
-$("btnOpenImport").onclick = () => openBackupModal("import");
-$("backupCloseBtn").onclick = () => $("backupModalBackdrop").classList.remove("open");
-$("backupModalBackdrop").onclick = e => { if (e.target === $("backupModalBackdrop")) $("backupModalBackdrop").classList.remove("open"); };
-$("btnCopyBackupCode").onclick = () => {
-  Haptics.tap(); Sound.tap();
-  const txt = $("backupExportCode").value;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast("已复制备份码，可发给另一台手机导入")).catch(() => {
-      $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
-    });
-  } else {
-    $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
-  }
-};
-$("btnDownloadBackupFile").onclick = () => {
-  Haptics.tap(); Sound.tap();
-  const txt = $("backupExportCode").value;
-  const blob = new Blob([txt], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `starlight-tarot-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast("已触发备份文件下载");
-};
-$("btnPickBackupFile").onclick = () => { Haptics.tap(); $("backupFileInput").click(); };
-$("backupFileInput").onchange = e => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) return;
-  const rd = new FileReader();
-  rd.onload = () => { $("backupImportCode").value = rd.result || ""; showToast("已读取文件，点击「合并导入记录」确认"); };
-  rd.readAsText(f);
-  e.target.value = "";
-};
-$("btnRunImport").onclick = () => {
-  Haptics.tap(); Sound.tap();
-  importBackupJSON($("backupImportCode").value);
-};
-
-initSetupUI();
+      initSetupUI();
     };
   });
 
@@ -5105,9 +5450,10 @@ function openBackupModal(mode = "export") {
   if (isExport) {
     const payload = {
       app: "StarlightTarot",
-      version: "3.0",
+      version: "3.1",
       exportedAt: new Date().toISOString(),
-      history: getHistory()
+      history: getHistory(),
+      templates: getCustomTemplates()
     };
     $("backupExportCode").value = JSON.stringify(payload);
   } else {
@@ -5136,12 +5482,593 @@ function importBackupJSON(rawText) {
     });
     existing.sort((a, b) => (b.id || 0) - (a.id || 0));
     saveHistory(existing);
+    let tplAdded = 0;
+    if (parsed && Array.isArray(parsed.templates)) {
+      const curTpls = getCustomTemplates();
+      const curIds = new Set(curTpls.map(t => t.id));
+      parsed.templates.forEach(t => {
+        if (t && t.id && t.name && Array.isArray(t.slots) && !curIds.has(t.id)) {
+          curTpls.push(t);
+          curIds.add(t.id);
+          tplAdded++;
+        }
+      });
+      saveCustomTemplates(curTpls);
+      if (state.view === "setup") initSetupUI();
+    }
     $("backupModalBackdrop").classList.remove("open");
     openHistoryDrawer();
-    showToast(`导入成功：新增 ${added} 条，跳过 ${skipped} 条重复`);
+    showToast(`导入成功：新增 ${added} 条记录${tplAdded ? `、${tplAdded} 个模板` : ""}`);
   } catch (e) {
     showToast("备份格式无效，请检查是否复制完整");
   }
+}
+
+
+// =========================================================
+// 8B. CUSTOM SPREAD TEMPLATE SAVER
+// =========================================================
+function saveCurrentCustomTemplate() {
+  const nameInp = $("tplNameInput");
+  const name = (nameInp.value || "").trim();
+  if (!name) {
+    showToast("请先输入模板名称");
+    nameInp.focus();
+    return;
+  }
+  const slots = state.customLabels.slice(0, state.customCount).map((l, i) => l.trim() || `牌位 ${i + 1}`);
+  const tpls = getCustomTemplates();
+  const id = "tpl_" + Date.now();
+  tpls.unshift({ id, name, slots });
+  saveCustomTemplates(tpls);
+  nameInp.value = "";
+  state.spreadId = id;
+  Haptics.pick();
+  Sound.pick();
+  initSetupUI();
+  showToast(`已保存牌阵模板「${name}」`);
+}
+
+// =========================================================
+// 8C. 78-CARD TAROT ENCYCLOPEDIA
+// =========================================================
+function openEncyclopedia() {
+  Haptics.tap();
+  Sound.tap();
+  if (state.view !== "encyc") state.prevViewBeforeEncyc = state.view;
+  renderEncycStyleRow();
+  renderEncycGrid();
+  switchView("encyc");
+}
+
+function renderEncycStyleRow() {
+  const row = $("encycStyleRow");
+  if (!row) return;
+  row.innerHTML = Object.entries(FRONT_STYLES).map(([k, v]) => `
+    <button class="theme-chip ${prefs.frontStyle === k ? "active" : ""}" data-style="${k}">
+      <span class="swatch" style="background:${v.swatch}"></span>
+      <span>${v.name}</span>
+    </button>
+  `).join("");
+  row.querySelectorAll(".theme-chip").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      prefs.frontStyle = btn.dataset.style;
+      savePrefs();
+      renderEncycStyleRow();
+      renderEncycGrid();
+      showToast(`图鉴已切换风格：${FRONT_STYLES[prefs.frontStyle].name}`);
+    };
+  });
+}
+
+function renderEncycGrid() {
+  const q = (state.encycQuery || "").trim().toLowerCase();
+  const cat = state.encycCat || "all";
+  const filtered = CARDS.filter(c => {
+    if (cat === "major" && c.arcana !== "major") return false;
+    if (cat !== "all" && cat !== "major" && c.suit !== cat) return false;
+    if (!q) return true;
+    return (
+      c.name.toLowerCase().includes(q) ||
+      c.en.toLowerCase().includes(q) ||
+      c.keywords.toLowerCase().includes(q) ||
+      c.element.includes(q) ||
+      c.upright.toLowerCase().includes(q) ||
+      c.reversed.toLowerCase().includes(q)
+    );
+  });
+  state.encycFiltered = filtered;
+  $("encycCountLabel").textContent = `共 ${filtered.length} 张`;
+
+  const grid = $("encycGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px 12px;color:var(--text-sub);font-size:13px;">没有找到匹配的塔罗牌，试试换个关键词</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map((card, i) => `
+    <div class="encyc-card-item" data-eidx="${i}">
+      <div class="encyc-thumb">${renderCardFrontSVG(card, prefs.frontStyle)}</div>
+      <div class="encyc-name">${card.name}</div>
+      <div class="encyc-sub">${card.numeral} · ${card.element}元素</div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".encyc-card-item").forEach(el => {
+    el.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      openEncycDetail(+el.dataset.eidx);
+    };
+  });
+}
+
+function openEncycDetail(idx) {
+  state.encycModalIdx = idx;
+  renderEncycDetail();
+  $("encycModalBackdrop").classList.add("open");
+}
+
+function renderEncycDetail() {
+  const list = state.encycFiltered;
+  const card = list[state.encycModalIdx];
+  if (!card) return;
+  const arcLabel = card.arcana === "major" ? "大阿卡纳" : "小阿卡纳";
+  $("encycModalCat").textContent = `${arcLabel} · ${card.numeral} (${state.encycModalIdx + 1}/${list.length})`;
+  $("encycModalArt").innerHTML = renderCardFrontSVG(card, prefs.frontStyle);
+  $("encycModalTitle").textContent = card.name;
+  $("encycModalEn").textContent = card.en;
+  $("encycModalBadges").innerHTML = `
+    <span class="elem-badge">${card.element}元素</span>
+    <span class="orient-badge up">${arcLabel}</span>
+  `;
+  $("encycModalKw").textContent = card.keywords;
+  $("encycModalUp").textContent = card.upright;
+  $("encycModalRev").textContent = card.reversed;
+  $("encycModalAdv").textContent = card.advice;
+  const onlyOne = list.length <= 1;
+  $("encycModalPrev").style.visibility = onlyOne ? "hidden" : "visible";
+  $("encycModalNext").style.visibility = onlyOne ? "hidden" : "visible";
+}
+
+function stepEncycModal(delta) {
+  const len = state.encycFiltered.length;
+  if (len <= 1) return;
+  Haptics.tap();
+  Sound.tap();
+  state.encycModalIdx = (state.encycModalIdx + delta + len) % len;
+  renderEncycDetail();
+}
+
+// =========================================================
+// 8D. HD SPREAD / TABLE POSTER GENERATOR (100% OFFLINE CANVAS)
+// =========================================================
+function svgToImage(svgStr, w = 400, h = 672) {
+  return new Promise((resolve, reject) => {
+    const fixedSvg = svgStr.replace('width="100%" height="100%"', `width="${w}" height="${h}"`);
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(fixedSvg);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = err => reject(err);
+    img.src = url;
+  });
+}
+
+function loadImgUrl(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function wrapCanvasText(ctx, text, maxWidth) {
+  const lines = [];
+  let line = "";
+  for (const ch of text) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = ch;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function generatePoster(mode = "reading") {
+  Haptics.tap();
+  Sound.tap();
+  const isTable = mode === "table";
+  const mainCards = isTable ? state.tableCards : state.drawn;
+  const clarCards = isTable ? [] : state.clarifiers;
+  if (!mainCards.length) {
+    showToast("请先抽取至少一张牌再生成海报");
+    return;
+  }
+
+  $("posterImgWrap").innerHTML = `<div style="padding:52px 16px;color:var(--gold-bright);font-size:13px;">✦ 正在绘制高清星穹海报，请稍候…</div>`;
+  $("posterModalBackdrop").classList.add("open");
+
+  try {
+    const W = 1080;
+    const PAD = 64;
+    const sp = getActiveSpread();
+    const titleName = isTable ? "自由占卜桌" : sp.name;
+    const dateStr = new Date().toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+    const allNeeded = [...mainCards, ...clarCards];
+    const cardImgs = await Promise.all(allNeeded.map(item => {
+      const svg = item.flipped ? renderCardFrontSVG(item.card, prefs.frontStyle) : renderCardBackSVG(prefs.theme);
+      return svgToImage(svg, 400, 672);
+    }));
+    const shadowImg = (state.shadowCard && state.shadowCard.revealed)
+      ? await svgToImage(renderCardFrontSVG(state.shadowCard.card, prefs.frontStyle), 300, 504)
+      : null;
+
+    const mCanvas = document.createElement("canvas");
+    const mCtx = mCanvas.getContext("2d");
+    mCtx.font = '30px -apple-system, "PingFang SC", "Noto Sans SC", sans-serif';
+    const qLines = state.question ? wrapCanvasText(mCtx, "问：" + state.question, W - PAD * 2 - 48) : [];
+
+    const headerH = 220 + (qLines.length ? qLines.length * 42 + 44 : 0);
+
+    let bodyH = 0;
+    let tableScale = 1, tableBoxH = 0, surfW = 360, surfH = 470;
+    let mainCols = 3, cardW = 260, cardH = 436, slotBlockH = 548;
+
+    if (isTable) {
+      const surf = $("tableSurface");
+      surfW = Math.max(300, surf ? surf.clientWidth : 360);
+      surfH = Math.max(440, surf ? surf.clientHeight : 470);
+      const boxW = W - PAD * 2;
+      tableScale = boxW / surfW;
+      tableBoxH = Math.round(surfH * tableScale);
+      const summaryRows = Math.ceil(mainCards.length / 2);
+      bodyH = tableBoxH + 56 + summaryRows * 48 + 30;
+    } else {
+      const n = mainCards.length;
+      if (n === 1) { mainCols = 1; cardW = 380; cardH = 638; slotBlockH = 755; }
+      else if (n === 2) { mainCols = 2; cardW = 320; cardH = 538; slotBlockH = 655; }
+      else if (n <= 6) { mainCols = 3; cardW = 266; cardH = 447; slotBlockH = 562; }
+      else { mainCols = 3; cardW = 256; cardH = 430; slotBlockH = 545; }
+      const mainRows = Math.ceil(n / mainCols);
+      bodyH = mainRows * slotBlockH + 24;
+      if (clarCards.length) {
+        const clarRows = Math.ceil(clarCards.length / 3);
+        bodyH += 82 + clarRows * 500;
+      }
+    }
+
+    const shadowH = shadowImg ? 230 : 0;
+    const footerH = 195;
+    const H = Math.min(4800, headerH + bodyH + shadowH + footerH);
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#060914");
+    bgGrad.addColorStop(0.45, "#0d142c");
+    bgGrad.addColorStop(1, "#060812");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow1 = ctx.createRadialGradient(W * 0.22, 220, 10, W * 0.22, 220, 460);
+    glow1.addColorStop(0, "rgba(88, 66, 165, 0.24)");
+    glow1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow1;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow2 = ctx.createRadialGradient(W * 0.80, H * 0.72, 10, W * 0.80, H * 0.72, 460);
+    glow2.addColorStop(0, "rgba(218, 178, 72, 0.14)");
+    glow2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow2;
+    ctx.fillRect(0, 0, W, H);
+
+    for (let i = 0; i < 90; i++) {
+      const sx = ((i * 197 + 53) % (W - 60)) + 30;
+      const sy = ((i * 349 + 97) % (H - 60)) + 30;
+      const sr = (i % 3 === 0) ? 2.2 : 1.2;
+      ctx.fillStyle = `rgba(255, 234, 178, ${0.22 + (i % 5) * 0.12})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawRoundedRectPath(ctx, 26, 26, W - 52, H - 52, 28);
+    ctx.strokeStyle = "rgba(228, 193, 113, 0.48)";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    drawRoundedRectPath(ctx, 38, 38, W - 76, H - 76, 22);
+    ctx.strokeStyle = "rgba(228, 193, 113, 0.20)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#ffe6a3";
+    ctx.font = 'bold 46px "Noto Serif SC", "Songti SC", Georgia, serif';
+    ctx.fillText(`✦  星穹塔罗 · ${titleName}  ✦`, W / 2, 118);
+
+    ctx.fillStyle = "#a8b0c8";
+    ctx.font = '24px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`${dateStr}  ·  ${FRONT_STYLES[prefs.frontStyle]?.name || "彩绘琉璃"}`, W / 2, 166);
+
+    ctx.strokeStyle = "rgba(228, 193, 113, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(PAD + 60, 194);
+    ctx.lineTo(W - PAD - 60, 194);
+    ctx.stroke();
+
+    let curY = 220;
+    if (qLines.length) {
+      const boxH = qLines.length * 42 + 30;
+      drawRoundedRectPath(ctx, PAD, curY, W - PAD * 2, boxH, 16);
+      ctx.fillStyle = "rgba(228, 193, 113, 0.10)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.32)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = "#f3efe4";
+      ctx.font = '30px -apple-system, "PingFang SC", sans-serif';
+      qLines.forEach((ln, i) => ctx.fillText(ln, W / 2, curY + 44 + i * 42));
+      curY += boxH + 30;
+    }
+
+    const drawCardGraphic = (img, cx, cy, cw, ch, reversed, rot90 = false) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (rot90) ctx.rotate(Math.PI / 2);
+      if (reversed) ctx.rotate(Math.PI);
+      ctx.shadowColor = "rgba(0,0,0,0.62)";
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 10;
+      drawRoundedRectPath(ctx, -cw / 2, -ch / 2, cw, ch, Math.round(cw * 0.068));
+      ctx.clip();
+      ctx.drawImage(img, -cw / 2, -ch / 2, cw, ch);
+      ctx.restore();
+    };
+
+    if (isTable) {
+      const bx = PAD, by = curY, bw = W - PAD * 2, bh = tableBoxH;
+      ctx.save();
+      drawRoundedRectPath(ctx, bx, by, bw, bh, 22);
+      ctx.clip();
+
+      const clothColors = {
+        velvet_navy: ["#1c2d62", "#090f24"],
+        velvet_crimson: ["#6b1931", "#22060e"],
+        baize_emerald: ["#1c5a48", "#071f18"],
+        walnut_wood: ["#54341e", "#1d1008"],
+        linen_ivory: ["#efe6d4", "#c9b898"],
+        dunhuang_silk: ["#21525c", "#421814"]
+      };
+      if (prefs.tableCloth === "custom_photo" && customClothDataUrl) {
+        try {
+          const pImg = await loadImgUrl(customClothDataUrl);
+          const sc = Math.max(bw / pImg.width, bh / pImg.height);
+          const dw = pImg.width * sc, dh = pImg.height * sc;
+          ctx.drawImage(pImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+          ctx.fillStyle = "rgba(6,9,20,0.30)";
+          ctx.fillRect(bx, by, bw, bh);
+        } catch (_) {
+          ctx.fillStyle = "#0e1738";
+          ctx.fillRect(bx, by, bw, bh);
+        }
+      } else {
+        const [cA, cB] = clothColors[prefs.tableCloth] || clothColors.velvet_navy;
+        const cg = ctx.createRadialGradient(bx + bw / 2, by + bh * 0.45, 20, bx + bw / 2, by + bh * 0.45, bw * 0.72);
+        cg.addColorStop(0, cA);
+        cg.addColorStop(1, cB);
+        ctx.fillStyle = cg;
+        ctx.fillRect(bx, by, bw, bh);
+      }
+
+      const ordered = mainCards.map((tc, i) => ({ tc, img: cardImgs[i] })).sort((a, b) => (a.tc.z || 0) - (b.tc.z || 0));
+      ordered.forEach(({ tc, img }) => {
+        const cw = 82 * tableScale;
+        const ch = 138 * tableScale;
+        const cx = bx + (tc.x + 41) * tableScale;
+        const cy = by + (tc.y + 22 + 69) * tableScale;
+        drawCardGraphic(img, cx, cy, cw, ch, tc.flipped && tc.reversed, !!tc.rotated);
+
+        ctx.fillStyle = "rgba(10, 14, 30, 0.86)";
+        const tagW = Math.min(cw + 38, Math.max(88, tc.slotLabel.length * 22 + 24));
+        drawRoundedRectPath(ctx, cx - tagW / 2, by + tc.y * tableScale - 4, tagW, 30, 15);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(228,193,113,0.45)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = "#ffe6a3";
+        ctx.font = 'bold 18px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText(tc.slotLabel, cx, by + tc.y * tableScale + 17);
+      });
+      ctx.restore();
+
+      drawRoundedRectPath(ctx, bx, by, bw, bh, 22);
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      curY += bh + 44;
+
+      ctx.textAlign = "left";
+      ctx.font = '25px -apple-system, "PingFang SC", sans-serif';
+      mainCards.forEach((tc, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const lx = PAD + 14 + col * ((W - PAD * 2) / 2);
+        const ly = curY + row * 48;
+        const label = tc.flipped
+          ? `${i + 1}. ${tc.slotLabel}：${tc.card.name}（${tc.reversed ? "逆" : "正"}）`
+          : `${i + 1}. ${tc.slotLabel}（未翻开）`;
+        ctx.fillStyle = tc.reversed ? "#f0a4b0" : "#f3efe4";
+        ctx.fillText(label, lx, ly);
+      });
+      curY += Math.ceil(mainCards.length / 2) * 48 + 20;
+    } else {
+      const drawGridGroup = (items, imgs, cols, cw, ch, rowH, startY) => {
+        let y = startY;
+        const totalRows = Math.ceil(items.length / cols);
+        for (let r = 0; r < totalRows; r++) {
+          const rowItems = items.slice(r * cols, (r + 1) * cols);
+          const gapX = 36;
+          const totalRowW = rowItems.length * cw + (rowItems.length - 1) * gapX;
+          const startX = (W - totalRowW) / 2;
+          rowItems.forEach((item, c) => {
+            const gIdx = r * cols + c;
+            const cx = startX + c * (cw + gapX) + cw / 2;
+            ctx.font = 'bold 22px -apple-system, "PingFang SC", sans-serif';
+            const tagTxt = item.slotLabel.length > 11 ? item.slotLabel.slice(0, 10) + "…" : item.slotLabel;
+            const tw = Math.min(cw + 16, ctx.measureText(tagTxt).width + 32);
+            drawRoundedRectPath(ctx, cx - tw / 2, y, tw, 36, 18);
+            ctx.fillStyle = "rgba(228, 193, 113, 0.14)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(228, 193, 113, 0.42)";
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#ffe6a3";
+            ctx.fillText(tagTxt, cx, y + 25);
+
+            const cardTop = y + 48;
+            drawCardGraphic(imgs[gIdx], cx, cardTop + ch / 2, cw, ch, item.flipped && item.reversed, false);
+
+            const capY = cardTop + ch + 34;
+            if (item.flipped) {
+              ctx.fillStyle = "#f5f0e6";
+              ctx.font = 'bold 26px "Noto Serif SC", "Songti SC", serif';
+              ctx.fillText(item.card.name, cx, capY);
+              ctx.fillStyle = item.reversed ? "#e88b98" : "#78dfb3";
+              ctx.font = '21px -apple-system, "PingFang SC", sans-serif';
+              ctx.fillText(`${item.reversed ? "逆位" : "正位"} · ${item.card.element}元素`, cx, capY + 30);
+            } else {
+              ctx.fillStyle = "#8a94b2";
+              ctx.font = '22px -apple-system, "PingFang SC", sans-serif';
+              ctx.fillText("（未翻开）", cx, capY);
+            }
+          });
+          y += rowH;
+        }
+        return y;
+      };
+
+      curY = drawGridGroup(mainCards, cardImgs.slice(0, mainCards.length), mainCols, cardW, cardH, slotBlockH, curY);
+
+      if (clarCards.length) {
+        curY += 10;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e4c171";
+        ctx.font = 'bold 30px "Noto Serif SC", serif';
+        ctx.fillText("✦  补牌 / 追问牌  ✦", W / 2, curY + 34);
+        curY += 64;
+        curY = drawGridGroup(clarCards, cardImgs.slice(mainCards.length), 3, 236, 396, 500, curY);
+      }
+    }
+
+    if (shadowImg && state.shadowCard) {
+      const sy = curY + 12;
+      drawRoundedRectPath(ctx, PAD, sy, W - PAD * 2, 192, 18);
+      ctx.fillStyle = "rgba(22, 30, 58, 0.85)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.36)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      drawCardGraphic(shadowImg, PAD + 74, sy + 96, 94, 158, state.shadowCard.reversed, false);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#e4c171";
+      ctx.font = 'bold 24px "Noto Serif SC", serif';
+      ctx.fillText("🎴 牌堆底牌 · 潜意识大背景", PAD + 146, sy + 64);
+      ctx.fillStyle = "#ffe6a3";
+      ctx.font = 'bold 32px "Noto Serif SC", serif';
+      ctx.fillText(`${state.shadowCard.card.name}（${state.shadowCard.reversed ? "逆位" : "正位"}）`, PAD + 146, sy + 114);
+      ctx.fillStyle = "#b8c2dc";
+      ctx.font = '22px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(state.shadowCard.card.keywords, PAD + 146, sy + 154);
+      curY = sy + 212;
+    }
+
+    const flippedAll = allNeeded.filter(c => c.flipped);
+    const ec = { "火": 0, "水": 0, "风": 0, "土": 0 };
+    let maj = 0, rev = 0;
+    flippedAll.forEach(c => {
+      if (ec[c.card.element] !== undefined) ec[c.card.element]++;
+      if (c.card.arcana === "major") maj++;
+      if (c.reversed) rev++;
+    });
+
+    ctx.textAlign = "center";
+    ctx.strokeStyle = "rgba(228, 193, 113, 0.25)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(PAD, H - 152);
+    ctx.lineTo(W - PAD, H - 152);
+    ctx.stroke();
+
+    if (flippedAll.length) {
+      ctx.fillStyle = "#d9c698";
+      ctx.font = '23px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(`能量分布：🔥火 ${ec["火"]}  ·  💧水 ${ec["水"]}  ·  🌬️风 ${ec["风"]}  ·  🌿土 ${ec["土"]}  ｜  大牌 ${maj} / 逆位 ${rev}`, W / 2, H - 106);
+    }
+    ctx.fillStyle = "rgba(228, 193, 113, 0.72)";
+    ctx.font = '22px Georgia, "Noto Serif SC", serif';
+    ctx.fillText("STARLIGHT TAROT  ·  星穹塔罗典藏版", W / 2, H - 62);
+
+    const pngUrl = canvas.toDataURL("image/png");
+    state.lastPosterDataUrl = pngUrl;
+    $("posterImgWrap").innerHTML = `<img src="${pngUrl}" alt="星穹塔罗海报" />`;
+    Sound.complete();
+  } catch (err) {
+    console.error(err);
+    $("posterImgWrap").innerHTML = `<div style="padding:36px 16px;color:var(--danger);font-size:13px;">海报生成失败，请重试</div>`;
+  }
+}
+
+function downloadPosterImage() {
+  if (!state.lastPosterDataUrl) return;
+  Haptics.tap();
+  Sound.tap();
+  const a = document.createElement("a");
+  a.href = state.lastPosterDataUrl;
+  a.download = `starlight-tarot-poster-${Date.now()}.png`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast("已触发保存（苹果端也可直接长按图片存相册）");
+}
+
+async function sharePosterImage() {
+  if (!state.lastPosterDataUrl) return;
+  Haptics.tap();
+  Sound.tap();
+  try {
+    const resp = await fetch(state.lastPosterDataUrl);
+    const blob = await resp.blob();
+    const file = new File([blob], "starlight-tarot-poster.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ title: "星穹塔罗 · 占卜海报", files: [file] });
+      return;
+    }
+  } catch (e) {}
+  downloadPosterImage();
 }
 
 // =========================================================
@@ -5250,6 +6177,224 @@ window.addEventListener("keydown", e => {
   }
   requestAnimationFrame(loop);
 })();
+
+// ==================== v3.0 EVENT BINDINGS ====================
+$("modeSwitchBar").querySelectorAll(".mode-tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    Haptics.tap();
+    Sound.tap();
+    state.setupMode = btn.dataset.mode;
+    initSetupUI();
+  };
+});
+
+// Cloth Photo Upload & Clear
+$("btnUploadClothSetup").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
+$("btnUploadClothModal").onclick = () => { Haptics.tap(); $("clothFileInput").click(); };
+$("btnClearClothSetup").onclick = clearCustomClothPhoto;
+$("btnClearClothModal").onclick = clearCustomClothPhoto;
+$("clothFileInput").onchange = e => {
+  if (e.target.files && e.target.files[0]) handleClothPhotoUpload(e.target.files[0]);
+  e.target.value = "";
+};
+
+// Clarifier Modal
+$("btnOpenClarifier").onclick = openClarifierModal;
+$("clarifierCloseBtn").onclick = () => $("clarifierModalBackdrop").classList.remove("open");
+$("clarifierModalBackdrop").onclick = e => { if (e.target === $("clarifierModalBackdrop")) $("clarifierModalBackdrop").classList.remove("open"); };
+$("clarifierCountSeg").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => {
+    Haptics.tap(); Sound.tap();
+    state.clarifierDrawCount = +b.dataset.val;
+    syncSegmented("clarifierCountSeg", b.dataset.val);
+  };
+});
+$("btnConfirmClarifier").onclick = confirmDrawClarifiers;
+
+// Shadow Card Modal
+$("btnReadingShadow").onclick = openShadowCardModal;
+$("btnTableShadow").onclick = openShadowCardModal;
+$("shadowCloseBtn").onclick = () => $("shadowModalBackdrop").classList.remove("open");
+$("shadowModalBackdrop").onclick = e => { if (e.target === $("shadowModalBackdrop")) $("shadowModalBackdrop").classList.remove("open"); };
+
+// Diary Note Auto-Save & Manual Save
+$("readingNoteInput").onblur = () => saveActiveNote("reading");
+$("btnSaveReadingNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("reading"); showToast("占卜笔记已保存"); };
+$("tableNoteInput").onblur = () => { if (state.tableCards.length) saveActiveNote("table"); };
+$("btnSaveTableNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("table"); showToast("占卜桌布局与笔记已保存"); };
+
+// Free Tarot Table Controls
+$("btnTableCloth").onclick = () => { Haptics.tap(); Sound.tap(); renderClothUI(); $("clothModalBackdrop").classList.add("open"); };
+$("clothModalCloseBtn").onclick = () => $("clothModalBackdrop").classList.remove("open");
+$("clothModalBackdrop").onclick = e => { if (e.target === $("clothModalBackdrop")) $("clothModalBackdrop").classList.remove("open"); };
+$("btnTableTidy").onclick = tidyTableCards;
+$("btnTableBgm").onclick = () => { Haptics.tap(); Sound.tap(); renderBgmUI(); $("bgmModalBackdrop").classList.add("open"); };
+$("btnTableDrawOne").onclick = drawOneToTable;
+$("btnTableFlipAll").onclick = flipAllTableCards;
+$("btnTableHeight").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  state.tableTall = !state.tableTall;
+  $("tableSurface").classList.toggle("tall", state.tableTall);
+  $("btnTableHeight").textContent = state.tableTall ? "↕ 缩回" : "↕ 加高";
+};
+$("btnTableSave").onclick = () => { Haptics.tap(); Sound.tap(); state.currentNote = $("tableNoteInput").value.trim(); persistCurrentReading(true); };
+$("btnTableReset").onclick = () => {
+  if (state.tableCards.length && !confirm("确定清空桌面并重新洗牌吗？")) return;
+  Haptics.shuffle();
+  Sound.shuffle();
+  prepareFreshDeck();
+  state.tableCards = [];
+  state.tableSelectedUid = null;
+  state.currentHistoryId = null;
+  state.currentNote = "";
+  state.savedCurrentReading = false;
+  $("tableNoteInput").value = "";
+  $("tableNoteStatus").textContent = "";
+  renderTableView();
+  showToast("已重新洗牌并清空占卜桌");
+};
+$("tableQuestionBar").onclick = () => {
+  const next = prompt("输入本次占卜问题（留空则清除）：", state.question || "");
+  if (next !== null) {
+    state.question = next.trim();
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  }
+};
+
+// Selected Card Toolbar on Table
+$("btnTsbRotate").onclick = () => {
+  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
+  if (!tc) return;
+  Haptics.tap(); Sound.tap();
+  tc.rotated = !tc.rotated;
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+};
+$("btnTsbLabel").onclick = () => {
+  const tc = state.tableCards.find(c => c.uid === state.tableSelectedUid);
+  if (!tc) return;
+  const val = prompt("为这张牌设置标签（例如：对方想法、阻碍、补牌）：", tc.slotLabel || "");
+  if (val !== null && val.trim()) {
+    tc.slotLabel = val.trim().slice(0, 18);
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  }
+};
+$("btnTsbDetail").onclick = () => {
+  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
+  if (idx < 0) return;
+  const tc = state.tableCards[idx];
+  if (!tc.flipped) {
+    tc.flipped = true;
+    if (tc.reversed) Haptics.flipRev(); else Haptics.flipUp();
+    Sound.flip(tc.reversed);
+    renderTableView();
+    if (state.savedCurrentReading) persistCurrentReading(false);
+  } else {
+    Haptics.tap(); Sound.tap();
+    openDetailModal(idx);
+  }
+};
+$("btnTsbReturn").onclick = () => {
+  const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
+  if (idx < 0) return;
+  Haptics.tap(); Sound.tap();
+  const [removed] = state.tableCards.splice(idx, 1);
+  if (removed && state.remainingDeck) state.remainingDeck.push(removed.card);
+  state.tableSelectedUid = null;
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+  showToast("已将卡牌收回牌堆");
+};
+
+// Backup & Restore Modal Bindings
+$("btnOpenExport").onclick = () => openBackupModal("export");
+$("btnOpenImport").onclick = () => openBackupModal("import");
+$("backupCloseBtn").onclick = () => $("backupModalBackdrop").classList.remove("open");
+$("backupModalBackdrop").onclick = e => { if (e.target === $("backupModalBackdrop")) $("backupModalBackdrop").classList.remove("open"); };
+$("btnCopyBackupCode").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const txt = $("backupExportCode").value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("已复制备份码，可发给另一台手机导入")).catch(() => {
+      $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
+    });
+  } else {
+    $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
+  }
+};
+$("btnDownloadBackupFile").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  const txt = $("backupExportCode").value;
+  const blob = new Blob([txt], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `starlight-tarot-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("已触发备份文件下载");
+};
+$("btnPickBackupFile").onclick = () => { Haptics.tap(); $("backupFileInput").click(); };
+$("backupFileInput").onchange = e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { $("backupImportCode").value = rd.result || ""; showToast("已读取文件，点击「合并导入记录」确认"); };
+  rd.readAsText(f);
+  e.target.value = "";
+};
+$("btnRunImport").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  importBackupJSON($("backupImportCode").value);
+};
+
+// ==================== v3.1 EVENT BINDINGS ====================
+$("btnSaveSpreadTpl").onclick = saveCurrentCustomTemplate;
+
+// Encyclopedia
+$("btnEncyc").onclick = openEncyclopedia;
+$("btnEncycBack").onclick = () => {
+  Haptics.tap();
+  Sound.tap();
+  switchView(state.prevViewBeforeEncyc || "setup");
+  if (state.view === "setup") initSetupUI();
+};
+$("encycSearchInput").oninput = e => {
+  state.encycQuery = e.target.value;
+  renderEncycGrid();
+};
+$("encycFilterRow").querySelectorAll(".theme-chip").forEach(btn => {
+  btn.onclick = () => {
+    Haptics.tap();
+    Sound.tap();
+    state.encycCat = btn.dataset.cat;
+    $("encycFilterRow").querySelectorAll(".theme-chip").forEach(b => b.classList.toggle("active", b.dataset.cat === state.encycCat));
+    renderEncycGrid();
+  };
+});
+$("encycModalCloseBtn").onclick = () => $("encycModalBackdrop").classList.remove("open");
+$("encycModalBackdrop").onclick = e => { if (e.target === $("encycModalBackdrop")) $("encycModalBackdrop").classList.remove("open"); };
+$("encycModalPrev").onclick = () => stepEncycModal(-1);
+$("encycModalNext").onclick = () => stepEncycModal(1);
+
+let encycTouchX = 0;
+$("encycDetailModal").addEventListener("touchstart", e => { encycTouchX = e.changedTouches[0].clientX; }, { passive: true });
+$("encycDetailModal").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - encycTouchX;
+  if (Math.abs(dx) > 55) stepEncycModal(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+// HD Poster Generation
+$("btnReadingPoster").onclick = () => generatePoster("reading");
+$("btnTablePoster").onclick = () => generatePoster("table");
+$("posterCloseBtn").onclick = () => $("posterModalBackdrop").classList.remove("open");
+$("posterModalBackdrop").onclick = e => { if (e.target === $("posterModalBackdrop")) $("posterModalBackdrop").classList.remove("open"); };
+$("btnDownloadPoster").onclick = downloadPosterImage;
+$("btnSharePoster").onclick = sharePosterImage;
 
 initSetupUI();
 </script>
