@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#070a14" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="星穹塔罗" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<title>星穹塔罗 · 彩绘典藏版</title>
+<style>
+:root {
+  --bg-deep: #070a14;
+  --bg-panel: rgba(16, 22, 42, 0.86);
+  --bg-card: rgba(20, 28, 52, 0.92);
+  --gold: #e4c171;
+  --gold-bright: #ffe6a3;
+  --gold-dim: rgba(228, 193, 113, 0.28);
+  --text-main: #f3efe4;
+  --text-sub: #a8b0c8;
+  --danger: #e27d8b;
+  --ok: #6cd4a8;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* Ambient starfield background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(62, 48, 128, 0.28), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.12), transparent 42%),
+    radial-gradient(circle at 50% 90%, rgba(28, 56, 98, 0.30), transparent 55%),
+    linear-gradient(180deg, #060811 0%, #0b1022 52%, #070a14 100%);
+}
+
+#starCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* App Shell */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: calc(var(--safe-top) + 10px) 14px 10px;
+  background: rgba(7, 10, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(228, 193, 113, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #1b2448, #0c1228);
+  border: 1px solid rgba(228, 193, 113, 0.48);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 12px rgba(228, 193, 113, 0.18);
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  color: var(--gold-bright);
+  line-height: 1.15;
+}
+
+.brand-text span {
+  font-size: 10px;
+  color: var(--text-sub);
+  letter-spacing: 0.6px;
+  display: block;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(228, 193, 113, 0.24);
+  background: rgba(20, 28, 52, 0.8);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn.off { opacity: 0.45; color: var(--text-sub); }
+.icon-btn .badge-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 16px 14px calc(var(--safe-bottom) + 92px);
+}
+
+.view { display: none; animation: fadeIn 0.32s ease; }
+.view.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Panels & Cards */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid rgba(228, 193, 113, 0.2);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-title small {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-sub);
+  font-weight: normal;
+}
+
+/* Question Input */
+.question-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.26);
+  background: rgba(8, 12, 26, 0.78);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.question-input:focus { border-color: var(--gold); }
+.question-input::placeholder { color: #6e7794; }
+
+/* Spread Grid */
+.spread-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .spread-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.spread-card {
+  padding: 12px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  background: rgba(11, 16, 34, 0.75);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.spread-card:active { transform: scale(0.97); }
+.spread-card.selected {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, rgba(46, 38, 72, 0.85), rgba(24, 30, 56, 0.92));
+  box-shadow: 0 0 18px rgba(228, 193, 113, 0.18);
+}
+
+.spread-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.spread-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.spread-count {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(228, 193, 113, 0.14);
+  color: var(--gold-bright);
+  border: 1px solid rgba(228, 193, 113, 0.25);
+}
+
+.spread-desc {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  line-height: 1.45;
+}
+
+/* Custom Spread Editor */
+.custom-box {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(228, 193, 113, 0.2);
+  display: none;
+}
+.custom-box.show { display: block; }
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.slider-row input[type=range] {
+  flex: 1;
+  accent-color: var(--gold);
+}
+.custom-labels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+.custom-label-input {
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(228, 193, 113, 0.22);
+  background: rgba(8, 12, 26, 0.8);
+  color: var(--text-main);
+}
+
+/* Options Pills */
+.option-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.option-row + .option-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.option-label {
+  font-size: 13px;
+  color: var(--text-main);
+}
+.segmented {
+  display: inline-flex;
+  background: rgba(7, 10, 20, 0.85);
+  border: 1px solid rgba(228, 193, 113, 0.22);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.seg-btn.active {
+  background: linear-gradient(135deg, #c99e48, #e6c576);
+  color: #13100b;
+  font-weight: 600;
+}
+
+/* Card Back Theme Swatches */
+.theme-row {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  scrollbar-width: none;
+}
+.theme-row::-webkit-scrollbar { display: none; }
+
+.theme-chip {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.2);
+  background: rgba(10, 14, 30, 0.78);
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-chip.active {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 12px rgba(228, 193, 113, 0.25);
+  background: rgba(34, 42, 74, 0.9);
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 230, 163, 0.65);
+}
+
+/* Primary Action Button */
+.btn-primary {
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #b88936 0%, #e7c572 52%, #c9973e 100%);
+  color: #141008;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+  transition: transform 0.12s ease, filter 0.2s ease;
+}
+.btn-primary:active { transform: scale(0.97); filter: brightness(0.95); }
+
+.btn-secondary {
+  padding: 11px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(228, 193, 113, 0.35);
+  background: rgba(20, 28, 52, 0.85);
+  color: var(--gold-bright);
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.btn-secondary:active { transform: scale(0.96); }
+
+/* Shuffle Ceremony */
+.shuffle-stage {
+  min-height: 58vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.shuffle-deck {
+  position: relative;
+  width: 126px;
+  height: 210px;
+}
+
+.shuffle-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+  animation: shuffleWave 1.15s ease-in-out infinite;
+}
+.shuffle-card:nth-child(1) { animation-delay: 0s; }
+.shuffle-card:nth-child(2) { animation-delay: 0.16s; }
+.shuffle-card:nth-child(3) { animation-delay: 0.32s; }
+.shuffle-card:nth-child(4) { animation-delay: 0.48s; }
+.shuffle-card:nth-child(5) { animation-delay: 0.64s; }
+
+@keyframes shuffleWave {
+  0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+  25% { transform: translateX(-56px) rotate(-10deg) scale(0.98); }
+  50% { transform: translateX(0) translateY(-10px) rotate(0deg) scale(1.03); }
+  75% { transform: translateX(56px) rotate(10deg) scale(0.98); }
+}
+
+.shuffle-hint {
+  font-family: var(--font-serif);
+  color: var(--gold-bright);
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+.shuffle-sub {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  margin-top: 6px;
+}
+
+/* Mobile-Optimized Draw Stage */
+.draw-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.draw-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(228, 193, 113, 0.13);
+  border: 1px solid rgba(228, 193, 113, 0.3);
+  color: var(--gold-bright);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.draw-next-slot {
+  font-size: 12.5px;
+  color: var(--text-sub);
+}
+
+/* Touch-Friendly Horizontal Card Rail */
+.deck-rail-wrap {
+  position: relative;
+  margin: 14px -14px 16px;
+  padding: 22px 0 26px;
+}
+.deck-rail-tip {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+}
+
+.deck-rail {
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 28px 34px 18px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.deck-rail::-webkit-scrollbar { display: none; }
+
+.pick-card {
+  flex: 0 0 84px;
+  height: 142px;
+  margin-left: -46px;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s, filter 0.22s;
+  box-shadow: -4px 8px 18px rgba(0, 0, 0, 0.52);
+  transform-origin: center bottom;
+}
+.pick-card:first-child { margin-left: 0; }
+.pick-card:active { transform: translateY(-16px) scale(1.04); z-index: 20; }
+.pick-card.picked {
+  transform: translateY(-34px) scale(0.92);
+  opacity: 0.22;
+  pointer-events: none;
+  filter: grayscale(0.7);
+}
+
+.picked-slots-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.mini-slot {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(228, 193, 113, 0.28);
+  background: rgba(12, 18, 36, 0.65);
+  font-size: 11.5px;
+  color: var(--text-sub);
+  transition: all 0.2s;
+}
+.mini-slot.filled {
+  border-style: solid;
+  border-color: var(--gold);
+  background: rgba(228, 193, 113, 0.16);
+  color: var(--gold-bright);
+}
+
+/* Sticky Bottom Bar */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding: 10px 14px calc(var(--safe-bottom) + 10px);
+  background: rgba(7, 10, 20, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(228, 193, 113, 0.18);
+  display: none;
+  justify-content: center;
+}
+.bottom-bar.show { display: flex; }
+.bottom-bar-inner {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  gap: 10px;
+}
+.bottom-bar-inner .btn-primary {
+  padding: 12px 14px;
+  font-size: 14.5px;
+  letter-spacing: 1px;
+}
+
+/* Reveal & Spread Layouts */
+.reading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.reading-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--gold-bright);
+}
+.reading-question {
+  width: 100%;
+  font-size: 13px;
+  color: var(--text-sub);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(228, 193, 113, 0.08);
+  border-left: 3px solid var(--gold);
+}
+
+.layout-toggle {
+  display: none;
+}
+.layout-toggle.show { display: inline-flex; }
+
+/* Standard Responsive Card Grid */
+.spread-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 10px;
+  justify-items: center;
+  margin-bottom: 18px;
+}
+.spread-board.single {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .spread-board.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .spread-board.cols-5 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Classic Celtic Cross Responsive Layout */
+.celtic-classic-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0 14px;
+  display: none;
+}
+.celtic-classic-wrap.show { display: block; }
+
+.celtic-classic {
+  position: relative;
+  width: 620px;
+  height: 760px;
+  margin: 0 auto;
+  transform-origin: top left;
+}
+.celtic-classic .card-slot {
+  position: absolute;
+  width: 112px;
+}
+.celtic-classic .tarot-card-3d {
+  width: 112px;
+  height: 188px;
+}
+/* Positions for Celtic Cross (1..10) */
+.celtic-classic .cc-0 { left: 165px; top: 270px; z-index: 2; }
+.celtic-classic .cc-1 { left: 165px; top: 270px; z-index: 4; }
+.celtic-classic .cc-1 .tarot-card-3d { transform: rotate(90deg) scale(0.92); transition: transform 0.35s ease; }
+.celtic-classic .cc-1.focused,
+.celtic-classic .cc-1:hover { z-index: 12; }
+.celtic-classic .cc-1.focused .tarot-card-3d,
+.celtic-classic .cc-1:hover .tarot-card-3d { transform: rotate(0deg) scale(1.02); }
+.celtic-classic .cc-2 { left: 165px; top: 495px; }
+.celtic-classic .cc-3 { left: 16px;  top: 270px; }
+.celtic-classic .cc-4 { left: 165px; top: 42px; }
+.celtic-classic .cc-5 { left: 318px; top: 270px; }
+.celtic-classic .cc-6 { left: 486px; top: 550px; }
+.celtic-classic .cc-7 { left: 486px; top: 374px; }
+.celtic-classic .cc-8 { left: 486px; top: 198px; }
+.celtic-classic .cc-9 { left: 486px; top: 22px; }
+
+/* Card Slot & 3D Flip */
+.card-slot {
+  width: 100%;
+  max-width: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.spread-board.single .card-slot {
+  max-width: 224px;
+}
+
+.slot-tag {
+  font-size: 11.5px;
+  color: var(--gold);
+  background: rgba(14, 20, 38, 0.85);
+  border: 1px solid rgba(228, 193, 113, 0.24);
+  padding: 3px 9px;
+  border-radius: 99px;
+  text-align: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarot-card-3d {
+  width: 100%;
+  aspect-ratio: 10 / 16.8;
+  perspective: 1100px;
+  cursor: pointer;
+  position: relative;
+}
+
+.tarot-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 13px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+}
+
+.tarot-card-3d.flipped .tarot-card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  background: #101528;
+}
+
+.card-art-wrap {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s;
+}
+.card-art-wrap.is-reversed {
+  transform: rotate(180deg);
+}
+
+.card-caption {
+  text-align: center;
+  min-height: 36px;
+}
+.card-title-line {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.orient-badge {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.orient-badge.up {
+  background: rgba(108, 212, 168, 0.16);
+  color: var(--ok);
+  border: 1px solid rgba(108, 212, 168, 0.35);
+}
+.orient-badge.rev {
+  background: rgba(226, 125, 139, 0.16);
+  color: var(--danger);
+  border: 1px solid rgba(226, 125, 139, 0.35);
+}
+.tap-hint {
+  font-size: 11px;
+  color: #7c85a2;
+}
+
+/* Inline Summary Accordion List */
+.meaning-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.meaning-item {
+  background: var(--bg-panel);
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  border-radius: 14px;
+  padding: 13px 14px;
+  cursor: pointer;
+}
+.meaning-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.meaning-pos {
+  font-size: 11.5px;
+  color: var(--gold);
+}
+.meaning-name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.meaning-kw {
+  font-size: 11.5px;
+  color: #c8b37b;
+  margin-bottom: 6px;
+}
+.meaning-body {
+  font-size: 13px;
+  color: #d7dced;
+  line-height: 1.65;
+}
+.meaning-advice {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(228, 193, 113, 0.09);
+  font-size: 12px;
+  color: var(--gold-bright);
+}
+
+/* High-Res Detail Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(3, 5, 12, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 14px) 14px calc(var(--safe-bottom) + 14px);
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+
+.detail-modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(175deg, #131a34, #0a0f20);
+  border: 1px solid rgba(228, 193, 113, 0.35);
+  border-radius: 22px;
+  padding: 18px 16px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+  position: relative;
+}
+
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.modal-slot-label {
+  font-size: 12px;
+  color: var(--gold);
+  background: rgba(228, 193, 113, 0.14);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modal-art-stage {
+  width: 215px;
+  aspect-ratio: 10 / 16.8;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(228, 193, 113, 0.18);
+}
+
+.modal-title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  color: var(--gold-bright);
+}
+.modal-en {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-sub);
+  margin: 3px 0 8px;
+  letter-spacing: 0.8px;
+}
+.modal-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.elem-badge {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(130, 155, 235, 0.14);
+  border: 1px solid rgba(130, 155, 235, 0.3);
+  color: #b9c9ff;
+}
+.modal-block {
+  background: rgba(8, 12, 26, 0.68);
+  border: 1px solid rgba(228, 193, 113, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.modal-block h4 {
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.modal-block p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #e4e8f5;
+}
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.modal-nav button { flex: 1; }
+
+/* Drawer (History & Theme Picker) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(3, 5, 12, 0.72);
+  display: none;
+  justify-content: flex-end;
+}
+.drawer-backdrop.open { display: flex; }
+
+.drawer {
+  width: min(88vw, 370px);
+  height: 100%;
+  background: #0d1327;
+  border-left: 1px solid rgba(228, 193, 113, 0.25);
+  padding: calc(var(--safe-top) + 16px) 15px calc(var(--safe-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.24s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(228, 193, 113, 0.18);
+  margin-bottom: 12px;
+}
+.drawer-head h3 {
+  font-family: var(--font-serif);
+  color: var(--gold-bright);
+  font-size: 17px;
+}
+.drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.history-card {
+  background: rgba(18, 25, 48, 0.85);
+  border: 1px solid rgba(228, 193, 113, 0.18);
+  border-radius: 13px;
+  padding: 12px;
+  cursor: pointer;
+}
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--text-sub);
+  margin-bottom: 5px;
+}
+.history-q {
+  font-size: 13px;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+.history-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.h-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(228, 193, 113, 0.12);
+  color: var(--gold-bright);
+}
+.h-del {
+  border: none;
+  background: transparent;
+  color: #8b94b2;
+  font-size: 12px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 84px);
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(20, 28, 52, 0.96);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 9px 18px;
+  border-radius: 99px;
+  font-size: 13px;
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.24s ease;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<canvas id="starCanvas"></canvas>
+
+<header class="app-header">
+  <div class="brand" id="brandHome" title="返回首页">
+    <div class="brand-icon">
+      <svg viewBox="0 0 36 36" width="22" height="22">
+        <circle cx="18" cy="18" r="13" fill="none" stroke="#e4c171" stroke-width="1.4" opacity="0.75"/>
+        <polygon points="18,4 20.4,14.2 31,18 20.4,21.8 18,32 15.6,21.8 5,18 15.6,14.2" fill="#ffe6a3"/>
+        <circle cx="18" cy="18" r="2.8" fill="#0d1327"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>星穹塔罗</h1>
+      <span>彩绘典藏 · 78张韦特全库</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" id="btnHaptic" title="触觉震动">📳</button>
+    <button class="icon-btn" id="btnSound" title="神秘音效">🔊</button>
+    <button class="icon-btn" id="btnHistory" title="占卜记录">📜</button>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: SETUP -->
+  <section id="viewSetup" class="view active">
+    <div class="panel">
+      <div class="section-title">
+        <span>✦ 心中默念你的问题</span>
+        <small>选填，将保存至占卜记录</small>
+      </div>
+      <input id="questionInput" class="question-input" type="text" maxlength="80" placeholder="例如：接下来一个月我最需要关注什么？" />
+    </div>
+
+    <div class="panel">
+      <div class="section-title">
+        <span>✦ 选择牌阵</span>
+        <small id="selectedSpreadHint">每日指引 · 1张</small>
+      </div>
+      <div class="spread-grid" id="spreadGrid"></div>
+
+      <div class="custom-box" id="customSpreadBox">
+        <div class="slider-row">
+          <span style="font-size:13px;color:var(--gold-bright);">抽取张数：<strong id="customCountVal">3</strong> 张</span>
+          <input type="range" id="customCountRange" min="1" max="10" value="3" />
+        </div>
+        <div class="custom-labels-grid" id="customLabelsGrid"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="section-title">
+        <span>✦ 牌背主题</span>
+        <small>实时切换并自动保存</small>
+      </div>
+      <div class="theme-row" id="themeRow"></div>
+    </div>
+
+    <div class="panel">
+      <div class="option-row">
+        <span class="option-label">牌库范围</span>
+        <div class="segmented" id="deckModeSeg">
+          <button class="seg-btn active" data-val="full">完整 78 张</button>
+          <button class="seg-btn" data-val="major">仅大阿卡纳 22 张</button>
+        </div>
+      </div>
+      <div class="option-row">
+        <span class="option-label">正逆位机制</span>
+        <div class="segmented" id="revModeSeg">
+          <button class="seg-btn active" data-val="both">含正逆位</button>
+          <button class="seg-btn" data-val="upright">仅正位</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btnStartRitual">✦ 开始洗牌与占卜 ✦</button>
+  </section>
+
+  <!-- VIEW 2: SHUFFLE -->
+  <section id="viewShuffle" class="view">
+    <div class="shuffle-stage">
+      <div class="shuffle-deck" id="shuffleDeck"></div>
+      <div>
+        <div class="shuffle-hint">静心呼吸 · 正在洗牌</div>
+        <div class="shuffle-sub">将意念凝聚于此刻的问题之上…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: DRAW -->
+  <section id="viewDraw" class="view">
+    <div class="draw-header">
+      <div class="draw-progress">
+        <span>已抽取</span>
+        <strong id="drawCountNow">0</strong> / <strong id="drawCountTotal">3</strong>
+        <span>张</span>
+      </div>
+      <div class="draw-next-slot" id="drawNextSlot">请凭借直觉滑动牌阵，点选第 1 张牌</div>
+    </div>
+
+    <div class="picked-slots-bar" id="pickedSlotsBar"></div>
+
+    <div class="deck-rail-wrap">
+      <div class="deck-rail-tip">← 左右滑动牌阵，轻触抽取直觉之牌 →</div>
+      <div class="deck-rail" id="deckRail"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: READING -->
+  <section id="viewReading" class="view">
+    <div class="reading-meta">
+      <div class="reading-title" id="readingTitle">时间之流</div>
+      <div class="segmented layout-toggle" id="celticToggle">
+        <button class="seg-btn active" data-val="grid">网格平铺</button>
+        <button class="seg-btn" data-val="classic">经典十字</button>
+      </div>
+      <div class="reading-question" id="readingQuestion" style="display:none;"></div>
+    </div>
+
+    <div class="spread-board" id="spreadBoard"></div>
+    <div class="celtic-classic-wrap" id="celticClassicWrap">
+      <div class="celtic-classic" id="celticClassic"></div>
+    </div>
+
+    <div class="panel" id="readingTipBox" style="text-align:center;font-size:13px;color:var(--text-sub);">
+      轻触卡牌逐张翻开，点击已翻开的卡牌可放大查看高清彩绘与深度解读
+    </div>
+
+    <div class="meaning-list" id="meaningList"></div>
+  </section>
+</main>
+
+<!-- Sticky Bottom Bar (Draw & Reading views) -->
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-bar-inner" id="bottomBarInner"></div>
+</div>
+
+<!-- High-Res Card Detail Modal -->
+<div class="modal-backdrop" id="detailModalBackdrop">
+  <div class="detail-modal" id="detailModal">
+    <div class="modal-top-bar">
+      <span class="modal-slot-label" id="modalSlotLabel">1 · 过去</span>
+      <button class="modal-close" id="modalCloseBtn">×</button>
+    </div>
+    <div class="modal-art-stage" id="modalArtStage"></div>
+    <div class="modal-title" id="modalTitle">愚者</div>
+    <div class="modal-en" id="modalEn">0 · The Fool</div>
+    <div class="modal-badges" id="modalBadges"></div>
+    <div class="modal-block">
+      <h4>关键词</h4>
+      <p id="modalKeywords"></p>
+    </div>
+    <div class="modal-block">
+      <h4 id="modalMeaningTitle">牌义解读</h4>
+      <p id="modalMeaning"></p>
+    </div>
+    <div class="modal-block">
+      <h4>行动指引</h4>
+      <p id="modalAdvice"></p>
+    </div>
+    <div class="modal-nav">
+      <button class="btn-secondary" id="modalPrevBtn">← 上一张</button>
+      <button class="btn-secondary" id="modalNextBtn">下一张 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- History Drawer -->
+<div class="drawer-backdrop" id="historyDrawerBackdrop">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3>占卜记录</h3>
+      <button class="modal-close" id="historyCloseBtn">×</button>
+    </div>
+    <div class="drawer-list" id="historyList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================
+// 1. COMPLETE 78-CARD RIDER-WAITE DATA
+// =========================================================
+const CARDS = [{"id": 0, "arcana": "major", "suit": "major", "rank": 0, "numeral": "0", "name": "愚者", "en": "The Fool", "element": "风", "keywords": "新开始 · 信任 · 冒险 · 纯真", "upright": "象征一段充满无限可能的全新旅程。放下过度计算与过往包袱，以敞开而好奇的心境迈出第一步，宇宙会在途中接住你。", "reversed": "可能存在鲁莽行事、忽视明显风险，或因害怕未知而迟迟不敢迈步的倾向。先做最基本的安全确认，再轻装前行。", "advice": "保留一份天真与勇气，允许自己以新手的心态去探索未知。"}, {"id": 1, "arcana": "major", "suit": "major", "rank": 1, "numeral": "I", "name": "魔术师", "en": "The Magician", "element": "风", "keywords": "创造力 · 显化 · 专注 · 掌控", "upright": "你已具备完成目标所需的全部资源、能力与灵感。此刻行动力与沟通力极强，适合主动发起计划、将想法落地为现实。", "reversed": "能量可能分散、计划流于空谈，或对自身能力产生怀疑。警惕夸大其词与拖延，先把注意力收回至当下最重要的一件事。", "advice": "把脑中的蓝图转化为今天就能迈出的一个具体动作。"}, {"id": 2, "arcana": "major", "suit": "major", "rank": 2, "numeral": "II", "name": "女祭司", "en": "The High Priestess", "element": "水", "keywords": "直觉 · 潜意识 · 静观 · 神秘", "upright": "真相藏在喧嚣之下。此刻不必急于表态或强行推进，安静倾听内在的直觉与细微信号，答案会在沉淀中自行浮现。", "reversed": "可能过度压抑真实感受、忽略直觉警示，或在信息尚不透明时急于求成。给自己留出独处与观察的空间。", "advice": "少说多看，相信第一瞬间掠过心头的清澈直觉。"}, {"id": 3, "arcana": "major", "suit": "major", "rank": 3, "numeral": "III", "name": "皇后", "en": "The Empress", "element": "土", "keywords": "丰盛 · 滋养 · 美感 · 创造", "upright": "温暖、丰饶与生机正在汇聚。无论是感情、灵感还是生活品质，都处于自然生长的阶段，善待身心将带来丰厚回馈。", "reversed": "容易出现过度付出却忽略自我照顾、创意受阻，或陷入过度依赖与焦虑。先把自己照顾妥帖，再向外界倾注能量。", "advice": "去亲近自然、美食与艺术，用温柔的方式滋养自己的生活。"}, {"id": 4, "arcana": "major", "suit": "major", "rank": 4, "numeral": "IV", "name": "皇帝", "en": "The Emperor", "element": "火", "keywords": "秩序 · 权威 · 边界 · 稳固", "upright": "理性、结构与清晰的边界能帮你稳住局面。此刻适合制定长远规划、承担责任，用沉稳果断的执行力奠定坚实基础。", "reversed": "警惕过度控制、固执己见，或相反地缺乏自律与方向感。真正的力量来自稳健与担当，而非僵硬的强迫。", "advice": "建立清晰的规则与优先级，用稳定节奏掌控全局。"}, {"id": 5, "arcana": "major", "suit": "major", "rank": 5, "numeral": "V", "name": "教皇", "en": "The Hierophant", "element": "土", "keywords": "传统 · 智慧 · 引导 · 契约", "upright": "适合向经验丰富的导师请教、遵循成熟的方法论，或在共同价值观下建立稳固的承诺与连结，踏实积累终见成效。", "reversed": "可能对既有规则感到束缚，渴望打破陈规寻找属于自己的路径。独立思考很有价值，但切忌为了叛逆而否定有效经验。", "advice": "虚心吸收经典智慧，同时保留辨别真伪的清醒头脑。"}, {"id": 6, "arcana": "major", "suit": "major", "rank": 6, "numeral": "VI", "name": "恋人", "en": "The Lovers", "element": "风", "keywords": "选择 · 契合 · 真诚 · 共鸣", "upright": "核心主题是发自内心的契合与重要抉择。在关系中展现真诚与坦荡，在十字路口选择最贴合你真实价值观的道路。", "reversed": "可能面临内心拉扯、犹豫不决，或关系中出现价值观错位与逃避沟通。不要勉强迎合，先看清自己真正想要什么。", "advice": "忠于内心最深处的认同，做出不留遗憾的清醒选择。"}, {"id": 7, "arcana": "major", "suit": "major", "rank": 7, "numeral": "VII", "name": "战车", "en": "The Chariot", "element": "水", "keywords": "突破 · 意志 · 凯旋 · 驾驭", "upright": "凭借坚定意志与高度专注，你能驾驭看似对立的力量一路向前。只要锁定目标、保持自律，眼前的障碍终将被跨越。", "reversed": "可能感到失控、用力过猛，或同时朝两个相反方向拉扯导致内耗。先松开紧绷的缰绳，校准方向再重新加速。", "advice": "收拢分散的注意力，把意志力集中在唯一关键的突破口。"}, {"id": 8, "arcana": "major", "suit": "major", "rank": 8, "numeral": "VIII", "name": "力量", "en": "Strength", "element": "火", "keywords": "柔韧 · 勇气 · 自控 · 慈悲", "upright": "真正的强大是以柔克刚。无需对抗或硬碰硬，用耐心、接纳与温和的坚定，就能驯服内在的不安与外在的难题。", "reversed": "近期可能略显疲惫、自我怀疑，或因压抑情绪而容易急躁。接纳自己偶尔的脆弱，休整好心力再面对挑战。", "advice": "以温柔对待自己与他人，平静本身就是最深厚的力量。"}, {"id": 9, "arcana": "major", "suit": "major", "rank": 9, "numeral": "IX", "name": "隐士", "en": "The Hermit", "element": "土", "keywords": "内省 · 独处 · 澄明 · 追寻", "upright": "暂别外界喧嚣，向内寻找答案的绝佳时期。一段高质量的独处、阅读或复盘，能为你点亮穿透迷雾的微光。", "reversed": "警惕过度封闭自我、陷入孤立或钻牛角尖。沉淀是为了看得更清，当思绪整理完毕，记得重新与温暖的世界连结。", "advice": "给自己留出不被打扰的安静时刻，听见内心最真实的声音。"}, {"id": 10, "arcana": "major", "suit": "major", "rank": 10, "numeral": "X", "name": "命运之轮", "en": "Wheel of Fortune", "element": "火", "keywords": "转机 · 周期 · 机遇 · 流动", "upright": "命运的齿轮正在转动，意想不到的转机与顺势而为的契机即将到来。敏锐捕捉变化中的风口，顺流而上。", "reversed": "可能感到局势反复、节奏受阻，或抗拒不可避免的改变。低谷只是周期的一部分，稳住核心等待下一波上升气流。", "advice": "拥抱变化而非对抗变化，在流转中保持内心的定力。"}, {"id": 11, "arcana": "major", "suit": "major", "rank": 11, "numeral": "XI", "name": "正义", "en": "Justice", "element": "风", "keywords": "公正 · 因果 · 清醒 · 权衡", "upright": "客观、理性与因果平衡主导当前局势。过往的努力或选择将迎来公允结果，适合在去除情绪滤镜后做出明智判断。", "reversed": "可能存在偏见、回避责任，或感到付出与回报失衡。诚实地审视事实全貌，及时修正偏差才能恢复长远平衡。", "advice": "以事实为准绳，对自己诚实，也对他人保持公平与清晰。"}, {"id": 12, "arcana": "major", "suit": "major", "rank": 12, "numeral": "XII", "name": "倒吊人", "en": "The Hanged Man", "element": "水", "keywords": "换位 · 暂停 · 顿悟 · 放下", "upright": "暂时的停滞并非停步不前，而是邀请你倒转视角重新看世界。主动放下无谓的执念与催促，你会收获意外的豁然开朗。", "reversed": "可能陷入无意义的消耗、不甘心放手，或明明看清局势却迟迟不愿行动。区分「主动沉淀」与「被动拖延」。", "advice": "换一个完全相反的角度审视难题，暂停反而能带来捷径。"}, {"id": 13, "arcana": "major", "suit": "major", "rank": 13, "numeral": "XIII", "name": "死神", "en": "Death", "element": "水", "keywords": "蜕变 · 告别 · 重生 · 终结", "upright": "一个旧阶段正在彻底落幕，为崭新生命腾出空间。虽然告别伴随阵痛，但放下已不再滋养你的旧模式，黎明已在地平线升起。", "reversed": "对改变心怀恐惧、抓着早已失去活力的过去不放，反而延长了停滞。温柔而坚定地说再见，才能迎来真正的轻盈。", "advice": "体面告别旧章，相信结束之处正是新生的起点。"}, {"id": 14, "arcana": "major", "suit": "major", "rank": 14, "numeral": "XIV", "name": "节制", "en": "Temperance", "element": "火", "keywords": "调和 · 耐心 · 治愈 · 中庸", "upright": "不同元素正在缓慢而优雅地融合。保持从容节制、循序渐进的节奏，身心与关系都将进入润物细无声的疗愈与平衡。", "reversed": "近期容易走极端、急于求成或生活作息失衡。放慢脚步，把过满的日程与情绪倒出一点，找回舒适的中间地带。", "advice": "不疾不徐，在耐心与克制中静待恰到好处的成熟。"}, {"id": 15, "arcana": "major", "suit": "major", "rank": 15, "numeral": "XV", "name": "恶魔", "en": "The Devil", "element": "土", "keywords": "执念 · 诱惑 · 束缚 · 欲望", "upright": "提醒你觉察正在牵制自己的习惯、执念、不健康关系或焦虑模式。看清颈上的锁链其实并未上锁，你始终拥有解脱的选择权。", "reversed": "觉醒与松绑的契机已现！你开始意识到某种消耗模式不再适合自己，正准备迈出断舍离、重获自由的关键一步。", "advice": "诚实面对内心渴望，不被短暂快感或恐惧绑架长远自由。"}, {"id": 16, "arcana": "major", "suit": "major", "rank": 16, "numeral": "XVI", "name": "高塔", "en": "The Tower", "element": "火", "keywords": "骤变 · 觉醒 · 破局 · 真相", "upright": "建立在脆弱基础上的假象迎来剧烈震动。虽然突如其来的变化令人措手不及，但它劈开了陈旧牢笼，让你看清最真实的根基。", "reversed": "可能正在勉力维持摇摇欲坠的现状，或内心压抑着迟早要爆发的变革。与其被动等待崩塌，不如主动拆解不合时宜的结构。", "advice": "废墟之上最适合重建真实而稳固的新生活，不必害怕破局。"}, {"id": 17, "arcana": "major", "suit": "major", "rank": 17, "numeral": "XVII", "name": "星星", "en": "The Star", "element": "风", "keywords": "希望 · 疗愈 · 灵感 · 澄澈", "upright": "风暴过后的静谧星空。希望、信心与源源不断的灵感正在回归，你正走在与真实自我深度对齐的清澈道路上。", "reversed": "可能因经历波折而暂时对未来感到倦怠或自我怀疑。别急着逼自己发光，先允许心田慢慢蓄满水，星光从未熄灭。", "advice": "保持对美好的信任，你的真诚与温柔自有指引方向的力量。"}, {"id": 18, "arcana": "major", "suit": "major", "rank": 18, "numeral": "XVIII", "name": "月亮", "en": "The Moon", "element": "水", "keywords": "迷雾 · 潜意识 · 梦境 · 敏感", "upright": "月光下的世界真假难辨，情绪波动与隐秘担忧容易放大想象。此刻不必急着在迷雾中下定论，留意梦境与潜意识的提示。", "reversed": "迷雾正在渐渐散去，隐藏的误会、不安或真相即将浮出水面。看清恐惧背后的真实轮廓后，内心的石头终会落地。", "advice": "区分事实与脑补，在信息明朗之前给自己多一点安抚与耐心。"}, {"id": 19, "arcana": "major", "suit": "major", "rank": 19, "numeral": "XIX", "name": "太阳", "en": "The Sun", "element": "火", "keywords": "喜悦 · 清晰 · 成功 · 温暖", "upright": "极佳的正向能量！一切阴霾一扫而空，坦诚、活力、成就感与纯粹的喜悦正在照亮你的生活，尽情拥抱这份明朗。", "reversed": "光芒依然在，只是暂时被些许疲惫、完美主义或过度自谦遮挡。别放大微小瑕疵，肯定自己已经做得很棒的部分。", "advice": "大方展现你的热情与才华，去晒晒太阳、分享快乐。"}, {"id": 20, "arcana": "major", "suit": "major", "rank": 20, "numeral": "XX", "name": "审判", "en": "Judgement", "element": "火", "keywords": "召唤 · 觉醒 · 宽恕 · 跃升", "upright": "来自内心深处的号角已吹响。过去积累的经验迎来总结与升华，原谅曾经的遗憾与不完美，回应召唤迈向更高阶段。", "reversed": "可能被过往的懊悔、自我苛责或他人的评判拖住脚步，迟迟不敢回应内心的新方向。放下旧账，轻装开启下一幕。", "advice": "复盘过往但不困于过往，勇敢回应内心最响亮的召唤。"}, {"id": 21, "arcana": "major", "suit": "major", "rank": 21, "numeral": "XXI", "name": "世界", "en": "The World", "element": "土", "keywords": "圆满 · 达成 · 整合 · 新章", "upright": "一段重要旅程迎来圆满收官。所有的碎片拼合成完整的画卷，你收获了成长、认可与内在和谐，也准备好了迎接更辽阔的世界。", "reversed": "距离终点只差最后临门一脚，或还有某个细节尚未收尾。别在99%处松懈，认真画上句号后再开启新篇章。", "advice": "好好庆祝来之不易的里程碑，你值得此刻的完整与丰盛。"}, {"id": 22, "arcana": "minor", "suit": "wands", "rank": 1, "numeral": "A", "name": "权杖王牌", "en": "Ace of Wands", "element": "火", "keywords": "权杖 · 纯净起点 · 火元素", "upright": "灵感的火花与崭新行动力正蓬勃涌现，极适合开启新项目或大胆表达创意。", "reversed": "热情虽在却找不到落脚点，或因顾虑过多迟迟未动手，先迈出最小一步。", "advice": "抓住转瞬即逝的灵感，立刻写下来并付诸行动。"}, {"id": 23, "arcana": "minor", "suit": "wands", "rank": 2, "numeral": "2", "name": "权杖二", "en": "Two of Wands", "element": "火", "keywords": "权杖 · 规划权衡 · 火元素", "upright": "你正站在高处眺望更广阔的版图，适合权衡选项、制定长远而大胆的蓝图。", "reversed": "可能因害怕离开舒适区而犹豫不决，或规划过于保守限制了潜力。", "advice": "把视野放远一点，别只盯着眼前的得失。"}, {"id": 24, "arcana": "minor", "suit": "wands", "rank": 3, "numeral": "3", "name": "权杖三", "en": "Three of Wands", "element": "火", "keywords": "权杖 · 扩展协作 · 火元素", "upright": "前期播种已初见雏形，合作机会、远方消息或阶段性进展正朝你驶来。", "reversed": "进度略慢于预期，或跨界协作中存在沟通延迟，需要微调细节并保持耐心。", "advice": "保持开放心态，迎接更大舞台的邀请。"}, {"id": 25, "arcana": "minor", "suit": "wands", "rank": 4, "numeral": "4", "name": "权杖四", "en": "Four of Wands", "element": "火", "keywords": "权杖 · 稳固停歇 · 火元素", "upright": "欢庆、归属感与阶段性稳固的喜悦时刻，适合与重要之人分享成果、放松身心。", "reversed": "虽有进展却略显匆忙或不够安定，别忘了为自己的阶段性努力停下来喝彩。", "advice": "珍惜此刻的安稳与欢聚，给努力的自己一份嘉奖。"}, {"id": 26, "arcana": "minor", "suit": "wands", "rank": 5, "numeral": "5", "name": "权杖五", "en": "Five of Wands", "element": "火", "keywords": "权杖 · 波动考验 · 火元素", "upright": "不同观点交锋、良性竞争或琐碎摩擦显现，激发活力但也容易消耗精力。", "reversed": "正在从无谓的争执中抽身，或内心压抑着不愿挑明的分歧，适合寻求共识。", "advice": "把竞争转化为切磋，避免陷入意气之争。"}, {"id": 27, "arcana": "minor", "suit": "wands", "rank": 6, "numeral": "6", "name": "权杖六", "en": "Six of Wands", "element": "火", "keywords": "权杖 · 流动回响 · 火元素", "upright": "胜利、认可与自信回归！你的付出被众人看见，适合大方接住掌声继续前行。", "reversed": "可能过度在意他人评价，或成果来得低调而内心缺乏笃定，学会自我肯定。", "advice": "大大方方接受赞美，同时保持谦逊与清醒。"}, {"id": 28, "arcana": "minor", "suit": "wands", "rank": 7, "numeral": "7", "name": "权杖七", "en": "Seven of Wands", "element": "火", "keywords": "权杖 · 坚守审视 · 火元素", "upright": "虽面临外界压力或质疑，但你占据有利位置，只要坚定立场就能守住阵地。", "reversed": "感到孤立无援或防御过度导致精疲力竭，思考哪些战线值得守、哪些可以放。", "advice": "相信自己的判断，无需为了讨好所有人而退让。"}, {"id": 29, "arcana": "minor", "suit": "wands", "rank": 8, "numeral": "8", "name": "权杖八", "en": "Eight of Wands", "element": "火", "keywords": "权杖 · 专注推进 · 火元素", "upright": "局势骤然提速！好消息、密集沟通、出行或果断推进接踵而至，顺势乘风而上。", "reversed": "节奏过快易出纰漏，或遇到临时延误与焦躁情绪，放慢半拍核对细节。", "advice": "趁势而为，同时保持条理清晰不慌乱。"}, {"id": 30, "arcana": "minor", "suit": "wands", "rank": 9, "numeral": "9", "name": "权杖九", "en": "Nine of Wands", "element": "火", "keywords": "权杖 · 独立成熟 · 火元素", "upright": "经历连番考验后虽有疲惫，但你极具韧性，距终点仅一步之遥，保持适度警觉即可。", "reversed": "警惕因过往伤痕而过度防备、草木皆兵，或透支体力拒绝外界善意协助。", "advice": "调整呼吸，守好底线也允许自己短暂歇脚。"}, {"id": 31, "arcana": "minor", "suit": "wands", "rank": 10, "numeral": "10", "name": "权杖十", "en": "Ten of Wands", "element": "火", "keywords": "权杖 · 极致圆满 · 火元素", "upright": "你肩负了过多责任与任务，虽出于担当却已接近负荷上限，是时候精简与分担。", "reversed": "正在学会卸下不属于自己的重担，或因硬扛导致效率下降，勇敢说「不」。", "advice": "挑出最重要的两件事，其余果断委托或延后。"}, {"id": 32, "arcana": "minor", "suit": "wands", "rank": 11, "numeral": "P", "name": "权杖侍从", "en": "Page of Wands", "element": "火", "keywords": "权杖 · 探索讯息 · 火元素", "upright": "充满好奇与热忱的新讯息或新兴趣到来，以轻盈探索的心态去尝试与学习。", "reversed": "三分钟热度、想法跳跃或缺乏落地耐心，选定一个方向多坚持一阵。", "advice": "像探险家一样拥抱新鲜体验，允许试错。"}, {"id": 33, "arcana": "minor", "suit": "wands", "rank": 12, "numeral": "Kn", "name": "权杖骑士", "en": "Knight of Wands", "element": "火", "keywords": "权杖 · 奔赴行动 · 火元素", "upright": "行动力满格、敢爱敢闯的冲劲，能迅速打破沉闷僵局，点燃周围的热情。", "reversed": "警惕急躁冒进、虎头蛇尾或缺乏周全考量，给满腔热忱装上方向盘。", "advice": "保持锋芒与速度，别忘了沿途看清路标。"}, {"id": 34, "arcana": "minor", "suit": "wands", "rank": 13, "numeral": "Q", "name": "权杖王后", "en": "Queen of Wands", "element": "火", "keywords": "权杖 · 温润掌控 · 火元素", "upright": "自信、温暖而极具感染力的状态。既能独立绽放魅力，也能热情鼓舞身边的人。", "reversed": "可能因自信受挫变得敏感，或过度强势操心他人事务，把光芒收回来温暖自己。", "advice": "相信自己的独特魅力，坦荡而热情地生活。"}, {"id": 35, "arcana": "minor", "suit": "wands", "rank": 14, "numeral": "K", "name": "权杖国王", "en": "King of Wands", "element": "火", "keywords": "权杖 · 成熟统御 · 火元素", "upright": "具备远见卓识与强大领导力，能把宏大愿景转化为切实成果，是掌控全局的时刻。", "reversed": "警惕独断专行、急于求成或期望过高带来的压迫感，多倾听团队与身边人的声音。", "advice": "以格局与担当引领方向，用行动赢得信赖。"}, {"id": 36, "arcana": "minor", "suit": "cups", "rank": 1, "numeral": "A", "name": "圣杯王牌", "en": "Ace of Cups", "element": "水", "keywords": "圣杯 · 纯净起点 · 水元素", "upright": "丰沛的情感、善意、灵感或心动新篇章悄然开启，敞开心扉接纳这份温柔馈赠。", "reversed": "情绪略显堵塞、不愿轻易交付真心，或压抑了真实渴望，先温柔疏通自己的心结。", "advice": "允许自己被美好打动，从善待内心开始。"}, {"id": 37, "arcana": "minor", "suit": "cups", "rank": 2, "numeral": "2", "name": "圣杯二", "en": "Two of Cups", "element": "水", "keywords": "圣杯 · 规划权衡 · 水元素", "upright": "平等、真诚而默契的双向奔赴。无论是伴侣、挚友还是搭档，都能在理解中彼此滋养。", "reversed": "可能出现沟通错频、期待不对等或短暂疏离，坦诚说出感受比默默猜测更有效。", "advice": "用尊重与坦诚浇灌珍视的关系。"}, {"id": 38, "arcana": "minor", "suit": "cups", "rank": 3, "numeral": "3", "name": "圣杯三", "en": "Three of Cups", "element": "水", "keywords": "圣杯 · 扩展协作 · 水元素", "upright": "愉快的相聚、友谊的温暖与共享喜悦的时刻，向值得信任的圈子敞开会收获支持。", "reversed": "可能感到社交疲惫、小圈子闲言或难以融入群体，选择真正让你舒服的相处方式。", "advice": "约上同频好友聊聊天，快乐分享后会加倍。"}, {"id": 39, "arcana": "minor", "suit": "cups", "rank": 4, "numeral": "4", "name": "圣杯四", "en": "Four of Cups", "element": "水", "keywords": "圣杯 · 稳固停歇 · 水元素", "upright": "对现状略感平淡倦怠，容易沉浸在内心思绪里而忽略了近在咫尺的新机会。", "reversed": "正在从沉闷与自我封闭中苏醒，准备重新抬头看看外界递来的橄榄枝。", "advice": "抬起头环顾四周，新鲜的可能就在手边。"}, {"id": 40, "arcana": "minor", "suit": "cups", "rank": 5, "numeral": "5", "name": "圣杯五", "en": "Five of Cups", "element": "水", "keywords": "圣杯 · 波动考验 · 水元素", "upright": "目光容易停留在已经打翻的遗憾与失落上，却忘了身后仍有完好无损的希望等待转身。", "reversed": "悲伤正逐渐退潮，接纳过去并从遗憾中汲取力量，心灵开始真正向前走。", "advice": "允许自己哀悼失去，但别忘了转身拥抱仍在身边的美好。"}, {"id": 41, "arcana": "minor", "suit": "cups", "rank": 6, "numeral": "6", "name": "圣杯六", "en": "Six of Cups", "element": "水", "keywords": "圣杯 · 流动回响 · 水元素", "upright": "温柔的怀旧、纯粹善意或故人旧事的暖意浮现，过往的美好记忆能带来慰藉与启发。", "reversed": "警惕过度沉溺于过去滤镜而抗拒当下成长，把回忆珍藏在心底，脚步仍要朝前。", "advice": "珍视单纯的温暖，同时活在鲜活的当下。"}, {"id": 42, "arcana": "minor", "suit": "cups", "rank": 7, "numeral": "7", "name": "圣杯七", "en": "Seven of Cups", "element": "水", "keywords": "圣杯 · 坚守审视 · 水元素", "upright": "眼前浮现众多诱人选项与美好幻想，但虚实交织，需拨开滤镜分辨真正可行之路。", "reversed": "从不切实际的空想回归清醒现实，看清最务实的选择并开始聚焦行动。", "advice": "写下利弊清单，把白日梦筛选成可执行目标。"}, {"id": 43, "arcana": "minor", "suit": "cups", "rank": 8, "numeral": "8", "name": "圣杯八", "en": "Eight of Cups", "element": "水", "keywords": "圣杯 · 专注推进 · 水元素", "upright": "即使现状尚可，内心深处已听见追寻更高意义的呼唤，准备体面转身踏上新旅途。", "reversed": "在「留恋熟悉」与「渴望离开」之间反复犹豫，害怕未知而迟迟无法启程。", "advice": "诚实面对内心的成长需求，勇敢走向更适合你的风景。"}, {"id": 44, "arcana": "minor", "suit": "cups", "rank": 9, "numeral": "9", "name": "圣杯九", "en": "Nine of Cups", "element": "水", "keywords": "圣杯 · 独立成熟 · 水元素", "upright": "心想事成、知足常乐的美好状态！享受努力换来的舒适与满足，感恩生活中的小确幸。", "reversed": "警惕短暂满足后的空虚感，或因过度迎合享乐而忽略了更深层的情感联结。", "advice": "心怀感恩地品尝此刻甘甜，幸福就在当下。"}, {"id": 45, "arcana": "minor", "suit": "cups", "rank": 10, "numeral": "10", "name": "圣杯十", "en": "Ten of Cups", "element": "水", "keywords": "圣杯 · 极致圆满 · 水元素", "upright": "心灵归属、家庭和睦与深层的情感圆满，真挚的爱与长久安宁正在身边流淌。", "reversed": "理想与现实的微小落差带来失落，或关系中尚有未说透的期待，用耐心慢慢磨合。", "advice": "用心守护让你感到安心的人与日常瞬间。"}, {"id": 46, "arcana": "minor", "suit": "cups", "rank": 11, "numeral": "P", "name": "圣杯侍从", "en": "Page of Cups", "element": "水", "keywords": "圣杯 · 探索讯息 · 水元素", "upright": "细腻敏感、充满诗意与善意的消息或心意到来，适合发挥艺术灵感或温柔表达关切。", "reversed": "容易情绪化、过度解读他人言行或沉浸在脆弱幻想中，给敏感的心多一点 grounded 支撑。", "advice": "善待自己柔软的感知力，它是珍贵的天赋。"}, {"id": 47, "arcana": "minor", "suit": "cups", "rank": 12, "numeral": "Kn", "name": "圣杯骑士", "en": "Knight of Cups", "element": "水", "keywords": "圣杯 · 奔赴行动 · 水元素", "upright": "浪漫、真诚而富有理想主义的奔赴，跟随内心热爱的指引去表达、创作或追寻美好。", "reversed": "警惕情绪起伏大、承诺多于落实，或被滤镜美化了现实，浪漫也需要落地的行动。", "advice": "带着赤诚去热爱，同时保持一份踏实的清醒。"}, {"id": 48, "arcana": "minor", "suit": "cups", "rank": 13, "numeral": "Q", "name": "圣杯王后", "en": "Queen of Cups", "element": "水", "keywords": "圣杯 · 温润掌控 · 水元素", "upright": "高度共情、温柔笃定且直觉敏锐的状态。你能在关怀他人的同时守护好内心平静。", "reversed": "可能因过度吸收他人情绪而身心俱疲，学会设立温柔的情感边界。", "advice": "先安抚好自己的情绪容器，再去照亮他人。"}, {"id": 49, "arcana": "minor", "suit": "cups", "rank": 14, "numeral": "K", "name": "圣杯国王", "en": "King of Cups", "element": "水", "keywords": "圣杯 · 成熟统御 · 水元素", "upright": "情绪成熟稳重、宽容大度且富有智慧。能在风浪中保持从容，给予他人如港湾般的信赖。", "reversed": "可能习惯性压抑脆弱、过度克制显得疏离，或暗中积攒情绪，允许自己适度倾诉。", "advice": "兼顾理性与柔情，真正的成熟是接纳全部情绪。"}, {"id": 50, "arcana": "minor", "suit": "swords", "rank": 1, "numeral": "A", "name": "宝剑王牌", "en": "Ace of Swords", "element": "风", "keywords": "宝剑 · 纯净起点 · 风元素", "upright": "一剑劈开迷雾！清晰的洞察、果断的决定与坦诚直接的沟通将带来突破性进展。", "reversed": "思绪混乱、言辞过激或迟迟下不了决心，先把事实理顺再开口与行动。", "advice": "用清醒的理性切中要害，真相会带来自由。"}, {"id": 51, "arcana": "minor", "suit": "swords", "rank": 2, "numeral": "2", "name": "宝剑二", "en": "Two of Swords", "element": "风", "keywords": "宝剑 · 规划权衡 · 风元素", "upright": "陷入两难僵局，试图用回避或闭眼拖延来维持表面和平，但内心早已隐约知道答案。", "reversed": "僵局正在打破，信息逐渐透明，虽有忐忑但终于可以摘下眼罩直面选择。", "advice": "不再逃避，把真正顾虑的问题摊开在阳光下。"}, {"id": 52, "arcana": "minor", "suit": "swords", "rank": 3, "numeral": "3", "name": "宝剑三", "en": "Three of Swords", "element": "风", "keywords": "宝剑 · 扩展协作 · 风元素", "upright": "直面令人刺痛的真相、失望或心碎时刻。痛感虽真实，却是情绪释放与清醒的必经之路。", "reversed": "伤口正在缓慢愈合，学会宽恕过往、拔除心刺，不再让旧痛反复定义未来。", "advice": "允许眼泪流出来，看清之后的心会比从前更坚韧。"}, {"id": 53, "arcana": "minor", "suit": "swords", "rank": 4, "numeral": "4", "name": "宝剑四", "en": "Four of Swords", "element": "风", "keywords": "宝剑 · 稳固停歇 · 风元素", "upright": "强烈提示你需要暂停与深度休整！关掉杂音、好好睡一觉，恢复心力比硬撑更重要。", "reversed": "休息不足却被迫连轴转，或休整完毕终于准备重新起身回归节奏。", "advice": "给自己放个心理小假，充电后效率会翻倍。"}, {"id": 54, "arcana": "minor", "suit": "swords", "rank": 5, "numeral": "5", "name": "宝剑五", "en": "Five of Swords", "element": "风", "keywords": "宝剑 · 波动考验 · 风元素", "upright": "警惕两败俱伤的争胜或消耗心力的口舌之争，赢了辩论却输了关系往往得不偿失。", "reversed": "放下执拗与敌意，选择及时止损、体面退场或寻求务实的和解方案。", "advice": "珍惜你的能量，不必每一场争执都亲自上场。"}, {"id": 55, "arcana": "minor", "suit": "swords", "rank": 6, "numeral": "6", "name": "宝剑六", "en": "Six of Swords", "element": "风", "keywords": "宝剑 · 流动回响 · 风元素", "upright": "告别风浪驶向平静水域的过渡期。虽带有一丝不舍，但离开消耗之地正通往更安稳的彼岸。", "reversed": "被未解的心结牵绊，难以彻底放下旧环境或抗拒必要的转变，给自己一点过渡时间。", "advice": "向前看，平稳的海岸正在前方等你靠岸。"}, {"id": 56, "arcana": "minor", "suit": "swords", "rank": 7, "numeral": "7", "name": "宝剑七", "en": "Seven of Swords", "element": "风", "keywords": "宝剑 · 坚守审视 · 风元素", "upright": "需要巧思、策略与独立行事，同时提醒留意信息是否透明、避免投机取巧或被隐瞒。", "reversed": "隐秘之事逐渐曝光，或意识到绕弯子不如坦诚直接，回归光明磊落更省心。", "advice": "多留一份心眼，用智慧而非侥幸解决问题。"}, {"id": 57, "arcana": "minor", "suit": "swords", "rank": 8, "numeral": "8", "name": "宝剑八", "en": "Eight of Swords", "element": "风", "keywords": "宝剑 · 专注推进 · 风元素", "upright": "感到进退两难与自我设限，但多数束缚源自内心的担忧与悲观假设，松绑的钥匙在你手里。", "reversed": "开始看清自我限制的念头，逐步找回主动权，勇敢迈出突破舒适圈的第一步。", "advice": "检验那些让你害怕的念头，它们未必是事实。"}, {"id": 58, "arcana": "minor", "suit": "swords", "rank": 9, "numeral": "9", "name": "宝剑九", "en": "Nine of Swords", "element": "风", "keywords": "宝剑 · 独立成熟 · 风元素", "upright": "深夜焦虑、反复反刍或过度担忧正在消耗睡眠与心情，现实往往比脑中演练温和得多。", "reversed": "最煎熬的焦虑期正在过去，向信任的人倾诉或写下担忧，能让阴影瞬间缩小。", "advice": "把担忧从脑海写到纸上，今夜先安心睡个好觉。"}, {"id": 59, "arcana": "minor", "suit": "swords", "rank": 10, "numeral": "10", "name": "宝剑十", "en": "Ten of Swords", "element": "风", "keywords": "宝剑 · 极致圆满 · 风元素", "upright": "一段漫长消耗或艰难处境已触底结束，最坏的时刻已经过去，远方正泛起崭新曙光。", "reversed": "正在从低谷中缓慢复苏，虽然仍有余悸，但最沉重的包袱已彻底卸下。", "advice": "既然谷底已至，接下来每一步都是向上走。"}, {"id": 60, "arcana": "minor", "suit": "swords", "rank": 11, "numeral": "P", "name": "宝剑侍从", "en": "Page of Swords", "element": "风", "keywords": "宝剑 · 探索讯息 · 风元素", "upright": "思维敏捷、求知欲强且观察力锐利，适合调研资料、学习新知与提出机敏见解。", "reversed": "警惕急于评判、言辞犀利伤人或陷入碎片八卦，先核实信息再发表意见。", "advice": "保持敏锐好奇，同时让沟通多一分善意。"}, {"id": 61, "arcana": "minor", "suit": "swords", "rank": 12, "numeral": "Kn", "name": "宝剑骑士", "en": "Knight of Swords", "element": "风", "keywords": "宝剑 · 奔赴行动 · 风元素", "upright": "雷厉风行、直奔主题的高效行动力，适合果断攻克积压难题、快刀斩乱麻。", "reversed": "冲动发言或只顾速度忽略他人感受，行动前花十秒思考可能带来的连锁反应。", "advice": "保持锋利与果决，但别让急躁伤及无辜。"}, {"id": 62, "arcana": "minor", "suit": "swords", "rank": 13, "numeral": "Q", "name": "宝剑王后", "en": "Queen of Swords", "element": "风", "keywords": "宝剑 · 温润掌控 · 风元素", "upright": "独立清醒、洞察力极佳且边界分明。能剥离情绪干扰看透本质，用坦荡真诚赢得尊重。", "reversed": "警惕因过往经历变得过度冷峻、毒舌或孤立自己，理性与温柔完全可以共存。", "advice": "坚守清晰的边界，用真诚而有温度的话语表达立场。"}, {"id": 63, "arcana": "minor", "suit": "swords", "rank": 14, "numeral": "K", "name": "宝剑国王", "en": "King of Swords", "element": "风", "keywords": "宝剑 · 成熟统御 · 风元素", "upright": "卓越的逻辑分析、公正判断与专业权威。此刻最适合借助理性思维、专家意见或严谨规划做决策。", "reversed": "警惕过度挑剔、冷漠说教或陷入纯理性钻牛角尖，决策时也照顾到人情与温度。", "advice": "以冷静头脑和清晰标准掌控局面。"}, {"id": 64, "arcana": "minor", "suit": "pentacles", "rank": 1, "numeral": "A", "name": "星币王牌", "en": "Ace of Pentacles", "element": "土", "keywords": "星币 · 纯净起点 · 土元素", "upright": "实实在在的物质契机、财务增益、健康改善或优质工作机会已递到手中，务实把握。", "reversed": "可能因准备不足错过良机，或过度计较短期回报而忽略长期复利，先打好根基。", "advice": "把好机会落到具体计划上，稳扎稳打必有回响。"}, {"id": 65, "arcana": "minor", "suit": "pentacles", "rank": 2, "numeral": "2", "name": "星币二", "en": "Two of Pentacles", "element": "土", "keywords": "星币 · 规划权衡 · 土元素", "upright": "在多项事务、工作与生活之间灵活腾挪，保持轻盈节奏与弹性就能游刃有余。", "reversed": "同时兼顾太多事情导致顾此失彼、手忙脚乱，立刻砍掉非核心消耗项。", "advice": "保持节奏感，必要时学会做减法。"}, {"id": 66, "arcana": "minor", "suit": "pentacles", "rank": 3, "numeral": "3", "name": "星币三", "en": "Three of Pentacles", "element": "土", "keywords": "星币 · 扩展协作 · 土元素", "upright": "专业能力获得认可，团队协作顺畅高效，认真打磨作品细节将为你赢得长远口碑。", "reversed": "分工不清、沟通不畅或对自身专业度缺乏信心，主动对齐目标、展现扎实实力。", "advice": "精进手艺，与靠谱的伙伴一起把事情做到极致。"}, {"id": 67, "arcana": "minor", "suit": "pentacles", "rank": 4, "numeral": "4", "name": "星币四", "en": "Four of Pentacles", "element": "土", "keywords": "星币 · 稳固停歇 · 土元素", "upright": "财务与资源趋于稳健，具备良好储蓄与风控意识；同时留意别因过度紧抓而错失流动机会。", "reversed": "正在放松过度紧绷的控制欲与匮乏焦虑，或需警惕冲动消费，找回理性与慷慨的平衡。", "advice": "守好安全垫的同时，允许资源与心胸适度流动。"}, {"id": 68, "arcana": "minor", "suit": "pentacles", "rank": 5, "numeral": "5", "name": "星币五", "en": "Five of Pentacles", "element": "土", "keywords": "星币 · 波动考验 · 土元素", "upright": "可能感到资源吃紧、身心疲惫或略显孤单，但温暖的援助与转机就在不远处，不必硬撑。", "reversed": "财务或低谷压力开始缓解，逐步走出匮乏感，愿意向外界求助并重拾稳健步伐。", "advice": "别把求助当成软弱，你并不需要独自扛下一切。"}, {"id": 69, "arcana": "minor", "suit": "pentacles", "rank": 6, "numeral": "6", "name": "星币六", "en": "Six of Pentacles", "element": "土", "keywords": "星币 · 流动回响 · 土元素", "upright": "良性的付出与回馈正在平衡流动。慷慨分享会带来善意循环，需要时也能坦然接受帮助。", "reversed": "留意关系或合作中的不对等付出，避免一味讨好或产生隐形债务感。", "advice": "保持健康的给予与接受，平等才能走得长远。"}, {"id": 70, "arcana": "minor", "suit": "pentacles", "rank": 7, "numeral": "7", "name": "星币七", "en": "Seven of Pentacles", "element": "土", "keywords": "星币 · 坚守审视 · 土元素", "upright": "辛勤耕耘后进入阶段性复盘期。成果尚在酝酿中，耐心检视方向并微调策略，静待收获。", "reversed": "因急于看到立刻回报而心生怀疑，或投入方向收效甚微，果断评估是否需要换挡。", "advice": "相信时间的复利，但也定期校准努力的方向。"}, {"id": 71, "arcana": "minor", "suit": "pentacles", "rank": 8, "numeral": "8", "name": "星币八", "en": "Eight of Pentacles", "element": "土", "keywords": "星币 · 专注推进 · 土元素", "upright": "全神贯注、精益求精的匠人状态！脚踏实地积累技能与作品，每一份细心都将化为底气。", "reversed": "感到重复枯燥、敷衍应付或陷入细节完美主义内耗，重拾对成长本身的成就感。", "advice": "沉下心打磨核心本领，时间会给你最好的答案。"}, {"id": 72, "arcana": "minor", "suit": "pentacles", "rank": 9, "numeral": "9", "name": "星币九", "en": "Nine of Pentacles", "element": "土", "keywords": "星币 · 独立成熟 · 土元素", "upright": "独立自主、优雅富足的收获时刻！凭借自身努力赢得物质安心与精神从容，尽情享受生活。", "reversed": "可能过度依赖外界认可、为工作牺牲生活品质，或对财务安全感不足，善待努力的自己。", "advice": "欣赏自己亲手构建的丰盛与独立，你值得这份从容。"}, {"id": 73, "arcana": "minor", "suit": "pentacles", "rank": 10, "numeral": "10", "name": "星币十", "en": "Ten of Pentacles", "element": "土", "keywords": "星币 · 极致圆满 · 土元素", "upright": "长久稳固的丰盛、家族或团队的深厚积累与安心传承，目光放长远将收获坚实基业。", "reversed": "关注长期规划中的潜在隐患、家庭或财务沟通细节，未雨绸缪方能长治久安。", "advice": "兼顾当下与未来，用心经营能经得起时间考验的价值。"}, {"id": 74, "arcana": "minor", "suit": "pentacles", "rank": 11, "numeral": "P", "name": "星币侍从", "en": "Page of Pentacles", "element": "土", "keywords": "星币 · 探索讯息 · 土元素", "upright": "务实勤勉的学习与成长开端。关于学业、财务或新技能的实用好消息正在路上。", "reversed": "计划虽好但缺乏持续执行的定力，或容易分心拖延，把大目标拆成每日打卡小任务。", "advice": "保持谦逊务实，把每一次学习都变成实打实的技能。"}, {"id": 75, "arcana": "minor", "suit": "pentacles", "rank": 12, "numeral": "Kn", "name": "星币骑士", "en": "Knight of Pentacles", "element": "土", "keywords": "星币 · 奔赴行动 · 土元素", "upright": "极度靠谱、稳健踏实的推进力。虽然步伐不算最快，但每一步都精准扎实、绝不掉链子。", "reversed": "警惕陷入一成不变的僵化惯性，或过度保守错失灵活调整的时机，适度注入一点新意。", "advice": "坚持你稳健的节奏，慢即是快，终会稳稳抵达。"}, {"id": 76, "arcana": "minor", "suit": "pentacles", "rank": 13, "numeral": "Q", "name": "星币王后", "en": "Queen of Pentacles", "element": "土", "keywords": "星币 · 温润掌控 · 土元素", "upright": "温暖务实、懂得经营生活与资源的丰盈状态。既能把现实事务打理井井有条，也能温柔照顾身心。", "reversed": "可能因操心太多家务或工作而忽略了自己的休息与愉悦，把照顾别人的耐心分一半给自己。", "advice": "把日常过得有滋有味，稳妥与温柔可以兼得。"}, {"id": 77, "arcana": "minor", "suit": "pentacles", "rank": 14, "numeral": "K", "name": "星币国王", "en": "King of Pentacles", "element": "土", "keywords": "星币 · 成熟统御 · 土元素", "upright": "丰盛、稳重、值得信赖的成熟掌控力。在财务、事业与生活规划上都能游刃有余、厚积薄发。", "reversed": "警惕过度固执、唯物质论或工作狂倾向，别让对掌控的执着冲淡了生活的温度。", "advice": "用稳健实力为自己与所爱之人撑起安心天空。"}];
+
+const SPREADS = [
+  {
+    id: "daily", name: "每日指引", count: 1,
+    desc: "聚焦今日能量核心与行动灵感",
+    slots: ["今日指引"]
+  },
+  {
+    id: "time", name: "时间之流", count: 3,
+    desc: "梳理事情的来龙去脉与演变趋势",
+    slots: ["过去成因", "当下现状", "未来走向"]
+  },
+  {
+    id: "insight", name: "探索与建议", count: 3,
+    desc: "看清核心处境、隐藏阻碍与破局建议",
+    slots: ["核心现状", "潜藏阻碍", "行动建议"]
+  },
+  {
+    id: "choice", name: "二选一牌阵", count: 5,
+    desc: "对比两条路径的过程与可能结果",
+    slots: ["当前心境", "选择A · 过程", "选择A · 结果", "选择B · 过程", "选择B · 结果"]
+  },
+  {
+    id: "celtic", name: "凯尔特十字", count: 10,
+    desc: "经典十牌深度全景剖析，支持十字/网格切换",
+    slots: [
+      "1. 核心现状", "2. 挑战/交叉影响", "3. 潜意识根基", "4. 近期过去", "5. 目标与期许",
+      "6. 近期未来", "7. 自我态度", "8. 外界环境", "9. 希望与担忧", "10. 最终走向"
+    ]
+  },
+  {
+    id: "custom", name: "自由自定义", count: 3,
+    desc: "自选 1~10 张牌，自由命名每个牌位",
+    slots: ["牌位 1", "牌位 2", "牌位 3"]
+  }
+];
+
+const BACK_THEMES = {
+  midnight: { name: "午夜星穹", bg1: "#182348", bg2: "#080c1c", accent: "#e8c470", accent2: "#fff0be", swatch: "linear-gradient(135deg,#1d2b5b,#080c1c)" },
+  crimson:  { name: "绯红圣殿", bg1: "#4d1224", bg2: "#1c060d", accent: "#f0c97a", accent2: "#ffe9b8", swatch: "linear-gradient(135deg,#6b1931,#1c060d)" },
+  emerald:  { name: "翡翠秘境", bg1: "#0f3d35", bg2: "#061b18", accent: "#e4c478", accent2: "#fcf0c2", swatch: "linear-gradient(135deg,#135247,#061b18)" },
+  violet:   { name: "紫罗兰月影", bg1: "#341c58", bg2: "#130a24", accent: "#e5c2ff", accent2: "#ffe7a8", swatch: "linear-gradient(135deg,#472578,#130a24)" },
+  ivory:    { name: "象牙晨曦", bg1: "#efe6d2", bg2: "#d6c5a3", accent: "#8c6323", accent2: "#5e3e12", swatch: "linear-gradient(135deg,#f5ecda,#cbb48a)" }
+};
+
+// =========================================================
+// 2. STATE & PERSISTENCE
+// =========================================================
+const LS_PREFS = "starlight_tarot_prefs_v2";
+const LS_HISTORY = "starlight_tarot_history_v2";
+
+let prefs = {
+  theme: "midnight",
+  sound: true,
+  haptic: true,
+  deckMode: "full",
+  revMode: "both"
+};
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_PREFS) || "{}");
+  prefs = { ...prefs, ...saved };
+} catch (e) {}
+
+let state = {
+  view: "setup",
+  spreadId: "time",
+  customCount: 3,
+  customLabels: Array.from({ length: 10 }, (_, i) => `牌位 ${i + 1}`),
+  question: "",
+  shuffledDeck: [],
+  pickedIndices: [],
+  drawn: [], // [{ card, reversed, flipped, slotLabel }]
+  celticMode: "grid",
+  savedCurrentReading: false,
+  modalIdx: 0
+};
+
+function savePrefs() {
+  try { localStorage.setItem(LS_PREFS, JSON.stringify(prefs)); } catch (e) {}
+}
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem(LS_HISTORY) || "[]"); } catch (e) { return []; }
+}
+
+function saveHistory(list) {
+  try { localStorage.setItem(LS_HISTORY, JSON.stringify(list.slice(0, 60))); } catch (e) {}
+}
+
+// =========================================================
+// 3. HAPTICS & WEB AUDIO MYSTICAL SOUND ENGINE
+// =========================================================
+const Haptics = {
+  vibrate(pattern) {
+    if (!prefs.haptic) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    } catch (e) {}
+  },
+  tap() { this.vibrate(8); },
+  pick() { this.vibrate(18); },
+  flipUp() { this.vibrate(24); },
+  flipRev() { this.vibrate([16, 28, 16]); },
+  shuffle() { this.vibrate([14, 45, 14, 45, 22]); },
+  complete() { this.vibrate([20, 40, 20, 40, 45]); }
+};
+
+const Sound = {
+  ctx: null,
+  ensure() {
+    if (!prefs.sound) return null;
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
+  tone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  },
+  noise(dur = 0.06, vol = 0.04, delay = 0) {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 1800;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(t);
+  },
+  shuffle() {
+    for (let i = 0; i < 6; i++) this.noise(0.055, 0.035, i * 0.11);
+  },
+  pick() {
+    this.noise(0.05, 0.03);
+    this.tone(523.25, 0.22, "triangle", 0.06);
+  },
+  flip(reversed) {
+    this.noise(0.04, 0.025);
+    const chord = reversed ? [392.0, 466.16, 587.33] : [440.0, 554.37, 659.25];
+    chord.forEach((f, i) => this.tone(f, 0.55, "sine", 0.055, i * 0.055));
+  },
+  complete() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, 0.72, "triangle", 0.05, i * 0.08));
+  }
+};
+
+// Unlock audio cleanly on first touch
+["pointerdown", "touchstart", "click"].forEach(ev => {
+  window.addEventListener(ev, () => { if (prefs.sound) Sound.ensure(); }, { once: true, passive: true });
+});
+
+// Register Service Worker for offline PWA launch on iPhone & Android
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+// =========================================================
+// 4. STAINED-GLASS SVG RENDERER (78 UNIQUE FACES + 5 BACKS)
+// =========================================================
+let svgUidCounter = 0;
+
+function renderCardBackSVG(themeKey = prefs.theme) {
+  const th = BACK_THEMES[themeKey] || BACK_THEMES.midnight;
+  const uid = "bk" + (++svgUidCounter);
+  return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="${uid}bg" cx="50%" cy="50%" r="65%">
+        <stop offset="0%" stop-color="${th.bg1}"/>
+        <stop offset="100%" stop-color="${th.bg2}"/>
+      </radialGradient>
+    </defs>
+    <rect width="200" height="336" rx="14" fill="url(#${uid}bg)"/>
+    <rect x="8" y="8" width="184" height="320" rx="10" fill="none" stroke="${th.accent}" stroke-width="1.6" opacity="0.88"/>
+    <rect x="15" y="15" width="170" height="306" rx="7" fill="none" stroke="${th.accent}" stroke-width="0.8" opacity="0.5"/>
+    <path d="M15,44 Q44,44 44,15 M185,44 Q156,44 156,15 M15,292 Q44,292 44,321 M185,292 Q156,292 156,321" fill="none" stroke="${th.accent}" stroke-width="1.2" opacity="0.72"/>
+    <circle cx="100" cy="168" r="58" fill="none" stroke="${th.accent}" stroke-width="1.3" opacity="0.78"/>
+    <circle cx="100" cy="168" r="50" fill="none" stroke="${th.accent}" stroke-width="0.7" stroke-dasharray="3 4" opacity="0.65"/>
+    <polygon points="100,118 111,154 148,168 111,182 100,218 89,182 52,168 89,154" fill="${th.accent}" opacity="0.9"/>
+    <polygon points="100,134 107,158 130,168 107,178 100,202 93,178 70,168 93,158" fill="${th.accent2}" opacity="0.95"/>
+    <circle cx="100" cy="168" r="7" fill="${th.bg2}" stroke="${th.accent2}" stroke-width="1.5"/>
+    <path d="M88,78 A14,14 0 1,0 112,78 A11,11 0 1,1 88,78 Z" fill="${th.accent2}" opacity="0.9"/>
+    <path d="M88,258 A14,14 0 1,1 112,258 A11,11 0 1,0 88,258 Z" fill="${th.accent2}" opacity="0.9"/>
+    <circle cx="42" cy="78" r="2.2" fill="${th.accent2}" opacity="0.8"/>
+    <circle cx="158" cy="78" r="2.2" fill="${th.accent2}" opacity="0.8"/>
+    <circle cx="42" cy="258" r="2.2" fill="${th.accent2}" opacity="0.8"/>
+    <circle cx="158" cy="258" r="2.2" fill="${th.accent2}" opacity="0.8"/>
+    <circle cx="100" cy="40" r="2.6" fill="${th.accent}"/>
+    <circle cx="100" cy="296" r="2.6" fill="${th.accent}"/>
+  </svg>`;
+}
+
+function getMajorScene(id, uid) {
+  // Unique colorful Art-Nouveau stained-glass scene for each of the 22 Major Arcana
+  const palettes = [
+    ["#1a5c9e","#f5b041","#fdebd0"], // 0 Fool
+    ["#5b1a3d","#d94f3d","#f7dc6f"], // 1 Magician
+    ["#141e46","#2e4f8f","#a9cce3"], // 2 High Priestess
+    ["#1d5e3a","#52be80","#f9e79f"], // 3 Empress
+    ["#6e1414","#c0392b","#f5b041"], // 4 Emperor
+    ["#3b2a54","#8e6bb5","#f5d78e"], // 5 Hierophant
+    ["#7b2459","#e87a90","#fdebd0"], // 6 Lovers
+    ["#12274b","#2980b9","#f7dc6f"], // 7 Chariot
+    ["#7d3c0e","#e67e22","#fef3c7"], // 8 Strength
+    ["#10192b","#2c3e50","#f4d03f"], // 9 Hermit
+    ["#2c1654","#6c3483","#f8c471"], // 10 Wheel
+    ["#1b3a4b","#2e86ab","#f4d35e"], // 11 Justice
+    ["#16384d","#4895ef","#d0f0fd"], // 12 Hanged Man
+    ["#12121f","#3d2c4a","#f39c12"], // 13 Death
+    ["#114b5f","#45b7aa","#ffd166"], // 14 Temperance
+    ["#290a18","#7a1728","#f39c12"], // 15 Devil
+    ["#19172e","#5c2040","#ffd166"], // 16 Tower
+    ["#0c1e3e","#1f6aa5","#a8e6ff"], // 17 Star
+    ["#13183d","#3a3e78","#d8ccf2"], // 18 Moon
+    ["#9c4200","#f39c12","#fff3b0"], // 19 Sun
+    ["#242454","#6258a8","#ffe599"], // 20 Judgement
+    ["#0f3b4a","#239b86","#fce38a"]  // 21 World
+  ];
+  const [c1, c2, c3] = palettes[id] || palettes[0];
+  let art = "";
+  switch (id) {
+    case 0: // Fool: radiant sun, cliff, white rose & dog silhouette
+      art = `<circle cx="145" cy="76" r="26" fill="${c3}" opacity="0.95"/>
+             <path d="M18,225 L98,175 L128,235 L18,235 Z" fill="#2c3e50"/>
+             <path d="M18,235 L182,235 L182,248 L18,248 Z" fill="#182236"/>
+             <circle cx="88" cy="148" r="14" fill="#ffe6a3"/>
+             <path d="M74,195 L88,162 L106,192" stroke="#f7dc6f" stroke-width="5" fill="none" stroke-linecap="round"/>
+             <circle cx="115" cy="130" r="8" fill="#ffffff" opacity="0.92"/>
+             <path d="M126,204 Q138,195 148,205 L145,220 L125,220 Z" fill="#ecf0f1"/>`;
+      break;
+    case 1: // Magician: infinity, altar, 4 elemental tokens
+      art = `<path d="M72,78 C72,62 98,62 100,78 C102,94 128,94 128,78 C128,62 102,62 100,78 C98,94 72,94 72,78 Z" fill="none" stroke="${c3}" stroke-width="3.5"/>
+             <line x1="100" y1="105" x2="100" y2="178" stroke="#ffe6a3" stroke-width="4" stroke-linecap="round"/>
+             <rect x="44" y="192" width="112" height="14" rx="4" fill="#8e5b2b" stroke="#f7dc6f" stroke-width="1.2"/>
+             <circle cx="62" cy="182" r="7" fill="#f5b041"/>
+             <polygon points="88,174 94,188 82,188" fill="#5dade2"/>
+             <line x1="114" y1="173" x2="114" y2="189" stroke="#e5e7e9" stroke-width="3"/>
+             <circle cx="138" cy="182" r="7" fill="none" stroke="#f7dc6f" stroke-width="2.5"/>`;
+      break;
+    case 2: // High Priestess: B & J pillars, veil, crescent moon
+      art = `<rect x="30" y="64" width="24" height="170" rx="3" fill="#101424" stroke="#d4af37" stroke-width="1.4"/>
+             <rect x="146" y="64" width="24" height="170" rx="3" fill="#e8edf5" stroke="#d4af37" stroke-width="1.4"/>
+             <text x="42" y="146" text-anchor="middle" fill="#e8edf5" font-size="16" font-weight="bold">B</text>
+             <text x="158" y="146" text-anchor="middle" fill="#101424" font-size="16" font-weight="bold">J</text>
+             <circle cx="100" cy="116" r="24" fill="${c3}" opacity="0.88"/>
+             <path d="M78,196 A26,26 0 1,0 122,196 A20,20 0 1,1 78,196 Z" fill="#ffe6a3"/>`;
+      break;
+    case 3: // Empress: Venus emblem, crown of stars, golden wheat
+      art = `<circle cx="100" cy="126" r="30" fill="none" stroke="${c3}" stroke-width="4.5"/>
+             <line x1="100" y1="156" x2="100" y2="206" stroke="${c3}" stroke-width="4.5"/>
+             <line x1="80" y1="184" x2="120" y2="184" stroke="${c3}" stroke-width="4.5"/>
+             <circle cx="70" cy="76" r="4" fill="#fff3b0"/><circle cx="100" cy="66" r="5" fill="#fff3b0"/><circle cx="130" cy="76" r="4" fill="#fff3b0"/>
+             <path d="M44,232 Q62,192 52,162 M156,232 Q138,192 148,162" stroke="#f7dc6f" stroke-width="3" fill="none"/>`;
+      break;
+    case 4: // Emperor: throne, orb & scepter, ram peak
+      art = `<polygon points="100,60 156,110 156,228 44,228 44,110" fill="rgba(20,8,8,0.45)" stroke="#f5b041" stroke-width="2"/>
+             <polygon points="68,108 82,82 100,98 118,82 132,108" fill="#f7dc6f"/>
+             <circle cx="100" cy="156" r="22" fill="#e74c3c" stroke="#f7dc6f" stroke-width="3"/>
+             <line x1="100" y1="134" x2="100" y2="178" stroke="#f7dc6f" stroke-width="2.5"/>
+             <line x1="78" y1="156" x2="122" y2="156" stroke="#f7dc6f" stroke-width="2.5"/>`;
+      break;
+    case 5: // Hierophant: triple crown & crossed golden keys
+      art = `<path d="M74,98 L126,98 L118,68 L82,68 Z" fill="#f5d78e"/>
+             <rect x="82" y="102" width="36" height="8" rx="3" fill="#e4c171"/>
+             <line x1="62" y1="196" x2="138" y2="134" stroke="#f7dc6f" stroke-width="5" stroke-linecap="round"/>
+             <line x1="138" y1="196" x2="62" y2="134" stroke="#d5dbdb" stroke-width="5" stroke-linecap="round"/>
+             <circle cx="66" cy="193" r="11" fill="none" stroke="#f7dc6f" stroke-width="3.5"/>
+             <circle cx="134" cy="193" r="11" fill="none" stroke="#d5dbdb" stroke-width="3.5"/>`;
+      break;
+    case 6: // Lovers: golden sun above twin radiant hearts/stars
+      art = `<circle cx="100" cy="86" r="24" fill="#ffe6a3"/>
+             <path d="M100,196 C100,196 54,164 54,138 C54,122 68,114 82,122 C91,127 97,134 100,140 C103,134 109,127 118,122 C132,114 146,122 146,138 C146,164 100,196 100,196 Z" fill="#ff758f" stroke="#ffe6a3" stroke-width="2.5"/>
+             <circle cx="62" cy="212" r="12" fill="#f7dc6f" opacity="0.8"/>
+             <circle cx="138" cy="212" r="12" fill="#a9cce3" opacity="0.8"/>`;
+      break;
+    case 7: // Chariot: starry canopy, winged emblem, wheels
+      art = `<rect x="46" y="64" width="108" height="32" rx="6" fill="#0f1f40" stroke="#f7dc6f" stroke-width="1.6"/>
+             <circle cx="70" cy="80" r="3" fill="#fff3b0"/><circle cx="100" cy="76" r="4" fill="#fff3b0"/><circle cx="130" cy="80" r="3" fill="#fff3b0"/>
+             <polygon points="100,112 138,142 126,204 74,204 62,142" fill="rgba(247,220,111,0.22)" stroke="#f7dc6f" stroke-width="2.4"/>
+             <circle cx="52" cy="198" r="18" fill="none" stroke="#f7dc6f" stroke-width="3.5"/>
+             <circle cx="148" cy="198" r="18" fill="none" stroke="#f7dc6f" stroke-width="3.5"/>`;
+      break;
+    case 8: // Strength: infinity halo & golden lion sun
+      art = `<path d="M74,78 C74,64 98,64 100,78 C102,92 126,92 126,78 C126,64 102,64 100,78 C98,92 74,92 74,78 Z" fill="none" stroke="#fff3b0" stroke-width="3.5"/>
+             <circle cx="100" cy="156" r="44" fill="#f39c12" opacity="0.9"/>
+             <circle cx="100" cy="156" r="28" fill="#fef3c7"/>
+             <polygon points="100,110 108,136 134,136 113,152 121,178 100,162 79,178 87,152 66,136 92,136" fill="#d35400" opacity="0.82"/>`;
+      break;
+    case 9: // Hermit: mountain peak & glowing lantern star
+      art = `<polygon points="22,238 96,132 178,238" fill="#1b263b" stroke="#5d6d7e" stroke-width="1.5"/>
+             <circle cx="100" cy="108" r="30" fill="rgba(244,208,63,0.25)"/>
+             <polygon points="100,82 106,101 126,108 106,115 100,134 94,115 74,108 94,101" fill="#fff3b0"/>
+             <line x1="100" y1="138" x2="100" y2="218" stroke="#c9a45c" stroke-width="3.5"/>`;
+      break;
+    case 10: // Wheel of Fortune: 8-spoked golden wheel
+      art = `<circle cx="100" cy="150" r="56" fill="rgba(248,196,113,0.16)" stroke="#f8c471" stroke-width="4"/>
+             <circle cx="100" cy="150" r="38" fill="none" stroke="#ffe6a3" stroke-width="2"/>
+             <circle cx="100" cy="150" r="10" fill="#ffe6a3"/>
+             <line x1="100" y1="94" x2="100" y2="206" stroke="#f8c471" stroke-width="2.2"/>
+             <line x1="44" y1="150" x2="156" y2="150" stroke="#f8c471" stroke-width="2.2"/>
+             <line x1="60" y1="110" x2="140" y2="190" stroke="#f8c471" stroke-width="2.2"/>
+             <line x1="140" y1="110" x2="60" y2="190" stroke="#f8c471" stroke-width="2.2"/>`;
+      break;
+    case 11: // Justice: upright sword & balanced scales
+      art = `<line x1="100" y1="64" x2="100" y2="218" stroke="#eef4fa" stroke-width="5" stroke-linecap="round"/>
+             <line x1="78" y1="194" x2="122" y2="194" stroke="#f4d35e" stroke-width="4.5" stroke-linecap="round"/>
+             <line x1="48" y1="126" x2="152" y2="126" stroke="#f4d35e" stroke-width="3.5"/>
+             <path d="M48,126 L36,162 L60,162 Z" fill="rgba(244,211,94,0.85)"/>
+             <path d="M152,126 L140,162 L164,162 Z" fill="rgba(244,211,94,0.85)"/>`;
+      break;
+    case 12: // Hanged Man: T-cross & radiant inverted halo
+      art = `<line x1="42" y1="74" x2="158" y2="74" stroke="#c89f5d" stroke-width="7" stroke-linecap="round"/>
+             <line x1="100" y1="74" x2="100" y2="178" stroke="#d0f0fd" stroke-width="3.5"/>
+             <circle cx="100" cy="196" r="24" fill="rgba(255,230,163,0.32)" stroke="#ffe6a3" stroke-width="2.5"/>
+             <circle cx="100" cy="196" r="11" fill="#ffe6a3"/>
+             <polygon points="100,118 124,158 76,158" fill="none" stroke="#9be3ff" stroke-width="3"/>`;
+      break;
+    case 13: // Death: rising golden sun between twin towers & mystic rose
+      art = `<circle cx="100" cy="196" r="36" fill="#f39c12"/>
+             <rect x="26" y="138" width="26" height="96" fill="#181224" stroke="#9b7bb8" stroke-width="1.2"/>
+             <rect x="148" y="138" width="26" height="96" fill="#181224" stroke="#9b7bb8" stroke-width="1.2"/>
+             <circle cx="100" cy="108" r="24" fill="none" stroke="#f8f9fa" stroke-width="2.5"/>
+             <circle cx="100" cy="108" r="10" fill="#f8f9fa"/>`;
+      break;
+    case 14: // Temperance: two golden chalices pouring luminous stream + rainbow
+      art = `<path d="M40,112 A60,60 0 0,1 160,112" fill="none" stroke="#ffd166" stroke-width="5"/>
+             <path d="M48,112 A52,52 0 0,1 152,112" fill="none" stroke="#ef476f" stroke-width="4"/>
+             <path d="M56,112 A44,44 0 0,1 144,112" fill="none" stroke="#4cc9f0" stroke-width="4"/>
+             <polygon points="48,126 78,126 68,154 58,154" fill="#ffd166"/>
+             <polygon points="122,188 152,188 142,216 132,216" fill="#ffd166"/>
+             <path d="M68,144 Q100,152 132,196" fill="none" stroke="#a8f0ff" stroke-width="5" stroke-linecap="round"/>`;
+      break;
+    case 15: // Devil: inverted pentagram & golden flame with broken link
+      art = `<circle cx="100" cy="144" r="46" fill="none" stroke="#f39c12" stroke-width="2.5"/>
+             <polygon points="100,188 72,108 140,158 60,158 128,108" fill="none" stroke="#ff6b6b" stroke-width="2.8"/>
+             <ellipse cx="78" cy="212" rx="16" ry="8" fill="none" stroke="#d4af37" stroke-width="3"/>
+             <ellipse cx="122" cy="212" rx="16" ry="8" fill="none" stroke="#d4af37" stroke-width="3"/>`;
+      break;
+    case 16: // Tower: stone spire struck by golden lightning bolt
+      art = `<rect x="74" y="108" width="52" height="128" fill="#2c243d" stroke="#a29bfe" stroke-width="1.8"/>
+             <polygon points="68,108 132,108 120,86 80,86" fill="#f1c40f"/>
+             <polyline points="154,56 108,112 128,116 84,174" fill="none" stroke="#ffe66d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+             <circle cx="52" cy="126" r="4" fill="#ff7675"/><circle cx="152" cy="154" r="4" fill="#ffe66d"/>`;
+      break;
+    case 17: // Star: great 8-pointed star, seven lesser stars, shimmering pool
+      art = `<polygon points="100,74 109,112 146,120 109,128 100,166 91,128 54,120 91,112" fill="#ffe6a3"/>
+             <circle cx="52" cy="86" r="4" fill="#a8e6ff"/><circle cx="148" cy="86" r="4" fill="#a8e6ff"/>
+             <circle cx="42" cy="138" r="3.5" fill="#fff3b0"/><circle cx="158" cy="138" r="3.5" fill="#fff3b0"/>
+             <ellipse cx="100" cy="210" rx="64" ry="18" fill="rgba(116,220,255,0.38)" stroke="#a8e6ff" stroke-width="1.5"/>`;
+      break;
+    case 18: // Moon: glowing full-crescent moon, twin towers, winding path
+      art = `<circle cx="100" cy="96" r="30" fill="#fff3b0"/>
+             <circle cx="110" cy="92" r="24" fill="${c1}"/>
+             <rect x="34" y="140" width="24" height="82" fill="#202554" stroke="#b8b5ff" stroke-width="1.5"/>
+             <rect x="142" y="140" width="24" height="82" fill="#202554" stroke="#b8b5ff" stroke-width="1.5"/>
+             <path d="M100,236 Q84,200 104,172 Q116,154 100,136" fill="none" stroke="#e2d9ff" stroke-width="5" stroke-linecap="round"/>`;
+      break;
+    case 19: // Sun: radiant golden sun & sunflowers
+      art = `<circle cx="100" cy="116" r="36" fill="#fff3b0" stroke="#f39c12" stroke-width="4"/>
+             <g stroke="#ffe066" stroke-width="3.5" stroke-linecap="round">
+               <line x1="100" y1="60" x2="100" y2="74"/><line x1="100" y1="158" x2="100" y2="172"/>
+               <line x1="44" y1="116" x2="58" y2="116"/><line x1="142" y1="116" x2="156" y2="116"/>
+               <line x1="60" y1="76" x2="70" y2="86"/><line x1="130" y1="146" x2="140" y2="156"/>
+               <line x1="140" y1="76" x2="130" y2="86"/><line x1="70" y1="146" x2="60" y2="156"/>
+             </g>
+             <circle cx="62" cy="204" r="14" fill="#f1c40f"/><circle cx="62" cy="204" r="6" fill="#6e2c00"/>
+             <circle cx="138" cy="204" r="14" fill="#f1c40f"/><circle cx="138" cy="204" r="6" fill="#6e2c00"/>`;
+      break;
+    case 20: // Judgement: celestial trumpet, wings & rising light
+      art = `<path d="M100,118 C64,86 38,94 34,128 C64,126 84,132 100,144 C116,132 136,126 166,128 C162,94 136,86 100,118 Z" fill="#ffe599" opacity="0.9"/>
+             <polygon points="100,66 112,118 88,118" fill="#f7dc6f"/>
+             <path d="M62,216 Q100,174 138,216" fill="none" stroke="#d4c6ff" stroke-width="4"/>
+             <circle cx="100" cy="182" r="12" fill="#fff3b0"/>`;
+      break;
+    default: // 21 World: laurel wreath & four corner gems
+      art = `<ellipse cx="100" cy="150" rx="46" ry="64" fill="none" stroke="#58d68d" stroke-width="8" stroke-dasharray="10 4"/>
+             <ellipse cx="100" cy="150" rx="34" ry="52" fill="rgba(252,227,138,0.16)" stroke="#fce38a" stroke-width="2"/>
+             <polygon points="100,116 112,146 100,184 88,146" fill="#ffe6a3"/>
+             <circle cx="44" cy="82" r="7" fill="#f5b041"/><circle cx="156" cy="82" r="7" fill="#5dade2"/>
+             <circle cx="44" cy="218" r="7" fill="#58d68d"/><circle cx="156" cy="218" r="7" fill="#ec7063"/>`;
+  }
+  return { c1, c2, c3, art };
+}
+
+function suitPipSVG(suit, x, y, s = 1) {
+  if (suit === "wands") {
+    return `<g transform="translate(${x},${y}) scale(${s})">
+      <rect x="-3" y="-17" width="6" height="34" rx="3" fill="#f5b041" stroke="#5e2c04" stroke-width="1"/>
+      <path d="M3,-8 Q11,-14 9,-4 Q5,-3 3,-6 Z" fill="#58d68d"/>
+      <path d="M-3,3 Q-11,-2 -9,8 Q-5,8 -3,5 Z" fill="#58d68d"/>
+      <circle cx="0" cy="-18" r="4" fill="#ffe66d"/>
+    </g>`;
+  }
+  if (suit === "cups") {
+    return `<g transform="translate(${x},${y}) scale(${s})">
+      <path d="M-11,-12 L11,-12 L8,2 Q0,10 -8,2 Z" fill="#ffe082" stroke="#16425b" stroke-width="1"/>
+      <rect x="-2" y="5" width="4" height="9" fill="#f4c45a"/>
+      <ellipse cx="0" cy="15" rx="9" ry="3" fill="#ffe082"/>
+      <path d="M-7,-8 Q0,-3 7,-8" fill="none" stroke="#64dfdf" stroke-width="2"/>
+    </g>`;
+  }
+  if (suit === "swords") {
+    return `<g transform="translate(${x},${y}) scale(${s})">
+      <polygon points="0,-19 4,8 -4,8" fill="#e8f4fc" stroke="#2c3e50" stroke-width="1"/>
+      <rect x="-11" y="7" width="22" height="3.5" rx="1.5" fill="#f4d35e"/>
+      <rect x="-2.2" y="10.5" width="4.4" height="7" fill="#8e5b2b"/>
+      <circle cx="0" cy="18.5" r="2.8" fill="#f4d35e"/>
+    </g>`;
+  }
+  // pentacles
+  return `<g transform="translate(${x},${y}) scale(${s})">
+    <circle cx="0" cy="0" r="14" fill="#f4c45a" stroke="#5e4312" stroke-width="1.3"/>
+    <circle cx="0" cy="0" r="11" fill="none" stroke="#fff3c4" stroke-width="0.9"/>
+    <polygon points="0,-9 2.6,-2.5 9.5,-2.5 4,2 6,8.5 0,4.6 -6,8.5 -4,2 -9.5,-2.5 -2.6,-2.5" fill="#1b4332"/>
+  </g>`;
+}
+
+function getMinorScene(card) {
+  const palettes = {
+    wands:     ["#5e1914", "#c85a17", "#ffe599"],
+    cups:      ["#0b2c44", "#1b7a8a", "#b8f2ff"],
+    swords:    ["#141d38", "#3a5683", "#dbeeff"],
+    pentacles: ["#0d3324", "#247a4f", "#f9e39b"]
+  };
+  const [c1, c2, c3] = palettes[card.suit];
+  const r = card.rank;
+  let art = `<path d="M18,220 Q100,196 182,220 L182,254 L18,254 Z" fill="rgba(7,10,20,0.34)"/>`;
+
+  if (r === 1) {
+    // Ace: glowing elemental halo + giant central emblem
+    art += `<circle cx="100" cy="148" r="56" fill="rgba(255,240,190,0.14)" stroke="${c3}" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="148" r="40" fill="rgba(255,240,190,0.18)"/>
+            ${suitPipSVG(card.suit, 100, 148, 2.35)}`;
+  } else if (r <= 10) {
+    // Pip layout grids for 2..10
+    const layouts = {
+      2: [[100,108],[100,190]],
+      3: [[100,92],[66,184],[134,184]],
+      4: [[66,106],[134,106],[66,190],[134,190]],
+      5: [[64,98],[136,98],[100,148],[64,198],[136,198]],
+      6: [[66,94],[134,94],[66,148],[134,148],[66,202],[134,202]],
+      7: [[64,90],[136,90],[100,124],[64,158],[136,158],[64,206],[136,206]],
+      8: [[64,86],[136,86],[64,128],[136,128],[64,170],[136,170],[64,212],[136,212]],
+      9: [[62,88],[100,88],[138,88],[62,148],[100,148],[138,148],[62,208],[100,208],[138,208]],
+      10:[[64,82],[136,82],[100,112],[64,136],[136,136],[64,176],[136,176],[100,198],[64,218],[136,218]]
+    };
+    const pts = layouts[r];
+    const scale = r <= 4 ? 1.15 : r <= 6 ? 1.0 : 0.84;
+    pts.forEach(([x, y]) => { art += suitPipSVG(card.suit, x, y, scale); });
+  } else {
+    // Court cards (Page 11, Knight 12, Queen 13, King 14): Crown + Heraldic Shield
+    const crown = r === 11
+      ? `<path d="M78,96 Q100,72 122,96 Z" fill="${c3}"/>`
+      : r === 12
+      ? `<polygon points="74,98 88,70 100,88 112,70 126,98" fill="${c3}"/>`
+      : r === 13
+      ? `<path d="M68,98 L76,72 L92,88 L100,66 L108,88 L124,72 L132,98 Z" fill="${c3}"/>`
+      : `<path d="M64,100 L70,68 L86,86 L100,60 L114,86 L130,68 L136,100 Z" fill="#ffe680" stroke="#7d5314" stroke-width="1.2"/>`;
+    art += `${crown}
+            <path d="M56,112 L144,112 L144,170 Q144,212 100,232 Q56,212 56,170 Z" fill="rgba(10,14,28,0.52)" stroke="${c3}" stroke-width="2.6"/>
+            <path d="M64,120 L136,120 L136,168 Q136,204 100,221 Q64,204 64,168 Z" fill="none" stroke="${c3}" stroke-width="0.9" opacity="0.6"/>
+            ${suitPipSVG(card.suit, 100, 166, 1.85)}`;
+  }
+  return { c1, c2, c3, art };
+}
+
+function renderCardFrontSVG(card) {
+  const uid = "cf" + (++svgUidCounter);
+  const scene = card.arcana === "major" ? getMajorScene(card.id, uid) : getMinorScene(card);
+  return `
+  <svg viewBox="0 0 200 336" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${scene.c1}"/>
+        <stop offset="56%" stop-color="${scene.c2}"/>
+        <stop offset="100%" stop-color="${scene.c1}"/>
+      </linearGradient>
+      <radialGradient id="${uid}glow" cx="50%" cy="38%" r="55%">
+        <stop offset="0%" stop-color="${scene.c3}" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="${scene.c1}" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="${uid}clip">
+        <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z"/>
+      </clipPath>
+    </defs>
+
+    <!-- Card Base -->
+    <rect width="200" height="336" rx="14" fill="#0d1122"/>
+    <rect x="6" y="6" width="188" height="324" rx="11" fill="none" stroke="#e4c171" stroke-width="1.8"/>
+    <rect x="11" y="11" width="178" height="314" rx="8" fill="none" stroke="#e4c171" stroke-width="0.7" opacity="0.5"/>
+
+    <!-- Stained Glass Arch Window -->
+    <g clip-path="url(#${uid}clip)">
+      <rect x="18" y="20" width="164" height="244" fill="url(#${uid}bg)"/>
+      <rect x="18" y="20" width="164" height="244" fill="url(#${uid}glow)"/>
+      <!-- Subtle Stained-Glass Lead Lines -->
+      <line x1="100" y1="20" x2="100" y2="262" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+      <circle cx="100" cy="148" r="76" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+      ${scene.art}
+    </g>
+
+    <!-- Arch Gold Frame -->
+    <path d="M18,52 Q18,22 100,22 Q182,22 182,52 L182,262 L18,262 Z" fill="none" stroke="#e4c171" stroke-width="1.6"/>
+
+    <!-- Top Numeral Badge -->
+    <rect x="76" y="14" width="48" height="22" rx="11" fill="#101528" stroke="#e4c171" stroke-width="1.3"/>
+    <text x="100" y="29" text-anchor="middle" fill="#ffe6a3" font-size="11.5" font-family="Georgia, serif" font-weight="bold">${card.numeral}</text>
+
+    <!-- Bottom Name Plaque -->
+    <rect x="18" y="268" width="164" height="48" rx="7" fill="rgba(12,16,32,0.92)" stroke="#e4c171" stroke-width="1.1"/>
+    <text x="100" y="290" text-anchor="middle" fill="#ffe6a3" font-size="15" font-family="Noto Serif SC, Songti SC, serif" font-weight="bold" letter-spacing="1.5">${card.name}</text>
+    <text x="100" y="307" text-anchor="middle" fill="#aeb7d4" font-size="9.5" font-family="Georgia, serif" letter-spacing="0.6">${card.en}</text>
+  </svg>`;
+}
+
+// =========================================================
+// 5. UI RENDERING & FLOW
+// =========================================================
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function switchView(name) {
+  state.view = name;
+  ["viewSetup", "viewShuffle", "viewDraw", "viewReading"].forEach(id => $(id).classList.remove("active"));
+  $("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "instant" });
+  renderBottomBar();
+}
+
+function getActiveSpread() {
+  const base = SPREADS.find(s => s.id === state.spreadId) || SPREADS[0];
+  if (base.id === "custom") {
+    return {
+      ...base,
+      count: state.customCount,
+      slots: state.customLabels.slice(0, state.customCount).map((l, i) => l.trim() || `牌位 ${i + 1}`)
+    };
+  }
+  return base;
+}
+
+function initSetupUI() {
+  // Spread cards
+  const grid = $("spreadGrid");
+  grid.innerHTML = SPREADS.map(s => `
+    <div class="spread-card ${s.id === state.spreadId ? "selected" : ""}" data-id="${s.id}">
+      <div class="spread-top">
+        <span class="spread-name">${s.name}</span>
+        <span class="spread-count">${s.id === "custom" ? state.customCount : s.count}张</span>
+      </div>
+      <div class="spread-desc">${s.desc}</div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll(".spread-card").forEach(el => {
+    el.onclick = () => {
+      Haptics.tap();
+      state.spreadId = el.dataset.id;
+      initSetupUI();
+    };
+  });
+
+  const sp = getActiveSpread();
+  $("selectedSpreadHint").textContent = `${sp.name} · ${sp.count}张`;
+  $("customSpreadBox").classList.toggle("show", state.spreadId === "custom");
+  renderCustomLabels();
+
+  // Theme swatches
+  $("themeRow").innerHTML = Object.entries(BACK_THEMES).map(([k, v]) => `
+    <button class="theme-chip ${prefs.theme === k ? "active" : ""}" data-theme="${k}">
+      <span class="swatch" style="background:${v.swatch}"></span>
+      <span>${v.name}</span>
+    </button>
+  `).join("");
+
+  $("themeRow").querySelectorAll(".theme-chip").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      prefs.theme = btn.dataset.theme;
+      savePrefs();
+      initSetupUI();
+      showToast(`已切换牌背：${BACK_THEMES[prefs.theme].name}`);
+    };
+  });
+
+  // Segmented toggles
+  syncSegmented("deckModeSeg", prefs.deckMode);
+  syncSegmented("revModeSeg", prefs.revMode);
+  syncHeaderIcons();
+}
+
+function renderCustomLabels() {
+  $("customCountVal").textContent = state.customCount;
+  $("customCountRange").value = state.customCount;
+  const wrap = $("customLabelsGrid");
+  wrap.innerHTML = Array.from({ length: state.customCount }, (_, i) => `
+    <input class="custom-label-input" data-idx="${i}" value="${state.customLabels[i].replace(/"/g, '&quot;')}" placeholder="牌位 ${i + 1}" maxlength="16"/>
+  `).join("");
+  wrap.querySelectorAll("input").forEach(inp => {
+    inp.oninput = () => { state.customLabels[+inp.dataset.idx] = inp.value; };
+  });
+}
+
+function syncSegmented(id, val) {
+  $(id).querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.val === val));
+}
+
+function syncHeaderIcons() {
+  $("btnSound").textContent = prefs.sound ? "🔊" : "🔇";
+  $("btnSound").classList.toggle("off", !prefs.sound);
+  const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
+  $("btnHaptic").style.display = canVibrate ? "grid" : "none";
+  $("btnHaptic").classList.toggle("off", !prefs.haptic);
+}
+
+// Fisher-Yates shuffle
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startRitual() {
+  Haptics.shuffle();
+  Sound.shuffle();
+  state.question = $("questionInput").value.trim();
+  const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
+  state.shuffledDeck = shuffleArray(pool);
+  state.pickedIndices = [];
+  state.drawn = [];
+  state.savedCurrentReading = false;
+
+  // Render shuffle cards with active back theme
+  const backSVG = renderCardBackSVG(prefs.theme);
+  $("shuffleDeck").innerHTML = Array.from({ length: 5 }, () => `<div class="shuffle-card">${backSVG}</div>`).join("");
+  switchView("shuffle");
+
+  setTimeout(() => {
+    if (state.view === "shuffle") enterDrawStage();
+  }, 1550);
+}
+
+function enterDrawStage() {
+  const sp = getActiveSpread();
+  $("drawCountTotal").textContent = sp.count;
+  renderDrawProgress();
+
+  const backSVG = renderCardBackSVG(prefs.theme);
+  const rail = $("deckRail");
+  rail.innerHTML = state.shuffledDeck.map((_, idx) => {
+    const tilt = ((idx % 7) - 3) * 1.1;
+    return `<div class="pick-card" data-idx="${idx}" style="transform:rotate(${tilt}deg)">${backSVG}</div>`;
+  }).join("");
+
+  rail.querySelectorAll(".pick-card").forEach(el => {
+    el.onclick = () => pickCardAt(+el.dataset.idx, el);
+  });
+
+  switchView("draw");
+  // Center scroll slightly for comfortable thumb reach
+  setTimeout(() => { rail.scrollLeft = Math.max(0, (rail.scrollWidth - rail.clientWidth) * 0.25); }, 60);
+}
+
+function renderDrawProgress() {
+  const sp = getActiveSpread();
+  const n = state.pickedIndices.length;
+  $("drawCountNow").textContent = n;
+  $("drawNextSlot").textContent = n < sp.count
+    ? `请凭借直觉抽取第 ${n + 1} 张：${sp.slots[n]}`
+    : "选牌完成，即将展开牌阵…";
+
+  $("pickedSlotsBar").innerHTML = sp.slots.map((slot, i) => `
+    <div class="mini-slot ${i < n ? "filled" : ""}">${i < n ? "✦ " : ""}${slot}</div>
+  `).join("");
+}
+
+function pickCardAt(deckIdx, el) {
+  const sp = getActiveSpread();
+  if (state.pickedIndices.length >= sp.count) return;
+  if (state.pickedIndices.includes(deckIdx)) return;
+
+  Haptics.pick();
+  Sound.pick();
+  state.pickedIndices.push(deckIdx);
+  if (el) el.classList.add("picked");
+
+  const card = state.shuffledDeck[deckIdx];
+  const reversed = prefs.revMode === "both" ? Math.random() < 0.38 : false;
+  state.drawn.push({
+    card,
+    reversed,
+    flipped: false,
+    slotLabel: sp.slots[state.drawn.length]
+  });
+
+  renderDrawProgress();
+
+  if (state.pickedIndices.length === sp.count) {
+    setTimeout(() => enterReadingStage(), 420);
+  }
+}
+
+function quickAutoDraw() {
+  const sp = getActiveSpread();
+  const rail = $("deckRail");
+  const remaining = sp.count - state.pickedIndices.length;
+  const available = state.shuffledDeck
+    .map((_, i) => i)
+    .filter(i => !state.pickedIndices.includes(i));
+  const chosen = shuffleArray(available).slice(0, remaining);
+
+  chosen.forEach((deckIdx, step) => {
+    setTimeout(() => {
+      const el = rail.querySelector(`.pick-card[data-idx="${deckIdx}"]`);
+      pickCardAt(deckIdx, el);
+    }, step * 110);
+  });
+}
+
+// =========================================================
+// 6. READING STAGE & CELTIC CROSS SCALING
+// =========================================================
+function enterReadingStage(restoredFromHistory = false) {
+  const sp = getActiveSpread();
+  $("readingTitle").textContent = `${sp.name}（${state.drawn.length}张）`;
+  const qEl = $("readingQuestion");
+  if (state.question) {
+    qEl.textContent = `占卜问题：${state.question}`;
+    qEl.style.display = "block";
+  } else {
+    qEl.style.display = "none";
+  }
+
+  const isCeltic = state.drawn.length === 10 && state.spreadId === "celtic";
+  $("celticToggle").classList.toggle("show", isCeltic);
+  if (!isCeltic) state.celticMode = "grid";
+  syncSegmented("celticToggle", state.celticMode);
+
+  if (restoredFromHistory) state.savedCurrentReading = true;
+
+  renderSpreadBoard();
+  renderMeaningList();
+  switchView("reading");
+}
+
+function buildCardSlotHTML(item, idx, extraClass = "") {
+  const backSVG = renderCardBackSVG(prefs.theme);
+  const frontSVG = renderCardFrontSVG(item.card);
+  const caption = item.flipped
+    ? `<div class="card-title-line">${item.card.name}</div>
+       <span class="orient-badge ${item.reversed ? "rev" : "up"}">${item.reversed ? "逆位" : "正位"} · ${item.card.element}</span>`
+    : `<div class="tap-hint">轻触翻牌</div>`;
+
+  return `
+    <div class="card-slot ${extraClass}" data-idx="${idx}">
+      <div class="slot-tag">${item.slotLabel}</div>
+      <div class="tarot-card-3d ${item.flipped ? "flipped" : ""}" data-idx="${idx}">
+        <div class="tarot-card-inner">
+          <div class="card-face card-back">${backSVG}</div>
+          <div class="card-face card-front">
+            <div class="card-art-wrap ${item.reversed ? "is-reversed" : ""}">${frontSVG}</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-caption">${caption}</div>
+    </div>
+  `;
+}
+
+function renderSpreadBoard() {
+  const n = state.drawn.length;
+  const isClassicCeltic = state.spreadId === "celtic" && n === 10 && state.celticMode === "classic";
+  const board = $("spreadBoard");
+  const celticWrap = $("celticClassicWrap");
+
+  if (isClassicCeltic) {
+    board.style.display = "none";
+    celticWrap.classList.add("show");
+    const cc = $("celticClassic");
+    cc.innerHTML = state.drawn.map((item, idx) => buildCardSlotHTML(item, idx, `cc-${idx}`)).join("");
+    scaleCelticBoard();
+    bindCardSlotEvents(cc);
+  } else {
+    celticWrap.classList.remove("show");
+    board.style.display = "grid";
+    board.className = "spread-board" + (n === 1 ? " single" : n === 3 ? " cols-3" : n === 5 ? " cols-5" : "");
+    board.innerHTML = state.drawn.map((item, idx) => buildCardSlotHTML(item, idx)).join("");
+    bindCardSlotEvents(board);
+  }
+
+  const allFlipped = state.drawn.every(d => d.flipped);
+  $("readingTipBox").textContent = allFlipped
+    ? "点击任意卡牌可放大欣赏高清彩绘与完整牌义（支持左右滑动切换）"
+    : "轻触牌背逐张揭晓命运指引，或点击下方「一键翻开全部」";
+  renderBottomBar();
+}
+
+function scaleCelticBoard() {
+  const wrap = $("celticClassicWrap");
+  const cc = $("celticClassic");
+  const avail = wrap.clientWidth - 4;
+  if (avail > 0 && avail < 620) {
+    const sc = avail / 620;
+    cc.style.transform = `scale(${sc})`;
+    cc.style.marginBottom = `${Math.round(760 * (sc - 1))}px`;
+  } else {
+    cc.style.transform = "none";
+    cc.style.marginBottom = "0px";
+  }
+}
+
+function bindCardSlotEvents(container) {
+  container.querySelectorAll(".tarot-card-3d").forEach(el => {
+    el.onclick = () => {
+      const idx = +el.dataset.idx;
+      const item = state.drawn[idx];
+      if (!item.flipped) {
+        flipSingleCard(idx);
+      } else {
+        Haptics.tap();
+        openDetailModal(idx);
+      }
+    };
+  });
+}
+
+function flipSingleCard(idx) {
+  const item = state.drawn[idx];
+  if (!item || item.flipped) return;
+  item.flipped = true;
+  if (item.reversed) Haptics.flipRev(); else Haptics.flipUp();
+  Sound.flip(item.reversed);
+
+  renderSpreadBoard();
+  renderMeaningList();
+  checkAllFlipped();
+}
+
+function flipAllCards() {
+  const unflipped = state.drawn.map((d, i) => (!d.flipped ? i : -1)).filter(i => i >= 0);
+  if (!unflipped.length) return;
+  unflipped.forEach((idx, step) => {
+    setTimeout(() => {
+      state.drawn[idx].flipped = true;
+      Sound.flip(state.drawn[idx].reversed);
+      if (step === 0) Haptics.flipUp();
+      renderSpreadBoard();
+      renderMeaningList();
+      if (step === unflipped.length - 1) checkAllFlipped();
+    }, step * 150);
+  });
+}
+
+function checkAllFlipped() {
+  if (state.drawn.length && state.drawn.every(d => d.flipped)) {
+    setTimeout(() => {
+      Sound.complete();
+      Haptics.complete();
+    }, 260);
+    if (!state.savedCurrentReading) {
+      persistCurrentReading();
+    }
+  }
+}
+
+function persistCurrentReading() {
+  state.savedCurrentReading = true;
+  const sp = getActiveSpread();
+  const list = getHistory();
+  const entry = {
+    id: Date.now(),
+    time: new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
+    spreadId: state.spreadId,
+    spreadName: sp.name,
+    question: state.question,
+    cards: state.drawn.map(d => ({
+      id: d.card.id,
+      reversed: d.reversed,
+      slotLabel: d.slotLabel
+    }))
+  };
+  list.unshift(entry);
+  saveHistory(list);
+}
+
+function renderMeaningList() {
+  const flippedItems = state.drawn
+    .map((d, idx) => ({ ...d, idx }))
+    .filter(d => d.flipped);
+
+  if (!flippedItems.length) {
+    $("meaningList").innerHTML = "";
+    return;
+  }
+
+  $("meaningList").innerHTML = flippedItems.map(item => `
+    <div class="meaning-item" data-idx="${item.idx}">
+      <div class="meaning-head">
+        <div>
+          <div class="meaning-pos">${item.slotLabel}</div>
+          <div class="meaning-name">${item.card.name} · ${item.card.en}</div>
+        </div>
+        <span class="orient-badge ${item.reversed ? "rev" : "up"}">${item.reversed ? "逆位" : "正位"}</span>
+      </div>
+      <div class="meaning-kw">关键词：${item.card.keywords}</div>
+      <div class="meaning-body">${item.reversed ? item.card.reversed : item.card.upright}</div>
+      <div class="meaning-advice">✦ 指引：${item.card.advice}</div>
+    </div>
+  `).join("");
+
+  $("meaningList").querySelectorAll(".meaning-item").forEach(el => {
+    el.onclick = () => {
+      Haptics.tap();
+      openDetailModal(+el.dataset.idx);
+    };
+  });
+}
+
+function renderBottomBar() {
+  const bar = $("bottomBar");
+  const inner = $("bottomBarInner");
+
+  if (state.view === "draw") {
+    bar.classList.add("show");
+    inner.innerHTML = `
+      <button class="btn-secondary" id="bbBackSetup">重新设置</button>
+      <button class="btn-primary" id="bbQuickDraw">✦ 随机代抽剩余牌</button>
+    `;
+    $("bbBackSetup").onclick = () => { Haptics.tap(); switchView("setup"); };
+    $("bbQuickDraw").onclick = () => { Haptics.tap(); quickAutoDraw(); };
+  } else if (state.view === "reading") {
+    const allFlipped = state.drawn.every(d => d.flipped);
+    bar.classList.add("show");
+    inner.innerHTML = `
+      <button class="btn-secondary" id="bbNewDraw">新占卜</button>
+      ${allFlipped
+        ? `<button class="btn-primary" id="bbCopyResult">📋 一键复制完整解读</button>`
+        : `<button class="btn-primary" id="bbFlipAll">✦ 一键翻开全部卡牌</button>`}
+    `;
+    $("bbNewDraw").onclick = () => { Haptics.tap(); switchView("setup"); };
+    if (allFlipped) {
+      $("bbCopyResult").onclick = copyReadingText;
+    } else {
+      $("bbFlipAll").onclick = flipAllCards;
+    }
+  } else {
+    bar.classList.remove("show");
+  }
+}
+
+// Clipboard with Android WebView fallback
+function copyReadingText() {
+  Haptics.tap();
+  const sp = getActiveSpread();
+  const lines = [
+    `【星穹塔罗 · ${sp.name}】`,
+    state.question ? `占卜问题：${state.question}` : null,
+    `时间：${new Date().toLocaleString("zh-CN")}`,
+    "------------------------"
+  ].filter(Boolean);
+
+  state.drawn.forEach((d, i) => {
+    const orient = d.reversed ? "逆位" : "正位";
+    lines.push(`${i + 1}. [${d.slotLabel}] ${d.card.name}（${orient}）`);
+    lines.push(`   关键词：${d.card.keywords}`);
+    lines.push(`   解读：${d.reversed ? d.card.reversed : d.card.upright}`);
+    lines.push(`   建议：${d.card.advice}`);
+  });
+  const text = lines.join("\n");
+
+  const fallbackCopy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("已复制完整占卜解读");
+    } catch (e) {
+      showToast("复制失败，请长按文本复制");
+    }
+    document.body.removeChild(ta);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast("已复制完整占卜解读"))
+      .catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+// =========================================================
+// 7. HIGH-RES DETAIL MODAL (WITH SWIPE SUPPORT)
+// =========================================================
+function openDetailModal(idx) {
+  state.modalIdx = idx;
+  renderDetailModal();
+  $("detailModalBackdrop").classList.add("open");
+}
+
+function renderDetailModal() {
+  const item = state.drawn[state.modalIdx];
+  if (!item) return;
+  $("modalSlotLabel").textContent = `${state.modalIdx + 1}/${state.drawn.length} · ${item.slotLabel}`;
+  $("modalArtStage").innerHTML = `<div class="card-art-wrap ${item.reversed ? "is-reversed" : ""}">${renderCardFrontSVG(item.card)}</div>`;
+  $("modalTitle").textContent = item.card.name;
+  $("modalEn").textContent = `${item.card.numeral} · ${item.card.en}`;
+  $("modalBadges").innerHTML = `
+    <span class="orient-badge ${item.reversed ? "rev" : "up"}">${item.reversed ? "逆位 Reversed" : "正位 Upright"}</span>
+    <span class="elem-badge">${item.card.element}元素</span>
+  `;
+  $("modalKeywords").textContent = item.card.keywords;
+  $("modalMeaningTitle").textContent = item.reversed ? "逆位深度解读" : "正位深度解读";
+  $("modalMeaning").textContent = item.reversed ? item.card.reversed : item.card.upright;
+  $("modalAdvice").textContent = item.card.advice;
+
+  const onlyOne = state.drawn.length <= 1;
+  $("modalPrevBtn").style.visibility = onlyOne ? "hidden" : "visible";
+  $("modalNextBtn").style.visibility = onlyOne ? "hidden" : "visible";
+}
+
+function stepModal(delta) {
+  const len = state.drawn.length;
+  if (len <= 1) return;
+  Haptics.tap();
+  let next = (state.modalIdx + delta + len) % len;
+  // Auto-flip if navigating to unflipped card
+  if (!state.drawn[next].flipped) {
+    state.drawn[next].flipped = true;
+    renderSpreadBoard();
+    renderMeaningList();
+    checkAllFlipped();
+  }
+  state.modalIdx = next;
+  renderDetailModal();
+}
+
+// Touch swipe on modal
+let touchStartX = 0;
+$("detailModal").addEventListener("touchstart", e => {
+  touchStartX = e.changedTouches[0].clientX;
+}, { passive: true });
+$("detailModal").addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 55) stepModal(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+// =========================================================
+// 8. HISTORY DRAWER
+// =========================================================
+function openHistoryDrawer() {
+  Haptics.tap();
+  const list = getHistory();
+  const box = $("historyList");
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:48px 12px;font-size:13px;">暂无占卜记录<br/><span style="font-size:11.5px;opacity:0.7;">完成一次翻牌后将自动保存在本地</span></div>`;
+  } else {
+    box.innerHTML = list.map(rec => `
+      <div class="history-card" data-id="${rec.id}">
+        <div class="history-top">
+          <span>${rec.spreadName} · ${rec.time}</span>
+          <button class="h-del" data-del="${rec.id}">删除</button>
+        </div>
+        ${rec.question ? `<div class="history-q">问：${rec.question}</div>` : ""}
+        <div class="history-chips">
+          ${rec.cards.map(c => {
+            const card = CARDS[c.id] || CARDS[0];
+            return `<span class="h-chip">${card.name}${c.reversed ? "(逆)" : ""}</span>`;
+          }).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    box.querySelectorAll(".h-del").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        Haptics.tap();
+        const id = +btn.dataset.del;
+        saveHistory(getHistory().filter(r => r.id !== id));
+        openHistoryDrawer();
+      };
+    });
+
+    box.querySelectorAll(".history-card").forEach(cardEl => {
+      cardEl.onclick = () => {
+        Haptics.tap();
+        const rec = getHistory().find(r => r.id === +cardEl.dataset.id);
+        if (!rec) return;
+        state.spreadId = rec.spreadId || "custom";
+        state.question = rec.question || "";
+        state.drawn = rec.cards.map(c => ({
+          card: CARDS[c.id] || CARDS[0],
+          reversed: !!c.reversed,
+          flipped: true,
+          slotLabel: c.slotLabel
+        }));
+        $("historyDrawerBackdrop").classList.remove("open");
+        enterReadingStage(true);
+      };
+    });
+  }
+  $("historyDrawerBackdrop").classList.add("open");
+}
+
+// =========================================================
+// 9. EVENT BINDINGS & STARFIELD
+// =========================================================
+$("brandHome").onclick = () => { Haptics.tap(); switchView("setup"); };
+$("btnStartRitual").onclick = startRitual;
+$("btnSound").onclick = () => {
+  prefs.sound = !prefs.sound;
+  savePrefs();
+  syncHeaderIcons();
+  Haptics.tap();
+  showToast(prefs.sound ? "神秘音效已开启" : "音效已静音");
+};
+$("btnHaptic").onclick = () => {
+  prefs.haptic = !prefs.haptic;
+  savePrefs();
+  syncHeaderIcons();
+  if (prefs.haptic) Haptics.pick();
+  showToast(prefs.haptic ? "触觉震动已开启" : "触觉震动已关闭");
+};
+$("btnHistory").onclick = openHistoryDrawer;
+$("historyCloseBtn").onclick = () => $("historyDrawerBackdrop").classList.remove("open");
+$("historyDrawerBackdrop").onclick = e => { if (e.target === $("historyDrawerBackdrop")) $("historyDrawerBackdrop").classList.remove("open"); };
+
+$("modalCloseBtn").onclick = () => $("detailModalBackdrop").classList.remove("open");
+$("detailModalBackdrop").onclick = e => { if (e.target === $("detailModalBackdrop")) $("detailModalBackdrop").classList.remove("open"); };
+$("modalPrevBtn").onclick = () => stepModal(-1);
+$("modalNextBtn").onclick = () => stepModal(1);
+
+$("customCountRange").oninput = e => {
+  state.customCount = +e.target.value;
+  renderCustomLabels();
+  $("selectedSpreadHint").textContent = `自由自定义 · ${state.customCount}张`;
+  const badge = document.querySelector('.spread-card[data-id="custom"] .spread-count');
+  if (badge) badge.textContent = `${state.customCount}张`;
+};
+
+$("deckModeSeg").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => { Haptics.tap(); prefs.deckMode = b.dataset.val; savePrefs(); syncSegmented("deckModeSeg", prefs.deckMode); };
+});
+$("revModeSeg").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => { Haptics.tap(); prefs.revMode = b.dataset.val; savePrefs(); syncSegmented("revModeSeg", prefs.revMode); };
+});
+$("celticToggle").querySelectorAll(".seg-btn").forEach(b => {
+  b.onclick = () => { Haptics.tap(); state.celticMode = b.dataset.val; syncSegmented("celticToggle", state.celticMode); renderSpreadBoard(); };
+});
+
+window.addEventListener("resize", () => {
+  if (state.view === "reading" && state.celticMode === "classic") scaleCelticBoard();
+});
+window.addEventListener("keydown", e => {
+  if (!$("detailModalBackdrop").classList.contains("open")) return;
+  if (e.key === "Escape") $("detailModalBackdrop").classList.remove("open");
+  if (e.key === "ArrowLeft") stepModal(-1);
+  if (e.key === "ArrowRight") stepModal(1);
+});
+
+// Subtle animated starfield canvas
+(function initStars() {
+  const c = $("starCanvas");
+  const ctx = c.getContext("2d");
+  let stars = [];
+  function resize() {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    stars = Array.from({ length: 55 }, () => ({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height,
+      r: Math.random() * 1.4 + 0.3,
+      p: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.015 + 0.005
+    }));
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const st of stars) {
+      st.p += st.s;
+      const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(st.p));
+      ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+initSetupUI();
+</script>
+</body>
+</html>
