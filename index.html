@@ -2364,6 +2364,470 @@ main {
   flex: 1;
 }
 
+
+/* ==================== v3.3 COMFORT, RESTRAINT & 4-TAB ARCHITECTURE CSS ==================== */
+/* Soften excessive gold borders across everyday containers; reserve gold strictly for active states & primary CTA */
+.panel {
+  background: rgba(255, 255, 255, 0.036);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.spread-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  padding: 11px 11px 10px;
+}
+.spread-card.selected {
+  border-color: rgba(228, 193, 113, 0.72);
+  background: linear-gradient(155deg, rgba(46, 39, 76, 0.78), rgba(22, 28, 54, 0.90));
+  box-shadow: 0 0 18px rgba(228, 193, 113, 0.16);
+}
+.spread-count {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #bba97b;
+}
+.spread-card.selected .spread-count {
+  background: rgba(228, 193, 113, 0.18);
+  border-color: rgba(228, 193, 113, 0.42);
+  color: var(--gold-bright);
+}
+.question-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 11px 13px;
+}
+.question-input:focus {
+  border-color: rgba(228, 193, 113, 0.6);
+  background: rgba(10, 14, 30, 0.85);
+}
+.icon-btn {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #dfc17b;
+}
+.icon-btn svg { width: 17px; height: 17px; display: block; }
+.icon-btn.off { opacity: 0.42; color: var(--text-sub); }
+
+.mode-switch-bar {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  padding: 4px;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.mode-tab-btn {
+  padding: 9px 10px;
+  font-size: 13.5px;
+}
+.mode-tab-btn.active {
+  background: rgba(228, 193, 113, 0.14);
+  border: 1px solid rgba(228, 193, 113, 0.48);
+  box-shadow: none;
+}
+
+.meaning-item, .energy-panel, .note-panel, .clarifier-panel {
+  background: rgba(255, 255, 255, 0.036);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.clarifier-panel { border-style: dashed; border-color: rgba(228, 193, 113, 0.28); }
+.theme-chip, .bgm-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.theme-chip.active, .bgm-chip.active {
+  background: rgba(228, 193, 113, 0.14);
+  border-color: rgba(228, 193, 113, 0.56);
+  box-shadow: none;
+}
+
+/* Monochrome Thin-Line Pill Buttons */
+.t-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cfd6eb;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s, border-color 0.2s, background 0.2s;
+}
+.t-pill:active { transform: scale(0.95); }
+.t-pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+.t-pill.gold {
+  color: var(--gold-bright);
+  background: rgba(228, 193, 113, 0.15);
+  border-color: rgba(228, 193, 113, 0.48);
+}
+
+/* Home Compact Config Summary Pill */
+.setup-summary-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.038);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.setup-summary-pill:active { background: rgba(228, 193, 113, 0.09); }
+.setup-summary-text {
+  font-size: 12px;
+  color: #b7c0d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+.setup-summary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Native 4-Tab Bottom Navigation Bar */
+.nav-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  padding: 6px 8px calc(var(--safe-bottom) + 6px);
+  background: rgba(7, 10, 20, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: none;
+  justify-content: center;
+}
+.nav-bar.show { display: flex; }
+.nav-bar-inner {
+  width: 100%;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.nav-tab {
+  border: none;
+  background: transparent;
+  color: #77819f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 11px;
+  transition: color 0.16s ease, transform 0.1s ease;
+}
+.nav-tab:active { transform: scale(0.93); }
+.nav-tab svg { width: 20px; height: 20px; }
+.nav-tab.active {
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Pure-Art Custom Image Card Mode (Edge-to-Edge Artwork) */
+.custom-art-card.pure-art .custom-art-frame,
+.custom-art-card.pure-art .custom-art-label {
+  display: none !important;
+}
+
+/* Sanctuary Preference Rows & Native Switch */
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pref-row:first-child { border-top: none; padding-top: 2px; }
+.pref-row:last-child { padding-bottom: 2px; }
+.pref-label-wrap { min-width: 0; flex: 1; }
+.pref-label-wrap span { display: block; font-size: 13px; color: var(--text-main); }
+.pref-label-wrap small { display: block; font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+
+.switch-btn {
+  width: 44px;
+  height: 25px;
+  border-radius: 99px;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+.switch-btn::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #f5f2ea;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.switch-btn.on { background: #cba04b; }
+.switch-btn.on::after { transform: translateX(19px); }
+
+/* Free Table Gesture Separation + Snap Dot Grid + Bidirectional Return Zone */
+.table-surface {
+  touch-action: pan-y !important;
+  border: 1.5px solid rgba(228, 193, 113, 0.34);
+  transition: height 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.table-surface.scroll-locked {
+  touch-action: none !important;
+  border-color: rgba(228, 193, 113, 0.62);
+}
+.table-surface.snap-grid::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  background-image: radial-gradient(rgba(228, 193, 113, 0.24) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  opacity: 0.52;
+  z-index: 0;
+}
+.table-card { z-index: 2; }
+.table-card.returning-src { opacity: 0.24; }
+.table-rail-card.lifting {
+  transform: translateY(-16px) scale(1.07) !important;
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 0 18px rgba(255, 230, 163, 0.55);
+  z-index: 30;
+}
+.table-deck-dock {
+  background: rgba(12, 18, 36, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.table-deck-dock.return-active {
+  border-color: rgba(235, 138, 152, 0.82);
+  background: rgba(56, 20, 32, 0.92);
+  box-shadow: 0 0 24px rgba(226, 125, 139, 0.35);
+}
+.table-return-banner {
+  display: none;
+  margin: 4px 10px 4px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(226, 125, 139, 0.18);
+  border: 1px dashed rgba(235, 138, 152, 0.65);
+  color: #ffb8c3;
+  font-size: 11.5px;
+  text-align: center;
+  font-weight: 600;
+}
+.table-deck-dock.return-active .table-return-banner { display: block; }
+.drag-ghost-card.return-mode {
+  border-color: #f39eab;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.72), 0 0 24px rgba(226, 125, 139, 0.58);
+}
+
+/* Bottom Action Sheet (Table More & Copy Options) */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(3, 5, 12, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-backdrop.open { display: flex; animation: fadeIn 0.18s ease; }
+.action-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(180deg, #151d38, #0b1022);
+  border-top: 1px solid rgba(228, 193, 113, 0.32);
+  border-radius: 22px 22px 0 0;
+  padding: 12px 16px calc(var(--safe-bottom) + 18px);
+  box-shadow: 0 -16px 46px rgba(0, 0, 0, 0.72);
+  animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 0 auto 12px;
+}
+.sheet-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--gold-bright);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sheet-tile {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  border-radius: 13px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sheet-tile:active { transform: scale(0.95); background: rgba(228, 193, 113, 0.12); }
+.sheet-tile.active {
+  border-color: rgba(228, 193, 113, 0.55);
+  background: rgba(228, 193, 113, 0.14);
+  color: var(--gold-bright);
+}
+.sheet-tile.danger { color: var(--danger); border-color: rgba(226, 125, 139, 0.28); }
+.sheet-tile svg { width: 18px; height: 18px; }
+
+.sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sheet-row-btn {
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sheet-row-btn:active { background: rgba(228, 193, 113, 0.12); }
+.sheet-row-btn.highlight {
+  border-color: rgba(228, 193, 113, 0.45);
+  background: rgba(228, 193, 113, 0.11);
+}
+.sheet-row-btn strong { display: block; font-size: 13.5px; color: var(--gold-bright); }
+.sheet-row-btn small { display: block; font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+
+/* Full-Screen History View + Personal Card-Fate Stats + Tags */
+.fate-stats-card {
+  background: linear-gradient(155deg, rgba(28, 36, 68, 0.68), rgba(14, 20, 38, 0.86));
+  border: 1px solid rgba(228, 193, 113, 0.24);
+  border-radius: 16px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+.fate-top-cards {
+  font-size: 12.5px;
+  color: #d6dff2;
+  margin: 6px 0 8px;
+  line-height: 1.5;
+}
+.fate-top-cards strong { color: var(--gold-bright); font-weight: 600; }
+.tag-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tag-chip {
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tag-chip.active {
+  background: rgba(228, 193, 113, 0.16);
+  border-color: rgba(228, 193, 113, 0.52);
+  color: var(--gold-bright);
+}
+.tag-chip.ok { color: var(--ok); border-color: rgba(108, 212, 168, 0.38); background: rgba(108, 212, 168, 0.12); }
+
+.history-list-full {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.history-card-v3 {
+  background: rgba(255, 255, 255, 0.036);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 13px 14px;
+  cursor: pointer;
+}
+.history-card-v3:active { background: rgba(255, 255, 255, 0.06); }
+.history-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ai-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(228, 193, 113, 0.38);
+  background: rgba(228, 193, 113, 0.11);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.ai-mini-btn:active { transform: scale(0.95); }
+.ai-mini-btn svg { width: 12px; height: 12px; }
+
+.note-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -2394,54 +2858,47 @@ main {
 <canvas id="fxCanvas"></canvas>
 
 <header class="app-header">
-  <div class="brand" id="brandHome" title="返回首页">
+  <div class="brand" id="brandHome" title="返回占卜首页">
     <div class="brand-icon">
-      <svg viewBox="0 0 36 36" width="22" height="22">
-        <circle cx="18" cy="18" r="13" fill="none" stroke="#e4c171" stroke-width="1.4" opacity="0.75"/>
+      <svg viewBox="0 0 36 36" width="21" height="21">
+        <circle cx="18" cy="18" r="13" fill="none" stroke="#e4c171" stroke-width="1.4" opacity="0.72"/>
         <polygon points="18,4 20.4,14.2 31,18 20.4,21.8 18,32 15.6,21.8 5,18 15.6,14.2" fill="#ffe6a3"/>
         <circle cx="18" cy="18" r="2.8" fill="#0d1327"/>
       </svg>
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>彩绘典藏 · 78张全库 · v3.2.1 终极版</span>
+      <span>78张韦特典藏 · v3.3 精雕版</span>
     </div>
   </div>
   <div class="header-actions">
-    <button class="icon-btn" id="btnEncyc" title="78张塔罗图鉴">📖</button>
-    <button class="icon-btn" id="btnBgm" title="背景音乐">🎵</button>
-    <button class="icon-btn" id="btnSound" title="交互音效">🔊</button>
-    <button class="icon-btn" id="btnHaptic" title="触觉震动">📳</button>
-    <button class="icon-btn" id="btnHistory" title="占卜记录">📜</button>
+    <button class="icon-btn" id="btnBgm" title="声音与氛围调音台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+    <button class="icon-btn" id="btnSound" title="交互音效开关"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
   </div>
 </header>
 
 <main>
-  <!-- VIEW 1: SETUP -->
+  <!-- TAB 1 / VIEW 1: ONE-SCREEN DIVINATION HOME -->
   <section id="viewSetup" class="view active">
     <div class="mode-switch-bar" id="modeSwitchBar">
       <button class="mode-tab-btn active" data-mode="spread">
-        <span>✦ 经典牌阵</span>
-        <small>标准引导 · 支持补牌与底牌</small>
+        <span>经典牌阵</span>
+        <small>标准引导 · 补牌与底牌</small>
       </button>
       <button class="mode-tab-btn" data-mode="table">
-        <span>🪄 自由占卜桌</span>
-        <small>随心抽牌 · 自由拖拽与换桌布</small>
+        <span>自由占卜桌</span>
+        <small>微停拈牌 · 双向拖放</small>
       </button>
     </div>
 
-    <div class="panel">
-      <div class="section-title">
-        <span>✦ 心中默念你的问题</span>
-        <small>选填，将保存至占卜记录</small>
-      </div>
-      <input id="questionInput" class="question-input" type="text" maxlength="80" placeholder="例如：接下来一个月我最需要关注什么？" />
+    <div class="panel" style="padding:11px 12px;">
+      <input id="questionInput" class="question-input" type="text" maxlength="80" placeholder="✦ 心中默念你的问题（选填，将保存至记录）…" style="border:none;background:transparent;padding:4px 2px;" />
     </div>
 
     <div class="panel" id="setupSpreadPanel">
-      <div class="section-title">
-        <span>✦ 选择牌阵</span>
-        <small id="selectedSpreadHint">每日指引 · 1张</small>
+      <div class="section-title" style="margin-bottom:10px;">
+        <span>选择牌阵</span>
+        <small id="selectedSpreadHint">时间之流 · 3张</small>
       </div>
       <div class="spread-grid" id="spreadGrid"></div>
 
@@ -2453,100 +2910,25 @@ main {
         <div class="custom-labels-grid" id="customLabelsGrid"></div>
         <div class="tpl-save-row">
           <input type="text" id="tplNameInput" maxlength="16" placeholder="模板名（如：情感剖析、月度运势）" />
-          <button class="btn-secondary" id="btnSaveSpreadTpl">💾 存为模板</button>
+          <button class="btn-secondary" id="btnSaveSpreadTpl">存为模板</button>
         </div>
       </div>
     </div>
 
-
     <div class="panel" id="setupClothPanel" style="display:none;">
-      <div class="section-title">
-        <span>✦ 选择占卜桌布</span>
+      <div class="section-title" style="margin-bottom:10px;">
+        <span>选择占卜桌布</span>
         <small id="setupClothHint">午夜天鹅绒</small>
       </div>
       <div class="cloth-preview-strip cloth-velvet_navy" id="setupClothPreview">
         <span class="cloth-preview-badge" id="setupClothPreviewLabel">午夜天鹅绒</span>
       </div>
       <div class="theme-row" id="setupClothRow"></div>
-      <div class="cloth-upload-row">
-        <button class="cloth-upload-btn" id="btnUploadClothSetup">🖼️ 从手机相册选图当桌布</button>
-        <button class="mini-act-btn danger" id="btnClearClothSetup" style="display:none;">清除自定义图片</button>
-      </div>
     </div>
 
-    <div class="panel">
-      <div class="section-title">
-        <span>✦ 卡牌设计</span>
-        <small>13款牌背 · 7款艺术牌面</small>
-      </div>
-      <div class="design-preview-bar">
-        <div class="preview-mini-wrap">
-          <div class="preview-mini-card" id="previewBackCard"></div>
-          <span class="preview-mini-label" id="previewBackName">午夜星穹</span>
-        </div>
-        <div class="preview-mini-wrap">
-          <div class="preview-mini-card" id="previewFrontCard"></div>
-          <span class="preview-mini-label" id="previewFrontName">彩绘琉璃</span>
-        </div>
-      </div>
-      <div class="sub-label">
-        <span>牌背图腾</span>
-        <small>左右滑动查看更多</small>
-      </div>
-      <div class="theme-row" id="themeRow"></div>
-      <div class="sub-label" style="margin-top:12px;">
-        <span>牌面艺术风格</span>
-        <small>实时应用于全部 78 张牌</small>
-      </div>
-      <div class="theme-row" id="frontStyleRow"></div>
-      <div class="deck-pack-bar">
-        <div class="deck-pack-info">
-          <strong id="activeDeckPackLabel">🖼️ 图片卡包换肤（支持油画 / 拟物 / 经典韦特）</strong>
-          <small id="activeDeckPackSub">可导入本地图片或 .zip 卡包，离线替换全部或部分牌面</small>
-        </div>
-        <button class="btn-secondary" id="btnOpenDeckManager" style="padding:7px 11px;font-size:12px;white-space:nowrap;">🎨 管理卡包</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="section-title">
-        <span>✦ 声音与氛围</span>
-        <button class="bgm-pill-mini" id="btnSetupOpenMixer" style="font-size:11px;padding:3px 9px;">🎚️ 调音台 / 导入MP3</button>
-      </div>
-      <div class="sub-label" style="margin-top:0;">
-        <span>背景音乐</span>
-        <small id="bgmCurrentHint">星穹竖琴</small>
-      </div>
-      <div class="theme-row" id="bgmRow"></div>
-      <div class="sub-label" style="margin-top:10px;">
-        <span>自然环境音叠层</span>
-        <small id="ambCurrentHint">已关闭</small>
-      </div>
-      <div class="theme-row" id="ambRow"></div>
-    </div>
-
-    <div class="panel">
-      <div class="option-row">
-        <span class="option-label">牌库范围</span>
-        <div class="segmented" id="deckModeSeg">
-          <button class="seg-btn active" data-val="full">完整 78 张</button>
-          <button class="seg-btn" data-val="major">仅大阿卡纳 22 张</button>
-        </div>
-      </div>
-      <div class="option-row">
-        <span class="option-label">正逆位机制</span>
-        <div class="segmented" id="revModeSeg">
-          <button class="seg-btn active" data-val="both">含正逆位</button>
-          <button class="seg-btn" data-val="upright">仅正位</button>
-        </div>
-      </div>
-      <div class="option-row">
-        <span class="option-label">洗牌后切牌</span>
-        <div class="segmented" id="cutModeSeg">
-          <button class="seg-btn active" data-val="off">直接抽牌</button>
-          <button class="seg-btn" data-val="on">三叠切牌仪式</button>
-        </div>
-      </div>
+    <div class="setup-summary-pill" id="setupSummaryPill" title="前往藏室调整卡牌、声音与规则">
+      <span class="setup-summary-text" id="setupSummaryText">78张全库 · 正逆位 · 彩绘琉璃</span>
+      <span class="setup-summary-link">藏室调整 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></span>
     </div>
 
     <button class="btn-primary" id="btnStartRitual">✦ 开始洗牌与占卜 ✦</button>
@@ -2574,7 +2956,7 @@ main {
         <div class="shuffle-hint" id="shuffleHint">长按牌堆 · 凝聚意念</div>
         <div class="shuffle-sub" id="shuffleSub">按住牌堆默念你的问题，感到时机成熟时松手定格牌序</div>
       </div>
-      <button class="bgm-pill-mini" id="btnQuickAutoShuffle" style="padding:7px 14px;font-size:12px;">⚡ 快速自动洗牌 →</button>
+      <button class="t-pill" id="btnQuickAutoShuffle" style="padding:7px 14px;">快速自动洗牌 →</button>
     </div>
 
     <div class="shuffle-stage cut-stage" id="cutDeckStage">
@@ -2610,12 +2992,11 @@ main {
     <div class="reading-meta">
       <div class="reading-title" id="readingTitle">时间之流</div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <button class="bgm-pill-mini" id="btnReadingPoster" title="生成高清牌阵海报">🖼️ 海报</button>
-        <button class="bgm-pill-mini" id="btnReadingShadow" title="查看牌堆底牌">🎴 底牌</button>
-        <button class="bgm-pill-mini" id="btnReadingBgm" title="切换背景音乐">🎵 <span id="readingBgmName">星穹竖琴</span> ▾</button>
+        <button class="t-pill" id="btnReadingPoster" title="生成高清牌阵海报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> 海报</button>
+        <button class="t-pill" id="btnReadingShadow" title="查看牌堆底牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9h4M10 13h4"/></svg> 底牌</button>
         <div class="segmented layout-toggle" id="celticToggle">
-          <button class="seg-btn active" data-val="grid">网格平铺</button>
-          <button class="seg-btn" data-val="classic">经典十字</button>
+          <button class="seg-btn active" data-val="grid">网格</button>
+          <button class="seg-btn" data-val="classic">十字</button>
         </div>
       </div>
       <div class="reading-question" id="readingQuestion" style="display:none;"></div>
@@ -2626,7 +3007,7 @@ main {
       <div class="celtic-classic" id="celticClassic"></div>
     </div>
 
-    <div class="panel" id="readingTipBox" style="text-align:center;font-size:13px;color:var(--text-sub);">
+    <div class="panel" id="readingTipBox" style="text-align:center;font-size:12.5px;color:var(--text-sub);padding:11px 12px;">
       轻触卡牌逐张翻开，点击已翻开的卡牌可放大查看高清彩绘与深度解读
     </div>
 
@@ -2634,7 +3015,7 @@ main {
     <div class="clarifier-panel" id="clarifierPanel">
       <div class="clarifier-head">
         <span>✦ 补牌 / 追问牌</span>
-        <button class="bgm-pill-mini" id="btnOpenClarifier">＋ 抽取补牌 <small id="remainDeckBadge" style="opacity:0.8;"></small></button>
+        <button class="t-pill gold" id="btnOpenClarifier">＋ 抽取补牌 <small id="remainDeckBadge" style="opacity:0.8;"></small></button>
       </div>
       <div id="clarifierEmptyHint" style="font-size:12px;color:var(--text-sub);">如需对某张牌深入追问，可从同一副剩余牌堆继续补抽 1～3 张。</div>
       <div class="clarifier-grid" id="clarifierGrid"></div>
@@ -2643,126 +3024,349 @@ main {
     <!-- Energy Statistics -->
     <div class="energy-panel" id="readingEnergyStats" style="display:none;"></div>
 
-    <!-- Diary & Verification Notes -->
+    <!-- Diary & Verification Notes + Tags -->
     <div class="note-panel" id="readingNotePanel" style="display:none;">
       <div class="section-title" style="margin-bottom:8px;">
-        <span>📝 占卜笔记 / 验牌复盘</span>
+        <span>占卜笔记与标签</span>
         <small>自动保存至本地记录</small>
       </div>
+      <div class="note-tags-row" id="readingTagsRow"></div>
       <textarea id="readingNoteInput" class="note-textarea" placeholder="记录此刻的现实背景、直觉灵感，或过几天回来补充事后验牌复盘…"></textarea>
       <div class="note-footer">
         <span class="note-status" id="readingNoteStatus"></span>
-        <button class="btn-secondary" id="btnSaveReadingNote" style="padding:6px 12px;font-size:12px;">💾 保存笔记</button>
+        <button class="btn-secondary" id="btnSaveReadingNote" style="padding:6px 12px;font-size:12px;">保存笔记</button>
       </div>
     </div>
 
     <div class="meaning-list" id="meaningList"></div>
   </section>
 
-  <!-- VIEW 5: FREE TAROT TABLE MODE -->
+  <!-- VIEW 5: FREE TAROT TABLE MODE (SLIM 3-BUTTON TOP + BIDIRECTIONAL GESTURE SEPARATION) -->
   <section id="viewTable" class="view">
     <div class="table-header-bar">
-      <div class="table-title-wrap">
-        <h2>🪄 自由占卜桌</h2>
-        <small id="tableCountInfo">桌上 0 张 · 牌堆剩余 78 张</small>
+      <div class="table-title-wrap" style="display:flex;align-items:center;gap:6px;">
+        <button class="icon-btn" id="btnTableBackTop" style="width:30px;height:30px;border-radius:8px;" title="返回首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div>
+          <h2>自由占卜桌</h2>
+          <small id="tableCountInfo">桌上 0 张 · 牌堆剩余 77 张</small>
+        </div>
       </div>
       <div class="table-tools-row">
-        <button class="bgm-pill-mini" id="btnTableCloth">🧵 桌布</button>
-        <button class="bgm-pill-mini" id="btnTablePoster">🖼️ 海报</button>
-        <button class="bgm-pill-mini" id="btnTableShadow">🎴 底牌</button>
-        <button class="bgm-pill-mini" id="btnTableTidy">📐 整理</button>
-        <button class="bgm-pill-mini" id="btnTableBgm">🎵 <span id="tableBgmName">星穹竖琴</span></button>
+        <button class="t-pill" id="btnTableLock" title="锁定屏幕防止摆牌时页面滚动"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span id="tableLockTxt">锁屏</span></button>
+        <button class="t-pill" id="btnTableFlipAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12h6"/><path d="M12 9v6"/></svg> 全翻</button>
+        <button class="t-pill" id="btnTableMore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg> 更多</button>
       </div>
     </div>
 
-    <div class="reading-question" id="tableQuestionBar" style="margin-bottom:10px;cursor:pointer;" title="点击编辑问题">
+    <div class="reading-question" id="tableQuestionBar" style="margin-bottom:9px;cursor:pointer;" title="点击编辑问题">
       点击此处可补充本次占卜问题（选填）
     </div>
 
-    <div class="table-surface cloth-velvet_navy" id="tableSurface">
+    <div class="table-surface cloth-velvet_navy snap-grid" id="tableSurface">
       <div class="table-empty-hint" id="tableEmptyHint">
         <strong>✦ 你的专属占卜桌已铺好 ✦</strong>
-        <span>左右滑动下方洗好的牌堆，按住某张牌<strong>向上拖放到桌布任意位置</strong><br/>轻触牌背翻开，再次轻触可横置、改标签或查看完整解读</span>
+        <span>空白处可自然上下滚屏 · 摆大牌阵时点右上「锁屏」<br/>下方牌堆左右滑浏览，<strong>轻按牌背微停 0.16 秒</strong>拈起拖上桌布；误触牌向下拖回牌槽即退牌</span>
       </div>
     </div>
 
-    <!-- Scrollable Bottom Shuffled Deck (Drag Up onto Tabletop!) -->
+    <!-- Scrollable Bottom Shuffled Deck (0.16s Hold-to-Lift + Drop-Back-to-Return!) -->
     <div class="table-deck-dock" id="tableDeckDock">
       <div class="table-deck-dock-head">
-        <span>✦ 洗好的牌堆 · 向上拖拽摆上桌布</span>
+        <span>洗好的牌堆 · 左右滑浏览 / 轻按微停拈起</span>
         <small id="tableDockRemain">剩余 77 张</small>
       </div>
+      <div class="table-return-banner" id="tableReturnBanner">↩ 松手退回牌堆并重新洗入</div>
       <div class="table-deck-rail" id="tableDeckRail"></div>
     </div>
 
     <div class="table-selected-bar" id="tableSelectedBar">
       <span class="tsb-info" id="tsbInfo">已选：牌位 1</span>
       <div class="tsb-btns">
-        <button class="mini-act-btn" id="btnTsbRotate">↻ 横置</button>
-        <button class="mini-act-btn" id="btnTsbLabel">🏷️ 改标签</button>
-        <button class="mini-act-btn" id="btnTsbDetail">🔍 解读</button>
-        <button class="mini-act-btn danger" id="btnTsbReturn">↩️ 收回</button>
+        <button class="mini-act-btn" id="btnTsbRotate">横置</button>
+        <button class="mini-act-btn" id="btnTsbLabel">改标签</button>
+        <button class="mini-act-btn" id="btnTsbDetail">解读</button>
+        <button class="mini-act-btn danger" id="btnTsbReturn">收回</button>
       </div>
-    </div>
-
-    <div class="table-deck-controls">
-      <button class="btn-secondary" id="btnTableDrawOne" style="flex:1.1;border-color:rgba(228,193,113,0.5);">✦ 随机抽1张</button>
-      <button class="btn-secondary" id="btnTableFlipAll">✦ 全翻</button>
-      <button class="btn-secondary" id="btnTableHeight">↕ 加高</button>
-      <button class="btn-secondary" id="btnTableSave">💾 存记录</button>
-      <button class="btn-secondary" id="btnTableReset">🔀 重洗</button>
     </div>
 
     <div class="energy-panel" id="tableEnergyStats" style="display:none;"></div>
 
     <div class="note-panel" id="tableNotePanel" style="display:none;">
       <div class="section-title" style="margin-bottom:8px;">
-        <span>📝 占卜桌笔记 / 验牌复盘</span>
+        <span>占卜桌笔记与标签</span>
         <small>随牌阵布局一并保存</small>
       </div>
+      <div class="note-tags-row" id="tableTagsRow"></div>
       <textarea id="tableNoteInput" class="note-textarea" placeholder="记录这组自由牌阵的现实背景、直觉联想或事后验牌心得…"></textarea>
       <div class="note-footer">
         <span class="note-status" id="tableNoteStatus"></span>
-        <button class="btn-secondary" id="btnSaveTableNote" style="padding:6px 12px;font-size:12px;">💾 保存记录与笔记</button>
+        <button class="btn-secondary" id="btnSaveTableNote" style="padding:6px 12px;font-size:12px;">保存记录与笔记</button>
       </div>
     </div>
 
     <div class="meaning-list" id="tableMeaningList"></div>
   </section>
 
-  <!-- VIEW 6: 78-CARD TAROT ENCYCLOPEDIA -->
+  <!-- TAB 2 / VIEW 6: 78-CARD TAROT ENCYCLOPEDIA -->
   <section id="viewEncyc" class="view">
     <div class="encyc-top-bar">
-      <h2>📖 78张韦特塔罗图鉴</h2>
-      <button class="btn-secondary" id="btnEncycBack" style="padding:7px 12px;font-size:12px;">← 返回</button>
+      <h2>78张韦特塔罗图鉴</h2>
+      <small id="encycCountLabel" style="color:var(--text-sub);font-size:12px;">共 78 张</small>
     </div>
 
-    <div class="panel" style="padding:13px;">
+    <div class="panel" style="padding:12px;">
       <div class="encyc-search-row">
-        <input type="text" id="encycSearchInput" placeholder="搜索牌名、英文名、关键词（如：太阳、直觉、圣杯）" />
+        <input type="text" id="encycSearchInput" placeholder="搜索牌名、英文名、元素或关键词（如：太阳、直觉）" />
       </div>
       <div class="encyc-filter-row" id="encycFilterRow">
         <button class="theme-chip active" data-cat="all">全部 (78)</button>
         <button class="theme-chip" data-cat="major">大阿卡纳 (22)</button>
-        <button class="theme-chip" data-cat="wands">权杖 · 火 (14)</button>
-        <button class="theme-chip" data-cat="cups">圣杯 · 水 (14)</button>
-        <button class="theme-chip" data-cat="swords">宝剑 · 风 (14)</button>
-        <button class="theme-chip" data-cat="pentacles">星币 · 土 (14)</button>
+        <button class="theme-chip" data-cat="wands">权杖 · 火</button>
+        <button class="theme-chip" data-cat="cups">圣杯 · 水</button>
+        <button class="theme-chip" data-cat="swords">宝剑 · 风</button>
+        <button class="theme-chip" data-cat="pentacles">星币 · 土</button>
       </div>
       <div class="sub-label" style="margin:2px 0 6px;">
         <span>切换图鉴牌面风格</span>
-        <small id="encycCountLabel">共 78 张</small>
+        <small>支持图片卡包与内置风格互通</small>
       </div>
       <div class="theme-row" id="encycStyleRow"></div>
     </div>
 
     <div class="encyc-grid" id="encycGrid"></div>
   </section>
+
+  <!-- TAB 3 / VIEW 7: FULL-SCREEN HISTORY + SEARCH + TAGS + CARD-FATE STATS -->
+  <section id="viewHistory" class="view">
+    <div class="encyc-top-bar">
+      <div>
+        <h2>占卜记录</h2>
+        <small style="color:var(--text-sub);font-size:11px;">检索 · 标签复盘 · 个人牌缘统计</small>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="t-pill" id="btnOpenExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> 导出</button>
+        <button class="t-pill" id="btnOpenImport">导入</button>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:11px 12px;margin-bottom:10px;">
+      <input id="historySearchInput" class="question-input" type="text" placeholder="搜索问题、牌名、牌阵或复盘笔记…" style="border:none;background:transparent;padding:3px 2px;" />
+    </div>
+
+    <div class="tag-chip-row" id="historyTagFilterRow"></div>
+
+    <div class="fate-stats-card" id="fateStatsCard" style="display:none;"></div>
+
+    <div class="history-list-full" id="historyList"></div>
+  </section>
+
+  <!-- TAB 4 / VIEW 8: SANCTUARY (ALL CUSTOMIZATION & PREFERENCES) -->
+  <section id="viewSanctuary" class="view">
+    <div class="encyc-top-bar">
+      <div>
+        <h2>藏室</h2>
+        <small style="color:var(--text-sub);font-size:11px;">卡牌设计 · 声音氛围 · 占卜偏好</small>
+      </div>
+    </div>
+
+    <!-- Card 1: Cards, Image Packs & Tablecloths -->
+    <div class="panel">
+      <div class="section-title">
+        <span>卡牌与桌布</span>
+        <small>13款牌背 · 7款艺术牌面</small>
+      </div>
+      <div class="design-preview-bar">
+        <div class="preview-mini-wrap">
+          <div class="preview-mini-card" id="previewBackCard"></div>
+          <span class="preview-mini-label" id="previewBackName">午夜星穹</span>
+        </div>
+        <div class="preview-mini-wrap">
+          <div class="preview-mini-card" id="previewFrontCard"></div>
+          <span class="preview-mini-label" id="previewFrontName">彩绘琉璃</span>
+        </div>
+      </div>
+
+      <div class="deck-pack-bar" style="margin-top:0;margin-bottom:10px;">
+        <div class="deck-pack-info">
+          <strong id="activeDeckPackLabel">图片卡包换肤（支持油画 / 拟物 / 经典韦特）</strong>
+          <small id="activeDeckPackSub">导入本地图片或 .zip，离线替换全部或部分牌面</small>
+        </div>
+        <button class="btn-secondary" id="btnOpenDeckManager" style="padding:7px 11px;font-size:12px;white-space:nowrap;">管理卡包</button>
+      </div>
+
+      <div class="pref-row" style="border-top:none;padding:4px 0 8px;">
+        <div class="pref-label-wrap">
+          <span>图片卡包纯画幅模式</span>
+          <small>隐去底部半透明中文牌名条与金边，完整呈现原画</small>
+        </div>
+        <button class="switch-btn" id="swPureArt" aria-label="纯画幅开关"></button>
+      </div>
+
+      <div class="sub-label"><span>牌背图腾</span><small>左右滑动</small></div>
+      <div class="theme-row" id="themeRow"></div>
+
+      <div class="sub-label" style="margin-top:10px;"><span>牌面艺术风格</span><small>点击切回内置风格</small></div>
+      <div class="theme-row" id="frontStyleRow"></div>
+
+      <div class="sub-label" style="margin-top:10px;"><span>占卜桌布</span><small id="sancClothHint">午夜天鹅绒</small></div>
+      <div class="theme-row" id="sancClothRow"></div>
+      <div class="cloth-upload-row">
+        <button class="cloth-upload-btn" id="btnUploadClothSetup">从手机相册选图当桌布</button>
+        <button class="mini-act-btn danger" id="btnClearClothSetup" style="display:none;">清除自定义图片</button>
+      </div>
+    </div>
+
+    <!-- Card 2: Sound & Ambient -->
+    <div class="panel">
+      <div class="section-title">
+        <span>声音与氛围</span>
+        <button class="t-pill" id="btnSancImportMp3" style="padding:4px 10px;font-size:11.5px;">＋ 导入本地 MP3</button>
+      </div>
+      <div class="sub-label" style="margin-top:0;">
+        <span>背景音乐</span>
+        <small id="bgmCurrentHint">星穹竖琴</small>
+      </div>
+      <div class="theme-row" id="bgmRow"></div>
+
+      <div class="sub-label" style="margin-top:10px;">
+        <span>自然环境音叠层</span>
+        <small id="ambCurrentHint">已关闭</small>
+      </div>
+      <div class="theme-row" id="ambRow"></div>
+
+      <div class="mixer-section" style="margin-top:10px;margin-bottom:0;">
+        <div class="vol-slider-row">
+          <span class="v-lbl">背景音乐</span>
+          <input type="range" id="sancVolBgm" min="0" max="100" value="75" />
+          <span class="v-val" id="sancVolBgmVal">75%</span>
+        </div>
+        <div class="vol-slider-row">
+          <span class="v-lbl">交互音效</span>
+          <input type="range" id="sancVolSfx" min="0" max="100" value="85" />
+          <span class="v-val" id="sancVolSfxVal">85%</span>
+        </div>
+        <div class="vol-slider-row">
+          <span class="v-lbl">环境白噪音</span>
+          <input type="range" id="sancVolAmb" min="0" max="100" value="55" />
+          <span class="v-val" id="sancVolAmbVal">55%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Divination Preferences -->
+    <div class="panel">
+      <div class="section-title" style="margin-bottom:6px;">
+        <span>占卜偏好</span>
+        <small>自动记忆</small>
+      </div>
+      <div class="option-row">
+        <span class="option-label">牌库范围</span>
+        <div class="segmented" id="deckModeSeg">
+          <button class="seg-btn active" data-val="full">完整 78 张</button>
+          <button class="seg-btn" data-val="major">仅大牌 22 张</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-label-wrap">
+          <span>含正逆位机制</span>
+          <small>关闭后所有抽取卡牌均为正位</small>
+        </div>
+        <button class="switch-btn on" id="swRevMode" aria-label="正逆位开关"></button>
+      </div>
+      <div class="pref-row">
+        <div class="pref-label-wrap">
+          <span>洗牌后三叠切牌仪式</span>
+          <small>松手洗牌后依次点选三叠牌重新叠合</small>
+        </div>
+        <button class="switch-btn" id="swCutDeck" aria-label="切牌开关"></button>
+      </div>
+      <div class="pref-row">
+        <div class="pref-label-wrap">
+          <span>自由桌轻度网格吸附</span>
+          <small>松手落牌时自动轻度对齐 16px 点阵，便于整齐排布</small>
+        </div>
+        <button class="switch-btn on" id="swTableSnap" aria-label="网格吸附开关"></button>
+      </div>
+      <div class="pref-row" id="prefHapticRow">
+        <div class="pref-label-wrap">
+          <span>触觉震动反馈</span>
+          <small>抽牌、拈牌与翻牌时的轻触震动（安卓设备支持）</small>
+        </div>
+        <button class="switch-btn on" id="swHaptic" aria-label="触觉震动开关"></button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- Sticky Bottom Bar (Draw & Reading views) -->
+<!-- Native 4-Tab Bottom Navigation Bar (Visible on 4 Main Tabs; Hidden during Rituals) -->
+<nav class="nav-bar show" id="bottomNavBar">
+  <div class="nav-bar-inner">
+    <button class="nav-tab active" data-tab="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg><span>占卜</span></button>
+    <button class="nav-tab" data-tab="encyc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>图鉴</span></button>
+    <button class="nav-tab" data-tab="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg><span>记录</span></button>
+    <button class="nav-tab" data-tab="sanctuary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>藏室</span></button>
+  </div>
+</nav>
+
+<!-- Sticky Bottom Bar (Draw, Reading & Table views) -->
 <div class="bottom-bar" id="bottomBar">
   <div class="bottom-bar-inner" id="bottomBarInner"></div>
+</div>
+
+<!-- Free Table More Action Sheet -->
+<div class="sheet-backdrop" id="tableSheetBackdrop">
+  <div class="action-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">
+      <span>自由占卜桌工具</span>
+      <button class="modal-close" id="tableSheetCloseBtn" style="width:28px;height:28px;font-size:16px;">×</button>
+    </div>
+    <div class="sheet-grid">
+      <button class="sheet-tile" id="shTableCloth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M10 6v12"/></svg><span>切换桌布</span></button>
+      <button class="sheet-tile" id="shTableSnap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span id="shSnapTxt">网格吸附:开</span></button>
+      <button class="sheet-tile" id="shTableTidy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>整齐排列</span></button>
+      <button class="sheet-tile" id="shTableShadow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9h4M10 13h4"/></svg><span>查看底牌</span></button>
+      <button class="sheet-tile" id="shTablePoster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>高清海报</span></button>
+      <button class="sheet-tile" id="shTableHeight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><polyline points="8 7 12 3 16 7"/><polyline points="8 17 12 21 16 17"/><line x1="12" y1="3" x2="12" y2="21"/></svg><span id="shHeightTxt">加高桌面</span></button>
+      <button class="sheet-tile" id="shTableDrawOne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>随机抽1张</span></button>
+      <button class="sheet-tile" id="shTableSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>保存记录</span></button>
+      <button class="sheet-tile danger" id="shTableReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>清空重洗</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Copy Options Action Sheet -->
+<div class="sheet-backdrop" id="copySheetBackdrop">
+  <div class="action-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title">
+      <span>选择复制格式</span>
+      <button class="modal-close" id="copySheetCloseBtn" style="width:28px;height:28px;font-size:16px;">×</button>
+    </div>
+    <div class="sheet-list">
+      <button class="sheet-row-btn highlight" id="shCopyAiPrompt">
+        <div>
+          <strong>✦ 复制 AI 深度解牌提问（推荐）</strong>
+          <small>自动整合问题、牌阵、补牌、底牌、能量统计与背景笔记，粘贴给 AI 直接深解</small>
+        </div>
+        <span style="color:var(--gold-bright);font-size:12px;">一键复制</span>
+      </button>
+      <button class="sheet-row-btn" id="shCopyBrief">
+        <div>
+          <strong>仅复制牌阵与牌名</strong>
+          <small>极简清单（含正逆位、补牌与已翻底牌，不含默认解读）</small>
+        </div>
+        <span style="color:var(--text-sub);font-size:12px;">复制</span>
+      </button>
+      <button class="sheet-row-btn" id="shCopyFull">
+        <div>
+          <strong>复制完整牌义解读</strong>
+          <small>包含每张牌的关键词、详细正逆位牌义与行动指引</small>
+        </div>
+        <span style="color:var(--text-sub);font-size:12px;">复制</span>
+      </button>
+    </div>
+  </div>
 </div>
 
 <!-- High-Res Card Detail Modal -->
@@ -2792,21 +3396,6 @@ main {
       <button class="btn-secondary" id="modalPrevBtn">← 上一张</button>
       <button class="btn-secondary" id="modalNextBtn">下一张 →</button>
     </div>
-  </div>
-</div>
-
-<!-- History Drawer -->
-<div class="drawer-backdrop" id="historyDrawerBackdrop">
-  <div class="drawer">
-    <div class="drawer-head">
-      <h3>占卜记录</h3>
-      <button class="modal-close" id="historyCloseBtn">×</button>
-    </div>
-    <div class="drawer-tools">
-      <button class="btn-secondary" id="btnOpenExport">📤 导出备份</button>
-      <button class="btn-secondary" id="btnOpenImport">📥 导入恢复</button>
-    </div>
-    <div class="drawer-list" id="historyList"></div>
   </div>
 </div>
 
@@ -3166,6 +3755,8 @@ let prefs = {
   tableCloth: "velvet_navy",
   activeDeckId: "",
   useDeckBack: true,
+  pureArt: false,
+  tableSnap: true,
   customMp3Name: ""
 };
 try {
@@ -3212,7 +3803,19 @@ let state = {
   activeDeckObj: null,
   appendTargetDeckId: null,
   cutPiles: [],
-  cutChosenOrder: []
+  cutChosenOrder: [],
+  // v3.3 Table Lock, History Search/Tags & Current Reading Tags
+  tableScrollLocked: false,
+  historyQuery: "",
+  historyTag: "all",
+  currentTags: []
+};
+
+const PRESET_TAGS = ["#已验准", "#待复盘", "#感情", "#事业", "#成长"];
+const JS_SVG = {
+  volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
 };
 
 // =========================================================
@@ -4031,7 +4634,7 @@ let svgUidCounter = 0;
 
 function renderCardBackSVG(themeKey = prefs.theme) {
   if (prefs.useDeckBack && state.activeDeckObj && state.activeDeckObj.cards && state.activeDeckObj.cards.back && themeKey === prefs.theme) {
-    return `<div class="custom-art-card"><img src="${state.activeDeckObj.cards.back}" alt="牌背" /><div class="custom-art-frame"></div></div>`;
+    return `<div class="custom-art-card ${prefs.pureArt ? "pure-art" : ""}"><img src="${state.activeDeckObj.cards.back}" alt="牌背" /><div class="custom-art-frame"></div></div>`;
   }
   const th = BACK_THEMES[themeKey] || BACK_THEMES.midnight;
   const uid = "bk" + (++svgUidCounter);
@@ -4607,7 +5210,7 @@ function getMinorScene(card) {
 function renderCardFrontSVG(card, styleKey = prefs.frontStyle, ignoreCustomDeck = false) {
   if (!ignoreCustomDeck && state.activeDeckObj && state.activeDeckObj.cards && state.activeDeckObj.cards[String(card.id)]) {
     const src = state.activeDeckObj.cards[String(card.id)];
-    return `<div class="custom-art-card"><img src="${src}" alt="${card.name}" /><div class="custom-art-frame"></div><div class="custom-art-label">${card.numeral} · ${card.name}</div></div>`;
+    return `<div class="custom-art-card ${prefs.pureArt ? "pure-art" : ""}"><img src="${src}" alt="${card.name}" /><div class="custom-art-frame"></div><div class="custom-art-label">${card.numeral} · ${card.name}</div></div>`;
   }
   const uid = "cf" + (++svgUidCounter);
   const scene = card.arcana === "major" ? getMajorScene(card.id, uid) : getMinorScene(card);
@@ -4819,9 +5422,21 @@ function showToast(msg) {
 
 function switchView(name) {
   state.view = name;
-  ["viewSetup", "viewShuffle", "viewDraw", "viewReading", "viewTable", "viewEncyc"].forEach(id => $(id).classList.remove("active"));
-  $("view" + name.charAt(0).toUpperCase() + name.slice(1)).classList.add("active");
+  ["viewSetup", "viewShuffle", "viewDraw", "viewReading", "viewTable", "viewEncyc", "viewHistory", "viewSanctuary"].forEach(id => {
+    if ($(id)) $(id).classList.remove("active");
+  });
+  const target = $("view" + name.charAt(0).toUpperCase() + name.slice(1));
+  if (target) target.classList.add("active");
   window.scrollTo(0, 0);
+
+  const mainTabs = ["setup", "encyc", "history", "sanctuary"];
+  const isMainTab = mainTabs.includes(name);
+  if ($("bottomNavBar")) {
+    $("bottomNavBar").classList.toggle("show", isMainTab);
+    $("bottomNavBar").querySelectorAll(".nav-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === name);
+    });
+  }
   renderBottomBar();
 }
 
@@ -4963,13 +5578,12 @@ function initSetupUI() {
   $("btnStartRitual").textContent = isTable ? "✦ 铺开桌布 · 进入占卜桌 ✦" : "✦ 开始洗牌与占卜 ✦";
   renderClothUI();
 
-  // Sync active Custom Image Deck banner
+  // Sync active Custom Image Deck banner & Home Summary Pill
   updateDeckPackBanner();
+  updateSetupSummaryPill();
 
-  // Segmented toggles
+  // Sync Sanctuary controls
   syncSegmented("deckModeSeg", prefs.deckMode);
-  syncSegmented("revModeSeg", prefs.revMode);
-  syncSegmented("cutModeSeg", prefs.cutDeck);
   syncHeaderIcons();
 }
 
@@ -4991,11 +5605,28 @@ function syncSegmented(id, val) {
 
 function syncHeaderIcons() {
   $("btnBgm").classList.toggle("off", !prefs.bgm && prefs.ambient === "off");
-  $("btnSound").textContent = prefs.sound ? "🔊" : "🔇";
+  $("btnSound").innerHTML = prefs.sound ? JS_SVG.volOn : JS_SVG.volOff;
   $("btnSound").classList.toggle("off", !prefs.sound);
   const canVibrate = typeof navigator !== "undefined" && typeof navigator.vibrate === "function";
-  $("btnHaptic").style.display = canVibrate ? "grid" : "none";
-  $("btnHaptic").classList.toggle("off", !prefs.haptic);
+  if ($("prefHapticRow")) $("prefHapticRow").style.display = canVibrate ? "flex" : "none";
+  if ($("swHaptic")) $("swHaptic").classList.toggle("on", !!prefs.haptic);
+  if ($("swPureArt")) $("swPureArt").classList.toggle("on", !!prefs.pureArt);
+  if ($("swRevMode")) $("swRevMode").classList.toggle("on", prefs.revMode === "both");
+  if ($("swCutDeck")) $("swCutDeck").classList.toggle("on", prefs.cutDeck === "on");
+  if ($("swTableSnap")) $("swTableSnap").classList.toggle("on", !!prefs.tableSnap);
+}
+
+function updateSetupSummaryPill() {
+  const el = $("setupSummaryText");
+  if (!el) return;
+  const deckTxt = prefs.deckMode === "major" ? "大牌22张" : "78张全库";
+  const revTxt = prefs.revMode === "both" ? "正逆位" : "仅正位";
+  const styleTxt = state.activeDeckObj ? state.activeDeckObj.name : (FRONT_STYLES[prefs.frontStyle]?.name || "彩绘琉璃");
+  const ambObj = AMBIENT_TRACKS.find(a => a.id === prefs.ambient);
+  const parts = [deckTxt, revTxt, styleTxt];
+  if (prefs.ambient !== "off" && ambObj) parts.push(ambObj.name);
+  if (prefs.cutDeck === "on") parts.push("三叠切牌");
+  el.textContent = parts.join(" · ");
 }
 
 function getBgmTrackObj(id = prefs.bgmTrack) {
@@ -5036,8 +5667,6 @@ function renderBgmUI() {
 
   if ($("bgmCurrentHint")) $("bgmCurrentHint").textContent = prefs.bgm ? `${cur.icon} ${cur.name}` : "已关闭";
   if ($("ambCurrentHint")) $("ambCurrentHint").textContent = prefs.ambient !== "off" ? `${ambObj.icon} ${ambObj.name}` : "已关闭";
-  if ($("readingBgmName")) $("readingBgmName").textContent = prefs.bgm ? cur.name : (prefs.ambient !== "off" ? ambObj.name : "调音台");
-  if ($("tableBgmName")) $("tableBgmName").textContent = prefs.bgm ? cur.name : (prefs.ambient !== "off" ? ambObj.name : "调音");
 
   const allTracks = prefs.customMp3Name
     ? [{ id: "custom_mp3", name: "本地音乐", desc: prefs.customMp3Name, icon: "🎧" }, ...BGM_TRACKS]
@@ -5068,14 +5697,20 @@ function renderBgmUI() {
   }
 
   // Sync Mixer Modal sliders, ambient grid, tracks list & custom MP3 row
+  const bv = Math.round(prefs.bgmVol * 100);
+  const sv = Math.round(prefs.sfxVol * 100);
+  const av = Math.round(prefs.ambVol * 100);
   if ($("volBgmSlider")) {
-    $("volBgmSlider").value = Math.round(prefs.bgmVol * 100);
-    $("volBgmVal").textContent = Math.round(prefs.bgmVol * 100) + "%";
-    $("volSfxSlider").value = Math.round(prefs.sfxVol * 100);
-    $("volSfxVal").textContent = Math.round(prefs.sfxVol * 100) + "%";
-    $("volAmbSlider").value = Math.round(prefs.ambVol * 100);
-    $("volAmbVal").textContent = Math.round(prefs.ambVol * 100) + "%";
+    $("volBgmSlider").value = bv; $("volBgmVal").textContent = bv + "%";
+    $("volSfxSlider").value = sv; $("volSfxVal").textContent = sv + "%";
+    $("volAmbSlider").value = av; $("volAmbVal").textContent = av + "%";
   }
+  if ($("sancVolBgm")) {
+    $("sancVolBgm").value = bv; $("sancVolBgmVal").textContent = bv + "%";
+    $("sancVolSfx").value = sv; $("sancVolSfxVal").textContent = sv + "%";
+    $("sancVolAmb").value = av; $("sancVolAmbVal").textContent = av + "%";
+  }
+  updateSetupSummaryPill();
 
   if ($("ambModalGrid")) {
     $("ambModalGrid").innerHTML = AMBIENT_TRACKS.map(a => `
@@ -5407,6 +6042,7 @@ function startRitual() {
   state.clarifiers = [];
   state.currentHistoryId = null;
   state.currentNote = "";
+  state.currentTags = [];
   state.savedCurrentReading = false;
 
   const backMarkup = renderCardBackSVG(prefs.theme);
@@ -5520,6 +6156,7 @@ function enterReadingStage(restoredFromHistory = false) {
   renderSpreadBoard();
   renderClarifiers();
   renderEnergyStats("reading");
+  renderNoteTagChips("readingTagsRow");
   renderMeaningList();
   updateNotePanelsVisibility();
   switchView("reading");
@@ -5732,6 +6369,7 @@ function persistCurrentReading(showMsg = false) {
     spreadName: isTable ? "自由占卜桌" : sp.name,
     question: state.question,
     note: state.currentNote || "",
+    tags: Array.isArray(state.currentTags) ? state.currentTags.slice() : [],
     shadowCard: state.shadowCard ? { id: state.shadowCard.card.id, reversed: state.shadowCard.reversed, revealed: !!state.shadowCard.revealed } : null,
     cards: isTable
       ? state.tableCards.map(tc => ({
@@ -6077,12 +6715,15 @@ function renderClothUI() {
       <span>相册图片</span>
     </button>` : "");
 
-  if ($("setupClothRow")) {
-    $("setupClothRow").innerHTML = clothChips;
-    $("setupClothRow").querySelectorAll(".theme-chip").forEach(btn => {
-      btn.onclick = () => selectTableCloth(btn.dataset.cloth);
-    });
-  }
+  if ($("sancClothHint")) $("sancClothHint").textContent = cur.name;
+  ["setupClothRow", "sancClothRow"].forEach(rid => {
+    if ($(rid)) {
+      $(rid).innerHTML = clothChips;
+      $(rid).querySelectorAll(".theme-chip").forEach(btn => {
+        btn.onclick = () => selectTableCloth(btn.dataset.cloth);
+      });
+    }
+  });
 
   if ($("clothModalList")) {
     $("clothModalList").innerHTML = TABLE_CLOTHS.map(c => `
@@ -6171,6 +6812,30 @@ function enterTableMode(restoredFromHistory = false) {
   switchView("table");
 }
 
+function syncTableLockAndSnapUI() {
+  const surf = $("tableSurface");
+  if (surf) {
+    surf.classList.toggle("scroll-locked", !!state.tableScrollLocked);
+    surf.classList.toggle("snap-grid", !!prefs.tableSnap);
+  }
+  if ($("btnTableLock")) {
+    $("btnTableLock").classList.toggle("gold", !!state.tableScrollLocked);
+    $("tableLockTxt").textContent = state.tableScrollLocked ? "已锁屏" : "锁屏";
+  }
+  if ($("shTableSnap")) {
+    $("shTableSnap").classList.toggle("active", !!prefs.tableSnap);
+    $("shSnapTxt").textContent = prefs.tableSnap ? "网格吸附:开" : "网格吸附:关";
+  }
+  if ($("shHeightTxt")) {
+    $("shHeightTxt").textContent = state.tableTall ? "缩回桌面" : "加高桌面";
+  }
+}
+
+function snapCoord(val, maxVal) {
+  const snapped = prefs.tableSnap ? Math.round(val / 16) * 16 : Math.round(val);
+  return Math.max(6, Math.min(maxVal, snapped));
+}
+
 function renderTableView() {
   const remain = state.remainingDeck ? state.remainingDeck.length : 0;
   $("tableCountInfo").textContent = `桌上 ${state.tableCards.length} 张 · 牌堆剩余 ${remain} 张`;
@@ -6178,11 +6843,12 @@ function renderTableView() {
     ? `占卜问题：${state.question}（轻触修改）`
     : "点击此处可补充本次占卜问题（选填）";
 
+  syncTableLockAndSnapUI();
+
   const surface = $("tableSurface");
   const hint = $("tableEmptyHint");
   hint.style.display = state.tableCards.length ? "none" : "flex";
 
-  // Remove old card DOM elements while preserving empty hint
   surface.querySelectorAll(".table-card").forEach(n => n.remove());
 
   const backSVG = renderCardBackSVG(prefs.theme);
@@ -6216,6 +6882,7 @@ function renderTableView() {
   renderTableDeckRail();
   renderTableSelectedBar();
   renderEnergyStats("table");
+  renderNoteTagChips("tableTagsRow");
   renderMeaningList("tableMeaningList", state.tableCards);
   updateNotePanelsVisibility();
   renderBottomBar();
@@ -6229,7 +6896,7 @@ function renderTableDeckRail() {
   if (remainEl) remainEl.textContent = remain > 0 ? `剩余 ${remain} 张` : "牌堆已空";
 
   if (!remain) {
-    rail.innerHTML = `<div style="width:100%;text-align:center;font-size:12px;color:var(--text-sub);padding:24px 0;">整副牌已全部抽完，可点击「重洗」开始新牌局</div>`;
+    rail.innerHTML = `<div style="width:100%;text-align:center;font-size:12px;color:var(--text-sub);padding:24px 0;">整副牌已全部抽完，可点右上「更多 → 清空重洗」</div>`;
     return;
   }
 
@@ -6259,10 +6926,8 @@ function placeCardFromDeckOntoTable(deckIdx, dropClientX, dropClientY) {
   const maxX = Math.max(8, surf.clientWidth - 90);
   const maxY = Math.max(8, surf.clientHeight - 182);
 
-  let x = (dropClientX - rect.left) - 41;
-  let y = (dropClientY - rect.top) - 86;
-  x = Math.max(6, Math.min(maxX, x));
-  y = Math.max(6, Math.min(maxY, y));
+  const x = snapCoord((dropClientX - rect.left) - 41, maxX);
+  const y = snapCoord((dropClientY - rect.top) - 86, maxY);
 
   const n = state.tableCards.length;
   const tc = {
@@ -6282,102 +6947,154 @@ function placeCardFromDeckOntoTable(deckIdx, dropClientX, dropClientY) {
   if (state.savedCurrentReading) persistCurrentReading(false);
 }
 
-function bindTableDeckDragOut(cardEl, deckIdx) {
-  let startX = 0, startY = 0, mode = "idle", ghost = null, lastX = 0, lastY = 0;
+function returnTableCardToDeck(idx) {
+  if (idx < 0 || idx >= state.tableCards.length) return;
+  Haptics.pick();
+  Sound.tap();
+  const [removed] = state.tableCards.splice(idx, 1);
+  if (removed && state.remainingDeck) {
+    state.remainingDeck.push(removed.card);
+    state.remainingDeck = shuffleArray(state.remainingDeck);
+  }
+  state.tableSelectedUid = null;
+  renderTableView();
+  if (state.savedCurrentReading) persistCurrentReading(false);
+  showToast("已退回牌堆并重新洗入");
+}
 
-  const createGhost = (x, y) => {
+// 0.16s Hold-to-Lift ("微停拈牌") — Zero Conflict with Horizontal Browse OR Vertical Page Scroll!
+function bindTableDeckDragOut(cardEl, deckIdx) {
+  let startX = 0, startY = 0, lastX = 0, lastY = 0;
+  let phase = "idle"; // "idle" | "waiting" | "scroll" | "drag"
+  let holdTimer = null, ghost = null;
+
+  const clearHold = () => {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+  };
+
+  const enterDrag = (x, y) => {
+    phase = "drag";
+    cardEl.classList.add("lifting", "dragging-src");
     ghost = document.createElement("div");
     ghost.className = "drag-ghost-card";
     ghost.innerHTML = renderCardBackSVG(prefs.theme);
     ghost.style.left = x + "px";
     ghost.style.top = y + "px";
     document.body.appendChild(ghost);
-    cardEl.classList.add("dragging-src");
-    Haptics.tap();
+    Haptics.pick();
+    Sound.tap();
   };
 
-  const cleanupGhost = () => {
+  const cleanup = () => {
+    clearHold();
     if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
     ghost = null;
-    cardEl.classList.remove("dragging-src");
+    cardEl.classList.remove("lifting", "dragging-src");
     $("tableSurface").classList.remove("drop-active");
+    phase = "idle";
   };
 
-  const onMove = (cx, cy, preventFn) => {
+  const updateDragPos = (cx, cy) => {
     lastX = cx; lastY = cy;
-    const dx = cx - startX;
-    const dy = cy - startY;
-    if (mode === "pending") {
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.08) {
-        mode = "scroll";
-        return;
-      }
-      if (dy < -16 && Math.abs(dy) > Math.abs(dx) * 1.1) {
-        mode = "drag";
-        preventFn();
-        createGhost(cx, cy);
-      }
-    }
-    if (mode === "drag" && ghost) {
-      preventFn();
-      ghost.style.left = cx + "px";
-      ghost.style.top = cy + "px";
-      const rect = $("tableSurface").getBoundingClientRect();
-      const over = cx >= rect.left - 12 && cx <= rect.right + 12 && cy >= rect.top - 24 && cy <= rect.bottom + 44;
-      $("tableSurface").classList.toggle("drop-active", over);
-    }
+    if (!ghost) return;
+    ghost.style.left = cx + "px";
+    ghost.style.top = cy + "px";
+    const rect = $("tableSurface").getBoundingClientRect();
+    // Strict inside tabletop check — prevents accidental placement when releasing near dock!
+    const insideTable = cx >= rect.left + 4 && cx <= rect.right - 4 && cy >= rect.top + 4 && cy <= rect.bottom - 10;
+    $("tableSurface").classList.toggle("drop-active", insideTable);
   };
 
-  const onEnd = () => {
-    if (mode === "drag") {
+  const finishInteraction = () => {
+    if (phase === "drag") {
       const rect = $("tableSurface").getBoundingClientRect();
-      const validDrop = lastX >= rect.left - 16 && lastX <= rect.right + 16 && lastY >= rect.top - 30 && lastY <= rect.bottom + 55;
-      cleanupGhost();
-      mode = "idle";
-      if (validDrop) {
-        placeCardFromDeckOntoTable(deckIdx, lastX, Math.min(rect.bottom - 50, lastY));
+      const insideTable = lastX >= rect.left + 4 && lastX <= rect.right - 4 && lastY >= rect.top + 4 && lastY <= rect.bottom - 10;
+      const dx = lastX, dy = lastY;
+      cleanup();
+      if (insideTable) {
+        placeCardFromDeckOntoTable(deckIdx, dx, dy);
+      } else {
+        showToast("已取消抽牌，卡牌留在牌堆中");
       }
       return;
     }
-    cleanupGhost();
-    mode = "idle";
+    cleanup();
   };
 
-  // Touch events (smooth native horizontal scroll + clean upward pull-to-table on iOS & Android)
+  // Touch events: 160ms hold lifts card; immediate swipe scrolls rail or page natively!
   cardEl.addEventListener("touchstart", e => {
     if (e.touches.length !== 1) return;
     startX = lastX = e.touches[0].clientX;
     startY = lastY = e.touches[0].clientY;
-    mode = "pending";
+    phase = "waiting";
+    clearHold();
+    holdTimer = setTimeout(() => {
+      if (phase === "waiting") enterDrag(lastX, lastY);
+    }, 160);
   }, { passive: true });
 
   cardEl.addEventListener("touchmove", e => {
-    if (mode === "idle" || mode === "scroll" || !e.touches.length) return;
-    onMove(e.touches[0].clientX, e.touches[0].clientY, () => { if (e.cancelable) e.preventDefault(); });
+    if (!e.touches.length || phase === "idle" || phase === "scroll") return;
+    const cx = e.touches[0].clientX;
+    const cy = e.touches[0].clientY;
+    if (phase === "waiting") {
+      if (Math.hypot(cx - startX, cy - startY) > 9) {
+        clearHold();
+        phase = "scroll";
+      }
+      return;
+    }
+    if (phase === "drag") {
+      if (e.cancelable) e.preventDefault();
+      updateDragPos(cx, cy);
+    }
   }, { passive: false });
 
-  cardEl.addEventListener("touchend", onEnd, { passive: true });
-  cardEl.addEventListener("touchcancel", () => { cleanupGhost(); mode = "idle"; }, { passive: true });
+  cardEl.addEventListener("touchend", finishInteraction, { passive: true });
+  cardEl.addEventListener("touchcancel", cleanup, { passive: true });
 
-  // Mouse fallback for desktop browser testing
+  // Mouse support for desktop testing
   cardEl.addEventListener("mousedown", e => {
     if (e.button !== 0) return;
     startX = lastX = e.clientX;
     startY = lastY = e.clientY;
-    mode = "pending";
-    const mm = ev => onMove(ev.clientX, ev.clientY, () => ev.preventDefault());
+    phase = "waiting";
+    clearHold();
+    holdTimer = setTimeout(() => {
+      if (phase === "waiting") enterDrag(lastX, lastY);
+    }, 140);
+    const mm = ev => {
+      if (phase === "waiting" && ev.clientY - startY < -14) {
+        clearHold();
+        enterDrag(ev.clientX, ev.clientY);
+      }
+      if (phase === "drag") {
+        ev.preventDefault();
+        updateDragPos(ev.clientX, ev.clientY);
+      }
+    };
     const mu = () => {
       window.removeEventListener("mousemove", mm);
       window.removeEventListener("mouseup", mu);
-      onEnd();
+      finishInteraction();
     };
     window.addEventListener("mousemove", mm);
     window.addEventListener("mouseup", mu);
   });
 }
 
+// Placed Card Drag + Bidirectional Drag-Down-to-Dock Return + Optional 16px Grid Snap!
 function bindTableCardDrag(el, tc, idx) {
   let startX = 0, startY = 0, origX = 0, origY = 0, moved = false, activePointer = null;
+  let overReturnZone = false, returnGhost = null;
+
+  const removeReturnGhost = () => {
+    if (returnGhost && returnGhost.parentNode) returnGhost.parentNode.removeChild(returnGhost);
+    returnGhost = null;
+    el.classList.remove("returning-src");
+    $("tableDeckDock").classList.remove("return-active");
+    overReturnZone = false;
+  };
 
   el.addEventListener("pointerdown", e => {
     e.preventDefault();
@@ -6390,6 +7107,7 @@ function bindTableCardDrag(el, tc, idx) {
     origX = tc.x;
     origY = tc.y;
     moved = false;
+    overReturnZone = false;
     tc.z = ++state.tableNextZ;
     el.style.zIndex = tc.z;
     el.classList.add("dragging");
@@ -6401,7 +7119,32 @@ function bindTableCardDrag(el, tc, idx) {
     const dy = e.clientY - startY;
     if (!moved && Math.hypot(dx, dy) > 6) moved = true;
     if (!moved) return;
+
     const surf = $("tableSurface");
+    const dock = $("tableDeckDock");
+    const dockRect = dock.getBoundingClientRect();
+    const isOverDock = e.clientY >= dockRect.top - 10 && e.clientX >= dockRect.left - 16 && e.clientX <= dockRect.right + 16;
+
+    if (isOverDock) {
+      if (!overReturnZone) {
+        overReturnZone = true;
+        Haptics.tap();
+        dock.classList.add("return-active");
+        el.classList.add("returning-src");
+        returnGhost = document.createElement("div");
+        returnGhost.className = "drag-ghost-card return-mode";
+        returnGhost.innerHTML = tc.flipped ? renderCardFrontSVG(tc.card) : renderCardBackSVG(prefs.theme);
+        document.body.appendChild(returnGhost);
+      }
+      if (returnGhost) {
+        returnGhost.style.left = e.clientX + "px";
+        returnGhost.style.top = e.clientY + "px";
+      }
+      return;
+    }
+
+    if (overReturnZone) removeReturnGhost();
+
     const maxX = Math.max(8, surf.clientWidth - 90);
     const maxY = Math.max(8, surf.clientHeight - 182);
     tc.x = Math.max(6, Math.min(maxX, origX + dx));
@@ -6414,24 +7157,38 @@ function bindTableCardDrag(el, tc, idx) {
     if (activePointer !== e.pointerId) return;
     activePointer = null;
     el.classList.remove("dragging");
+
+    if (overReturnZone) {
+      removeReturnGhost();
+      returnTableCardToDeck(idx);
+      return;
+    }
+
     if (moved) {
+      const surf = $("tableSurface");
+      const maxX = Math.max(8, surf.clientWidth - 90);
+      const maxY = Math.max(8, surf.clientHeight - 182);
+      tc.x = snapCoord(tc.x, maxX);
+      tc.y = snapCoord(tc.y, maxY);
+      el.style.left = tc.x + "px";
+      el.style.top = tc.y + "px";
       Haptics.tap();
       state.tableSelectedUid = tc.uid;
       renderTableSelectedBar();
-      $("tableSurface").querySelectorAll(".table-card").forEach(n => n.classList.toggle("selected", n.dataset.uid === tc.uid));
+      surf.querySelectorAll(".table-card").forEach(n => n.classList.toggle("selected", n.dataset.uid === tc.uid));
       if (state.savedCurrentReading) persistCurrentReading(false);
       return;
     }
-    // It was a tap!
+    // Tap behavior: flip if unflipped, select or inspect detail if flipped
     if (!tc.flipped) {
       tc.flipped = true;
       state.tableSelectedUid = tc.uid;
       if (tc.reversed) Haptics.flipRev(); else Haptics.flipUp();
       Sound.flip(tc.reversed);
+      FX.burstAtElement(el, 14);
       renderTableView();
       if (state.savedCurrentReading) persistCurrentReading(false);
     } else if (state.tableSelectedUid === tc.uid) {
-      // Second tap on already-selected flipped card opens Detail Modal
       Haptics.tap();
       Sound.tap();
       openDetailModal(idx);
@@ -6445,7 +7202,11 @@ function bindTableCardDrag(el, tc, idx) {
   };
 
   el.addEventListener("pointerup", endDrag);
-  el.addEventListener("pointercancel", endDrag);
+  el.addEventListener("pointercancel", () => {
+    activePointer = null;
+    el.classList.remove("dragging");
+    removeReturnGhost();
+  });
 }
 
 function renderTableSelectedBar() {
@@ -6573,8 +7334,8 @@ function renderBottomBar() {
     inner.innerHTML = allFlipped
       ? `
         <button class="btn-secondary" id="bbNewDraw">新占卜</button>
-        <button class="btn-copy-brief" id="bbCopySpreadOnly">📋 仅复制牌阵</button>
-        <button class="btn-primary" id="bbCopyResult">📄 复制完整解读</button>
+        <button class="btn-copy-brief" id="bbOpenCopySheet">复制格式 ▾</button>
+        <button class="btn-primary" id="bbCopyAiPrompt">✦ AI 深度解牌</button>
       `
       : `
         <button class="btn-secondary" id="bbNewDraw">新占卜</button>
@@ -6582,8 +7343,8 @@ function renderBottomBar() {
       `;
     $("bbNewDraw").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     if (allFlipped) {
-      $("bbCopySpreadOnly").onclick = () => copyReadingText(false);
-      $("bbCopyResult").onclick = () => copyReadingText(true);
+      $("bbOpenCopySheet").onclick = () => { Haptics.tap(); Sound.tap(); $("copySheetBackdrop").classList.add("open"); };
+      $("bbCopyAiPrompt").onclick = () => copyAIPromptFromCurrent();
     } else {
       $("bbFlipAll").onclick = flipAllCards;
     }
@@ -6594,23 +7355,128 @@ function renderBottomBar() {
     inner.innerHTML = hasFlipped
       ? `
         <button class="btn-secondary" id="bbTableHome">返回</button>
-        <button class="btn-copy-brief" id="bbCopySpreadOnly">📋 仅复制牌阵</button>
-        <button class="btn-primary" id="bbCopyResult">📄 复制完整解读</button>
+        <button class="btn-copy-brief" id="bbOpenCopySheet">复制格式 ▾</button>
+        <button class="btn-primary" id="bbCopyAiPrompt">✦ AI 深度解牌</button>
       `
       : `
         <button class="btn-secondary" id="bbTableHome">返回首页</button>
-        <button class="btn-primary" id="bbTableDrawBar">＋ 抽一张牌放到桌上</button>
+        <button class="btn-primary" id="bbTableDrawBar">＋ 随机抽一张上桌</button>
       `;
     $("bbTableHome").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
     if (hasFlipped) {
-      $("bbCopySpreadOnly").onclick = () => copyReadingText(false);
-      $("bbCopyResult").onclick = () => copyReadingText(true);
+      $("bbOpenCopySheet").onclick = () => { Haptics.tap(); Sound.tap(); $("copySheetBackdrop").classList.add("open"); };
+      $("bbCopyAiPrompt").onclick = () => copyAIPromptFromCurrent();
     } else {
       $("bbTableDrawBar").onclick = drawOneToTable;
     }
   } else {
     bar.classList.remove("show");
   }
+}
+
+function copyTextToClipboard(text, okMsg) {
+  const fallbackCopy = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(okMsg);
+    } catch (e) {
+      showToast("复制失败，请长按文本复制");
+    }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+
+function buildAIPromptText(payload) {
+  const { spreadName, question, mainCards, clarCards = [], shadowCard = null, note = "", tags = [] } = payload;
+  const allFlipped = [...mainCards, ...clarCards].filter(c => c.flipped !== false);
+  const ec = { "火": 0, "水": 0, "风": 0, "土": 0 };
+  let maj = 0, rev = 0;
+  allFlipped.forEach(c => {
+    if (ec[c.card.element] !== undefined) ec[c.card.element]++;
+    if (c.card.arcana === "major") maj++;
+    if (c.reversed) rev++;
+  });
+
+  const lines = [
+    "请作为一位温和、敏锐且有洞察力的塔罗解牌师，结合我的问题与整组牌面做一次连贯的深度综合解读。",
+    "",
+    `【占卜牌阵】${spreadName}`,
+    question ? `【核心问题】${question}` : "【核心问题】（未指定具体问题，请侧重当前阶段整体能量与建议）",
+    tags && tags.length ? `【主题标签】${tags.join(" ")}` : null,
+    "",
+    "【抽牌结果】"
+  ].filter(v => v !== null);
+
+  mainCards.forEach((d, i) => {
+    const orient = d.reversed ? "逆位" : "正位";
+    const slot = (d.slotLabel || `牌位 ${i + 1}`).replace(/^\d+\.\s*/, "");
+    const rot = d.rotated ? " [横置交叉]" : "";
+    lines.push(`${i + 1}. ${slot}：${d.card.name}（${orient}，${d.card.element}元素）${rot}`);
+  });
+
+  if (clarCards.length) {
+    lines.push("", "【补牌 / 追问】");
+    clarCards.forEach((d, i) => {
+      const orient = d.reversed ? "逆位" : "正位";
+      lines.push(`${i + 1}. ${d.slotLabel}：${d.card.name}（${orient}，${d.card.element}元素）`);
+    });
+  }
+
+  if (shadowCard && shadowCard.revealed) {
+    lines.push("", `【牌堆底牌 / 潜意识底色】${shadowCard.card.name}（${shadowCard.reversed ? "逆位" : "正位"}）`);
+  }
+
+  if (allFlipped.length) {
+    lines.push("", `【能量分布】火 ${ec["火"]} · 水 ${ec["水"]} · 风 ${ec["风"]} · 土 ${ec["土"]}｜大阿卡纳 ${maj} 张，逆位 ${rev} 张`);
+  }
+
+  if (note && note.trim()) {
+    lines.push("", `【我的补充背景 / 笔记】\n${note.trim()}`);
+  }
+
+  lines.push(
+    "",
+    "【解牌期待】",
+    "1. 先用 2～3 句话提炼整组牌最核心的底层脉络与能量张力；",
+    "2. 结合牌位之间的联动关系（而非孤立逐张背书）展开分析；",
+    "3. 给出 2～3 条温和但务实可落地的下一步行动建议。"
+  );
+  return lines.join("\n");
+}
+
+function copyAIPromptFromCurrent() {
+  Haptics.tap();
+  Sound.tap();
+  const isTable = state.view === "table";
+  const sp = getActiveSpread();
+  const mainCards = isTable ? state.tableCards.filter(c => c.flipped) : state.drawn.filter(c => c.flipped);
+  const clarCards = isTable ? [] : state.clarifiers.filter(c => c.flipped);
+  if (!mainCards.length) {
+    showToast("请先翻开至少一张牌");
+    return;
+  }
+  const txt = buildAIPromptText({
+    spreadName: isTable ? "自由占卜桌" : sp.name,
+    question: state.question,
+    mainCards,
+    clarCards,
+    shadowCard: state.shadowCard,
+    note: state.currentNote,
+    tags: state.currentTags
+  });
+  copyTextToClipboard(txt, "已复制 AI 深度解牌提问，直接粘贴即可");
 }
 
 // Clipboard with Android WebView fallback (supports Spread, Clarifiers, Shadow Card & Free Table)
@@ -6771,114 +7637,257 @@ $("detailModal").addEventListener("touchend", e => {
 // =========================================================
 // 8. HISTORY DRAWER + DIARY NOTES + BACKUP / RESTORE
 // =========================================================
-function openHistoryDrawer() {
-  Haptics.tap();
-  Sound.tap();
-  const list = getHistory();
-  const box = $("historyList");
-  if (!list.length) {
-    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:48px 12px;font-size:13px;">暂无占卜记录<br/><span style="font-size:11.5px;opacity:0.7;">完成一次占卜或点击保存后将自动存档在本地</span></div>`;
-  } else {
-    box.innerHTML = list.map(rec => {
-      const isTable = rec.mode === "table";
-      const clarCount = (rec.clarifiers && rec.clarifiers.length) || 0;
-      const hasShadow = rec.shadowCard && rec.shadowCard.revealed;
-      return `
-      <div class="history-card" data-id="${rec.id}">
-        <div class="history-top">
-          <span>
-            ${isTable ? `<span class="history-mode-tag">自由桌</span>` : ""}
-            ${rec.spreadName} · ${rec.time}
-          </span>
-          <button class="h-del" data-del="${rec.id}">删除</button>
-        </div>
-        ${rec.question ? `<div class="history-q">问：${rec.question}</div>` : ""}
-        ${rec.note ? `<div class="history-note-snip">📝 ${rec.note.replace(/</g, "&lt;")}</div>` : ""}
-        <div class="history-chips">
-          ${(rec.cards || []).map(c => {
-            const card = CARDS[c.id] || CARDS[0];
-            return `<span class="h-chip">${card.name}${c.reversed ? "(逆)" : ""}</span>`;
-          }).join("")}
-          ${clarCount ? `<span class="h-chip" style="border:1px solid rgba(228,193,113,0.45);">+${clarCount}补牌</span>` : ""}
-          ${hasShadow ? `<span class="h-chip" style="background:rgba(130,155,235,0.18);color:#b9c9ff;">🎴含底牌</span>` : ""}
-        </div>
-      </div>`;
-    }).join("");
+function renderNoteTagChips(containerId) {
+  const box = $(containerId);
+  if (!box) return;
+  const tags = Array.isArray(state.currentTags) ? state.currentTags : [];
+  box.innerHTML = PRESET_TAGS.map(t => {
+    const active = tags.includes(t);
+    return `<button class="tag-chip ${active ? (t === "#已验准" ? "active ok" : "active") : ""}" data-ntag="${t}">${t}</button>`;
+  }).join("");
+  box.querySelectorAll(".tag-chip").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      const t = btn.dataset.ntag;
+      const idx = state.currentTags.indexOf(t);
+      if (idx >= 0) state.currentTags.splice(idx, 1);
+      else state.currentTags.push(t);
+      renderNoteTagChips("readingTagsRow");
+      renderNoteTagChips("tableTagsRow");
+      persistCurrentReading(false);
+    };
+  });
+}
 
-    box.querySelectorAll(".h-del").forEach(btn => {
-      btn.onclick = e => {
-        e.stopPropagation();
-        Haptics.tap();
-        const id = +btn.dataset.del;
-        saveHistory(getHistory().filter(r => r.id !== id));
-        if (state.currentHistoryId === id) state.currentHistoryId = null;
-        openHistoryDrawer();
-      };
+function renderPersonalFateStats(allList) {
+  const card = $("fateStatsCard");
+  if (!card) return;
+  if (!allList.length) {
+    card.style.display = "none";
+    return;
+  }
+  const cardFreq = {};
+  const ec = { "火": 0, "水": 0, "风": 0, "土": 0 };
+  let totalCards = 0, revCards = 0;
+
+  allList.forEach(rec => {
+    const items = [...(rec.cards || []), ...(rec.clarifiers || [])];
+    items.forEach(c => {
+      const obj = CARDS[c.id];
+      if (!obj) return;
+      totalCards++;
+      if (c.reversed) revCards++;
+      if (ec[obj.element] !== undefined) ec[obj.element]++;
+      cardFreq[obj.id] = (cardFreq[obj.id] || 0) + 1;
     });
+  });
 
-    box.querySelectorAll(".history-card").forEach(cardEl => {
-      cardEl.onclick = () => {
+  if (!totalCards) {
+    card.style.display = "none";
+    return;
+  }
+  card.style.display = "block";
+  const top3 = Object.entries(cardFreq)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([id, cnt]) => `<strong>${CARDS[+id].name}</strong> ×${cnt}`);
+
+  const upPct = Math.round(((totalCards - revCards) / totalCards) * 100);
+  const pct = k => Math.round((ec[k] / totalCards) * 100);
+
+  card.innerHTML = `
+    <div class="section-title" style="margin-bottom:2px;">
+      <span>✦ 个人牌缘统计</span>
+      <small>${allList.length} 次占卜 · ${totalCards} 张 · 正位 ${upPct}%</small>
+    </div>
+    <div class="fate-top-cards">高频守护牌：${top3.join("  ·  ")}</div>
+    <div class="energy-bar-track" style="height:8px;margin:6px 0 8px;">
+      ${ec["火"] ? `<div class="eb-seg eb-fire" style="width:${(ec["火"]/totalCards*100).toFixed(1)}%"></div>` : ""}
+      ${ec["水"] ? `<div class="eb-seg eb-water" style="width:${(ec["水"]/totalCards*100).toFixed(1)}%"></div>` : ""}
+      ${ec["风"] ? `<div class="eb-seg eb-air" style="width:${(ec["风"]/totalCards*100).toFixed(1)}%"></div>` : ""}
+      ${ec["土"] ? `<div class="eb-seg eb-earth" style="width:${(ec["土"]/totalCards*100).toFixed(1)}%"></div>` : ""}
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-sub);">
+      <span>火 ${pct("火")}%</span><span>水 ${pct("水")}%</span><span>风 ${pct("风")}%</span><span>土 ${pct("土")}%</span>
+    </div>
+  `;
+}
+
+function renderHistoryView() {
+  const allList = getHistory();
+  renderPersonalFateStats(allList);
+
+  // Build Tag Filter Row
+  const tagSet = new Set(PRESET_TAGS);
+  allList.forEach(r => (r.tags || []).forEach(t => tagSet.add(t)));
+  const filterRow = $("historyTagFilterRow");
+  if (filterRow) {
+    const allTags = ["all", ...Array.from(tagSet)];
+    filterRow.innerHTML = allTags.map(t => `
+      <button class="tag-chip ${state.historyTag === t ? "active" : ""}" data-htag="${t}">${t === "all" ? "全部" : t}</button>
+    `).join("");
+    filterRow.querySelectorAll(".tag-chip").forEach(btn => {
+      btn.onclick = () => {
         Haptics.tap();
         Sound.tap();
-        const rec = getHistory().find(r => r.id === +cardEl.dataset.id);
-        if (!rec) return;
-
-        state.currentHistoryId = rec.id;
-        state.question = rec.question || "";
-        state.currentNote = rec.note || "";
-        state.shadowCard = rec.shadowCard
-          ? { card: CARDS[rec.shadowCard.id] || CARDS[0], reversed: !!rec.shadowCard.reversed, revealed: !!rec.shadowCard.revealed }
-          : null;
-
-        // Rebuild remaining deck excluding cards already in this record so user can still draw clarifiers!
-        const usedIds = new Set([
-          ...(rec.cards || []).map(c => c.id),
-          ...(rec.clarifiers || []).map(c => c.id),
-          ...(rec.shadowCard ? [rec.shadowCard.id] : [])
-        ]);
-        const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
-        state.remainingDeck = shuffleArray(pool.filter(c => !usedIds.has(c.id)));
-
-        $("historyDrawerBackdrop").classList.remove("open");
-
-        if (rec.mode === "table") {
-          if (rec.tableCloth && (rec.tableCloth !== "custom_photo" || customClothDataUrl)) {
-            prefs.tableCloth = rec.tableCloth;
-          }
-          state.tableCards = (rec.cards || []).map((c, idx) => ({
-            uid: "tc_r_" + rec.id + "_" + idx,
-            card: CARDS[c.id] || CARDS[0],
-            reversed: !!c.reversed,
-            flipped: c.flipped !== undefined ? !!c.flipped : true,
-            slotLabel: c.slotLabel || `牌位 ${idx + 1}`,
-            x: typeof c.x === "number" ? c.x : (16 + (idx % 3) * 94),
-            y: typeof c.y === "number" ? c.y : (16 + Math.floor(idx / 3) * 185),
-            rotated: !!c.rotated,
-            z: 10 + idx
-          }));
-          state.tableNextZ = 20 + state.tableCards.length;
-          state.tableSelectedUid = null;
-          enterTableMode(true);
-        } else {
-          state.spreadId = rec.spreadId || "custom";
-          state.drawn = (rec.cards || []).map(c => ({
-            card: CARDS[c.id] || CARDS[0],
-            reversed: !!c.reversed,
-            flipped: true,
-            slotLabel: c.slotLabel
-          }));
-          state.clarifiers = (rec.clarifiers || []).map(c => ({
-            card: CARDS[c.id] || CARDS[0],
-            reversed: !!c.reversed,
-            flipped: c.flipped !== undefined ? !!c.flipped : true,
-            slotLabel: c.slotLabel
-          }));
-          enterReadingStage(true);
-        }
+        state.historyTag = btn.dataset.htag;
+        renderHistoryView();
       };
     });
   }
-  $("historyDrawerBackdrop").classList.add("open");
+
+  const q = (state.historyQuery || "").trim().toLowerCase();
+  const filtered = allList.filter(rec => {
+    if (state.historyTag !== "all" && !(rec.tags || []).includes(state.historyTag)) return false;
+    if (!q) return true;
+    const cardNames = [...(rec.cards || []), ...(rec.clarifiers || [])].map(c => (CARDS[c.id]?.name || "") + " " + (CARDS[c.id]?.en || "")).join(" ");
+    return (
+      (rec.question || "").toLowerCase().includes(q) ||
+      (rec.spreadName || "").toLowerCase().includes(q) ||
+      (rec.note || "").toLowerCase().includes(q) ||
+      (rec.tags || []).join(" ").toLowerCase().includes(q) ||
+      cardNames.toLowerCase().includes(q)
+    );
+  });
+
+  const box = $("historyList");
+  if (!filtered.length) {
+    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);padding:48px 12px;font-size:13px;">${allList.length ? "没有匹配的占卜记录，换个关键词或标签试试" : "暂无占卜记录<br/><span style='font-size:11.5px;opacity:0.7;'>完成占卜后将自动保存在本地</span>"}</div>`;
+    return;
+  }
+
+  box.innerHTML = filtered.map(rec => {
+    const isTable = rec.mode === "table";
+    const clarCount = (rec.clarifiers && rec.clarifiers.length) || 0;
+    const hasShadow = rec.shadowCard && rec.shadowCard.revealed;
+    const tagsHtml = (rec.tags || []).map(t => `<span class="tag-chip ${t === "#已验准" ? "ok" : "active"}" style="padding:1px 7px;font-size:10px;pointer-events:none;">${t}</span>`).join("");
+    return `
+    <div class="history-card-v3" data-id="${rec.id}">
+      <div class="history-top">
+        <span>
+          ${isTable ? `<span class="history-mode-tag">自由桌</span>` : ""}
+          ${rec.spreadName} · ${rec.time}
+        </span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          ${tagsHtml}
+          <button class="h-del" data-del="${rec.id}">删除</button>
+        </div>
+      </div>
+      ${rec.question ? `<div class="history-q">问：${rec.question}</div>` : ""}
+      ${rec.note ? `<div class="history-note-snip">${rec.note.replace(/</g, "&lt;")}</div>` : ""}
+      <div class="history-chips">
+        ${(rec.cards || []).map(c => {
+          const card = CARDS[c.id] || CARDS[0];
+          return `<span class="h-chip">${card.name}${c.reversed ? "(逆)" : ""}</span>`;
+        }).join("")}
+        ${clarCount ? `<span class="h-chip" style="border:1px solid rgba(228,193,113,0.45);">+${clarCount}补牌</span>` : ""}
+        ${hasShadow ? `<span class="h-chip" style="background:rgba(130,155,235,0.18);color:#b9c9ff;">含底牌</span>` : ""}
+      </div>
+      <div class="history-foot-row">
+        <span style="font-size:11px;color:var(--text-sub);">点击卡片回看牌阵与笔记</span>
+        <button class="ai-mini-btn" data-ai-copy="${rec.id}">${JS_SVG.copy} 复制 AI 解牌提问</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.querySelectorAll(".h-del").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      Haptics.tap();
+      const id = +btn.dataset.del;
+      saveHistory(getHistory().filter(r => r.id !== id));
+      if (state.currentHistoryId === id) state.currentHistoryId = null;
+      renderHistoryView();
+    };
+  });
+
+  box.querySelectorAll("[data-ai-copy]").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      Haptics.tap();
+      Sound.tap();
+      const rec = getHistory().find(r => r.id === +btn.dataset.aiCopy);
+      if (!rec) return;
+      const txt = buildAIPromptText({
+        spreadName: rec.spreadName || "塔罗占卜",
+        question: rec.question || "",
+        mainCards: (rec.cards || []).map(c => ({ card: CARDS[c.id] || CARDS[0], reversed: !!c.reversed, flipped: true, slotLabel: c.slotLabel, rotated: !!c.rotated })),
+        clarCards: (rec.clarifiers || []).map(c => ({ card: CARDS[c.id] || CARDS[0], reversed: !!c.reversed, flipped: true, slotLabel: c.slotLabel })),
+        shadowCard: rec.shadowCard ? { card: CARDS[rec.shadowCard.id] || CARDS[0], reversed: !!rec.shadowCard.reversed, revealed: !!rec.shadowCard.revealed } : null,
+        note: rec.note || "",
+        tags: rec.tags || []
+      });
+      copyTextToClipboard(txt, "已复制该条记录的 AI 深度解牌提问");
+    };
+  });
+
+  box.querySelectorAll(".history-card-v3").forEach(cardEl => {
+    cardEl.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      const rec = getHistory().find(r => r.id === +cardEl.dataset.id);
+      if (!rec) return;
+
+      state.currentHistoryId = rec.id;
+      state.question = rec.question || "";
+      state.currentNote = rec.note || "";
+      state.currentTags = Array.isArray(rec.tags) ? rec.tags.slice() : [];
+      state.shadowCard = rec.shadowCard
+        ? { card: CARDS[rec.shadowCard.id] || CARDS[0], reversed: !!rec.shadowCard.reversed, revealed: !!rec.shadowCard.revealed }
+        : null;
+
+      const usedIds = new Set([
+        ...(rec.cards || []).map(c => c.id),
+        ...(rec.clarifiers || []).map(c => c.id),
+        ...(rec.shadowCard ? [rec.shadowCard.id] : [])
+      ]);
+      const pool = prefs.deckMode === "major" ? CARDS.slice(0, 22) : CARDS.slice();
+      state.remainingDeck = shuffleArray(pool.filter(c => !usedIds.has(c.id)));
+
+      if (rec.mode === "table") {
+        if (rec.tableCloth && (rec.tableCloth !== "custom_photo" || customClothDataUrl)) {
+          prefs.tableCloth = rec.tableCloth;
+        }
+        state.tableCards = (rec.cards || []).map((c, idx) => ({
+          uid: "tc_r_" + rec.id + "_" + idx,
+          card: CARDS[c.id] || CARDS[0],
+          reversed: !!c.reversed,
+          flipped: c.flipped !== undefined ? !!c.flipped : true,
+          slotLabel: c.slotLabel || `牌位 ${idx + 1}`,
+          x: typeof c.x === "number" ? c.x : (16 + (idx % 3) * 94),
+          y: typeof c.y === "number" ? c.y : (16 + Math.floor(idx / 3) * 185),
+          rotated: !!c.rotated,
+          z: 10 + idx
+        }));
+        state.tableNextZ = 20 + state.tableCards.length;
+        state.tableSelectedUid = null;
+        enterTableMode(true);
+      } else {
+        state.spreadId = rec.spreadId || "custom";
+        state.drawn = (rec.cards || []).map(c => ({
+          card: CARDS[c.id] || CARDS[0],
+          reversed: !!c.reversed,
+          flipped: true,
+          slotLabel: c.slotLabel
+        }));
+        state.clarifiers = (rec.clarifiers || []).map(c => ({
+          card: CARDS[c.id] || CARDS[0],
+          reversed: !!c.reversed,
+          flipped: c.flipped !== undefined ? !!c.flipped : true,
+          slotLabel: c.slotLabel
+        }));
+        enterReadingStage(true);
+      }
+    };
+  });
+}
+
+function openHistoryDrawer() {
+  Haptics.tap();
+  Sound.tap();
+  renderHistoryView();
+  switchView("history");
 }
 
 function openBackupModal(mode = "export") {
@@ -6891,7 +7900,7 @@ function openBackupModal(mode = "export") {
   if (isExport) {
     const payload = {
       app: "StarlightTarot",
-      version: "3.1",
+      version: "3.3",
       exportedAt: new Date().toISOString(),
       history: getHistory(),
       templates: getCustomTemplates()
@@ -6935,10 +7944,10 @@ function importBackupJSON(rawText) {
         }
       });
       saveCustomTemplates(curTpls);
-      if (state.view === "setup") initSetupUI();
+      if (state.view === "setup" || state.view === "sanctuary") initSetupUI(); else updateSetupSummaryPill();
     }
     $("backupModalBackdrop").classList.remove("open");
-    openHistoryDrawer();
+    renderHistoryView();
     showToast(`导入成功：新增 ${added} 条记录${tplAdded ? `、${tplAdded} 个模板` : ""}`);
   } catch (e) {
     showToast("备份格式无效，请检查是否复制完整");
@@ -6985,18 +7994,44 @@ function openEncyclopedia() {
 function renderEncycStyleRow() {
   const row = $("encycStyleRow");
   if (!row) return;
-  row.innerHTML = Object.entries(FRONT_STYLES).map(([k, v]) => `
-    <button class="theme-chip ${prefs.frontStyle === k ? "active" : ""}" data-style="${k}">
+  const customDeckChips = state.savedDecks.map(d => {
+    const isAct = prefs.activeDeckId === d.id;
+    const sample = d.cards["17"] || d.cards["0"] || Object.values(d.cards)[0] || "";
+    return `
+      <button class="theme-chip ${isAct ? "active" : ""}" data-edeck="${d.id}">
+        <span class="swatch" style="background:${sample ? `url(${sample}) center/cover` : "linear-gradient(135deg,#c99e48,#382e5c)"}"></span>
+        <span>${d.name}</span>
+      </button>`;
+  }).join("");
+  const vectorChips = Object.entries(FRONT_STYLES).map(([k, v]) => `
+    <button class="theme-chip ${!prefs.activeDeckId && prefs.frontStyle === k ? "active" : ""}" data-style="${k}">
       <span class="swatch" style="background:${v.swatch}"></span>
       <span>${v.name}</span>
     </button>
   `).join("");
-  row.querySelectorAll(".theme-chip").forEach(btn => {
+  row.innerHTML = customDeckChips + vectorChips;
+
+  row.querySelectorAll("[data-edeck]").forEach(btn => {
+    btn.onclick = () => {
+      Haptics.tap();
+      Sound.tap();
+      DeckManager.activateDeck(btn.dataset.edeck, true);
+      renderEncycStyleRow();
+      renderEncycGrid();
+    };
+  });
+  row.querySelectorAll("[data-style]").forEach(btn => {
     btn.onclick = () => {
       Haptics.tap();
       Sound.tap();
       prefs.frontStyle = btn.dataset.style;
+      if (prefs.activeDeckId) {
+        prefs.activeDeckId = "";
+        state.activeDeckObj = null;
+      }
       savePrefs();
+      updateDeckPackBanner();
+      updateSetupSummaryPill();
       renderEncycStyleRow();
       renderEncycGrid();
       showToast(`图鉴已切换风格：${FRONT_STYLES[prefs.frontStyle].name}`);
@@ -7180,11 +8215,19 @@ async function generatePoster(mode = "reading") {
 
     const headerH = 220 + (qLines.length ? qLines.length * 42 + 44 : 0);
 
+    const isClassicCelticPoster = !isTable && state.spreadId === "celtic" && mainCards.length === 10 && state.celticMode === "classic";
     let bodyH = 0;
     let tableScale = 1, tableBoxH = 0, surfW = 360, surfH = 470;
     let mainCols = 3, cardW = 260, cardH = 436, slotBlockH = 548;
 
-    if (isTable) {
+    if (isClassicCelticPoster) {
+      // Genuine 10-Card Classic Celtic Cross Poster Geometry (620x1004 scaled to 952px wide)
+      bodyH = Math.round(1004 * ((W - PAD * 2) / 620)) + 34;
+      if (clarCards.length) {
+        const clarRows = Math.ceil(clarCards.length / 3);
+        bodyH += 82 + clarRows * 500;
+      }
+    } else if (isTable) {
       const surf = $("tableSurface");
       surfW = Math.max(300, surf ? surf.clientWidth : 360);
       surfH = Math.max(440, surf ? surf.clientHeight : 470);
@@ -7299,7 +8342,141 @@ async function generatePoster(mode = "reading") {
       ctx.restore();
     };
 
-    if (isTable) {
+    if (isClassicCelticPoster) {
+      const boxW = W - PAD * 2;
+      const sc = boxW / 620;
+      const ox = PAD, oy = curY;
+
+      // Subtle vertical divider between Left Cross and Right Staff
+      ctx.save();
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath();
+      ctx.moveTo(ox + 482 * sc, oy + 24 * sc);
+      ctx.lineTo(ox + 482 * sc, oy + 980 * sc);
+      ctx.stroke();
+
+      // Pointer line from #2 callout box to horizontal Card #2
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.65)";
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(ox + 332 * sc, oy + 334 * sc);
+      ctx.lineTo(ox + 298 * sc, oy + 438 * sc);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#ffe6a3";
+      ctx.beginPath(); ctx.arc(ox + 332 * sc, oy + 334 * sc, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ox + 298 * sc, oy + 438 * sc, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      const ccCoords = [
+        [186, 385], [186, 411], [186, 678], [14, 385], [186, 92], [358, 385],
+        [504, 756], [504, 509], [504, 262], [504, 15]
+      ];
+      const cw = 98 * sc, ch = 165 * sc;
+
+      // Draw all cards except #2 first so #2 cleanly crosses over #1
+      for (let i = 0; i < 10; i++) {
+        if (i === 1) continue;
+        const item = mainCards[i];
+        const [gx, gy] = ccCoords[i];
+        const cx = ox + (gx + 49) * sc;
+        const tagY = oy + gy * sc;
+
+        // Slot pill
+        ctx.font = 'bold 18px -apple-system, "PingFang SC", sans-serif';
+        const tagTxt = item.slotLabel.length > 9 ? item.slotLabel.slice(0, 8) + "…" : item.slotLabel;
+        const tw = Math.min(cw + 28, ctx.measureText(tagTxt).width + 22);
+        drawRoundedRectPath(ctx, cx - tw / 2, tagY, tw, 28, 14);
+        ctx.fillStyle = "rgba(18, 25, 48, 0.90)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(228, 193, 113, 0.42)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffe6a3";
+        ctx.fillText(tagTxt, cx, tagY + 19);
+
+        const cardTop = tagY + 34;
+        drawCardGraphic(cardImgs[i], cx, cardTop + ch / 2, cw, ch, item.flipped && item.reversed, false);
+
+        const capY = cardTop + ch + 26;
+        if (item.flipped) {
+          ctx.fillStyle = "#f5f0e6";
+          ctx.font = 'bold 21px "Noto Serif SC", serif';
+          ctx.fillText(item.card.name, cx, capY);
+          ctx.fillStyle = item.reversed ? "#e88b98" : "#78dfb3";
+          ctx.font = '17px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillText(`${item.reversed ? "逆位" : "正位"} · ${item.card.element}`, cx, capY + 23);
+        } else {
+          ctx.fillStyle = "#8a94b2";
+          ctx.font = '18px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillText("（未翻开）", cx, capY);
+        }
+      }
+
+      // Draw Horizontal Crossing Card #2 + Dedicated Upper-Right Info Callout Box
+      const c2 = mainCards[1];
+      const c2x = ox + (186 + 49) * sc;
+      const c2y = oy + (385 + 22 + 4) * sc + ch / 2;
+      drawCardGraphic(cardImgs[1], c2x, c2y, cw * 0.86, ch * 0.86, c2.flipped && c2.reversed, true);
+
+      const bx = ox + 318 * sc, by = oy + 252 * sc, bw = 152 * sc, bh = 114;
+      drawRoundedRectPath(ctx, bx, by, bw, bh, 16);
+      ctx.fillStyle = "rgba(18, 25, 48, 0.95)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.52)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffe6a3";
+      ctx.font = 'bold 18px -apple-system, "PingFang SC", sans-serif';
+      ctx.fillText(c2.slotLabel, bx + bw / 2, by + 30);
+      if (c2.flipped) {
+        ctx.fillStyle = "#f5f0e6";
+        ctx.font = 'bold 22px "Noto Serif SC", serif';
+        ctx.fillText(c2.card.name, bx + bw / 2, by + 66);
+        ctx.fillStyle = c2.reversed ? "#e88b98" : "#78dfb3";
+        ctx.font = '17px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText(`${c2.reversed ? "逆位" : "正位"} · ${c2.card.element}元素`, bx + bw / 2, by + 95);
+      } else {
+        ctx.fillStyle = "#8a94b2";
+        ctx.font = '18px -apple-system, "PingFang SC", sans-serif';
+        ctx.fillText("（未翻开）", bx + bw / 2, by + 72);
+      }
+
+      curY = oy + Math.round(1004 * sc) + 28;
+      if (clarCards.length) {
+        curY += 10;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e4c171";
+        ctx.font = 'bold 30px "Noto Serif SC", serif';
+        ctx.fillText("✦  补牌 / 追问牌  ✦", W / 2, curY + 34);
+        curY += 64;
+        const clarRows = Math.ceil(clarCards.length / 3);
+        for (let r = 0; r < clarRows; r++) {
+          const rowItems = clarCards.slice(r * 3, (r + 1) * 3);
+          const cw3 = 236, ch3 = 396, gapX = 36;
+          const totalRowW = rowItems.length * cw3 + (rowItems.length - 1) * gapX;
+          const startX = (W - totalRowW) / 2;
+          rowItems.forEach((item, c) => {
+            const gIdx = mainCards.length + r * 3 + c;
+            const cx = startX + c * (cw3 + gapX) + cw3 / 2;
+            ctx.fillStyle = "#ffe6a3";
+            ctx.font = 'bold 22px -apple-system, "PingFang SC", sans-serif';
+            ctx.fillText(item.slotLabel, cx, curY + 24);
+            drawCardGraphic(cardImgs[gIdx], cx, curY + 46 + ch3 / 2, cw3, ch3, item.flipped && item.reversed, false);
+            if (item.flipped) {
+              ctx.fillStyle = "#f5f0e6";
+              ctx.font = 'bold 24px "Noto Serif SC", serif';
+              ctx.fillText(item.card.name, cx, curY + 46 + ch3 + 34);
+            }
+          });
+          curY += 500;
+        }
+      }
+    } else if (isTable) {
       const bx = PAD, by = curY, bw = W - PAD * 2, bh = tableBoxH;
       ctx.save();
       drawRoundedRectPath(ctx, bx, by, bw, bh, 22);
@@ -7817,7 +8994,7 @@ const DeckManager = {
     savePrefs();
     updateDeckPackBanner();
     renderDeckManagerList();
-    if (state.view === "setup") initSetupUI();
+    if (state.view === "setup" || state.view === "sanctuary") initSetupUI(); else updateSetupSummaryPill();
     else if (state.view === "reading") { renderSpreadBoard(); renderClarifiers(); }
     else if (state.view === "table") renderTableView();
     else if (state.view === "encyc") renderEncycGrid();
@@ -7901,20 +9078,36 @@ function renderDeckManagerList() {
 }
 
 // =========================================================
-// 9. EVENT BINDINGS & STARFIELD
+// 9. EVENT BINDINGS & STARFIELD (v3.3 CLEAN ARCHITECTURE)
 // =========================================================
 $("brandHome").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
 $("btnStartRitual").onclick = startRitual;
+
+// Bottom 4-Tab Navigation Bar
+$("bottomNavBar").querySelectorAll(".nav-tab").forEach(btn => {
+  btn.onclick = () => {
+    const tab = btn.dataset.tab;
+    Haptics.tap();
+    Sound.tap();
+    if (tab === "setup") { initSetupUI(); switchView("setup"); }
+    else if (tab === "encyc") { openEncyclopedia(); }
+    else if (tab === "history") { renderHistoryView(); switchView("history"); }
+    else if (tab === "sanctuary") { initSetupUI(); switchView("sanctuary"); }
+  };
+});
+
+// Home Config Summary Pill -> Jump to Sanctuary
+$("setupSummaryPill").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  initSetupUI();
+  switchView("sanctuary");
+};
+
+// Top Header Icons (Audio Mixer + Quick SFX Mute)
 $("btnBgm").onclick = () => {
   Haptics.tap();
   Sound.tap();
   Sound.unlockFromGesture();
-  renderBgmUI();
-  $("bgmModalBackdrop").classList.add("open");
-};
-$("btnReadingBgm").onclick = () => {
-  Haptics.tap();
-  Sound.tap();
   renderBgmUI();
   $("bgmModalBackdrop").classList.add("open");
 };
@@ -7928,22 +9121,55 @@ $("btnSound").onclick = () => {
   if (prefs.sound) Sound.tap();
   showToast(prefs.sound ? "交互音效已开启" : "交互音效已静音");
 };
-$("btnHaptic").onclick = () => {
+
+// Sanctuary Native Toggle Switches
+$("swPureArt").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  prefs.pureArt = !prefs.pureArt;
+  savePrefs();
+  syncHeaderIcons();
+  initSetupUI();
+  showToast(prefs.pureArt ? "图片卡包已开启纯画幅（无文字遮罩）" : "图片卡包已恢复牌名标签与细金边");
+};
+$("swRevMode").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  prefs.revMode = prefs.revMode === "both" ? "upright" : "both";
+  savePrefs();
+  syncHeaderIcons();
+  updateSetupSummaryPill();
+  showToast(prefs.revMode === "both" ? "已开启正逆位机制" : "已切换为仅正位");
+};
+$("swCutDeck").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  prefs.cutDeck = prefs.cutDeck === "on" ? "off" : "on";
+  savePrefs();
+  syncHeaderIcons();
+  updateSetupSummaryPill();
+  showToast(prefs.cutDeck === "on" ? "洗牌后将进入三叠切牌仪式" : "洗牌后将直接抽牌");
+};
+$("swTableSnap").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  prefs.tableSnap = !prefs.tableSnap;
+  savePrefs();
+  syncHeaderIcons();
+  syncTableLockAndSnapUI();
+  showToast(prefs.tableSnap ? "自由桌网格吸附已开启" : "自由桌网格吸附已关闭");
+};
+$("swHaptic").onclick = () => {
   prefs.haptic = !prefs.haptic;
   savePrefs();
   syncHeaderIcons();
   if (prefs.haptic) Haptics.pick();
   showToast(prefs.haptic ? "触觉震动已开启" : "触觉震动已关闭");
 };
-$("btnHistory").onclick = openHistoryDrawer;
-$("historyCloseBtn").onclick = () => $("historyDrawerBackdrop").classList.remove("open");
-$("historyDrawerBackdrop").onclick = e => { if (e.target === $("historyDrawerBackdrop")) $("historyDrawerBackdrop").classList.remove("open"); };
 
+// Card Detail Modal
 $("modalCloseBtn").onclick = () => $("detailModalBackdrop").classList.remove("open");
 $("detailModalBackdrop").onclick = e => { if (e.target === $("detailModalBackdrop")) $("detailModalBackdrop").classList.remove("open"); };
 $("modalPrevBtn").onclick = () => stepModal(-1);
 $("modalNextBtn").onclick = () => stepModal(1);
 
+// Custom Spread Count Slider & Template Saver
 $("customCountRange").oninput = e => {
   state.customCount = +e.target.value;
   renderCustomLabels();
@@ -7951,65 +9177,31 @@ $("customCountRange").oninput = e => {
   const badge = document.querySelector('.spread-card[data-id="custom"] .spread-count');
   if (badge) badge.textContent = `${state.customCount}张`;
 };
+$("btnSaveSpreadTpl").onclick = saveCurrentCustomTemplate;
 
+// Deck Mode & Celtic Layout Segmented Controls
 $("deckModeSeg").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => { Haptics.tap(); Sound.tap(); prefs.deckMode = b.dataset.val; savePrefs(); syncSegmented("deckModeSeg", prefs.deckMode); };
-});
-$("revModeSeg").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => { Haptics.tap(); Sound.tap(); prefs.revMode = b.dataset.val; savePrefs(); syncSegmented("revModeSeg", prefs.revMode); };
+  b.onclick = () => {
+    Haptics.tap(); Sound.tap();
+    prefs.deckMode = b.dataset.val;
+    savePrefs();
+    syncSegmented("deckModeSeg", prefs.deckMode);
+    updateSetupSummaryPill();
+  };
 });
 $("celticToggle").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => { Haptics.tap(); Sound.tap(); state.celticMode = b.dataset.val; syncSegmented("celticToggle", state.celticMode); renderSpreadBoard(); };
+  b.onclick = () => {
+    Haptics.tap(); Sound.tap();
+    state.celticMode = b.dataset.val;
+    syncSegmented("celticToggle", state.celticMode);
+    renderSpreadBoard();
+  };
 });
 
-window.addEventListener("resize", () => {
-  if (state.view === "reading" && state.celticMode === "classic") scaleCelticBoard();
-});
-window.addEventListener("keydown", e => {
-  if (!$("detailModalBackdrop").classList.contains("open")) return;
-  if (e.key === "Escape") $("detailModalBackdrop").classList.remove("open");
-  if (e.key === "ArrowLeft") stepModal(-1);
-  if (e.key === "ArrowRight") stepModal(1);
-});
-
-// Subtle animated starfield canvas
-(function initStars() {
-  const c = $("starCanvas");
-  const ctx = c.getContext("2d");
-  let stars = [];
-  function resize() {
-    c.width = window.innerWidth;
-    c.height = window.innerHeight;
-    stars = Array.from({ length: 55 }, () => ({
-      x: Math.random() * c.width,
-      y: Math.random() * c.height,
-      r: Math.random() * 1.4 + 0.3,
-      p: Math.random() * Math.PI * 2,
-      s: Math.random() * 0.015 + 0.005
-    }));
-  }
-  resize();
-  window.addEventListener("resize", resize);
-  function loop() {
-    ctx.clearRect(0, 0, c.width, c.height);
-    for (const st of stars) {
-      st.p += st.s;
-      const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(st.p));
-      ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-// ==================== v3.0 EVENT BINDINGS ====================
+// Setup Mode Switcher (Spread vs Free Table)
 $("modeSwitchBar").querySelectorAll(".mode-tab-btn").forEach(btn => {
   btn.onclick = () => {
-    Haptics.tap();
-    Sound.tap();
+    Haptics.tap(); Sound.tap();
     state.setupMode = btn.dataset.mode;
     initSetupUI();
   };
@@ -8040,7 +9232,6 @@ $("btnConfirmClarifier").onclick = confirmDrawClarifiers;
 
 // Shadow Card Modal
 $("btnReadingShadow").onclick = openShadowCardModal;
-$("btnTableShadow").onclick = openShadowCardModal;
 $("shadowCloseBtn").onclick = () => $("shadowModalBackdrop").classList.remove("open");
 $("shadowModalBackdrop").onclick = e => { if (e.target === $("shadowModalBackdrop")) $("shadowModalBackdrop").classList.remove("open"); };
 
@@ -8050,22 +9241,52 @@ $("btnSaveReadingNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActive
 $("tableNoteInput").onblur = () => { if (state.tableCards.length) saveActiveNote("table"); };
 $("btnSaveTableNote").onclick = () => { Haptics.tap(); Sound.tap(); saveActiveNote("table"); showToast("占卜桌布局与笔记已保存"); };
 
-// Free Tarot Table Controls
-$("btnTableCloth").onclick = () => { Haptics.tap(); Sound.tap(); renderClothUI(); $("clothModalBackdrop").classList.add("open"); };
-$("clothModalCloseBtn").onclick = () => $("clothModalBackdrop").classList.remove("open");
-$("clothModalBackdrop").onclick = e => { if (e.target === $("clothModalBackdrop")) $("clothModalBackdrop").classList.remove("open"); };
-$("btnTableTidy").onclick = tidyTableCards;
-$("btnTableBgm").onclick = () => { Haptics.tap(); Sound.tap(); renderBgmUI(); $("bgmModalBackdrop").classList.add("open"); };
-$("btnTableDrawOne").onclick = drawOneToTable;
+// Free Tarot Table Slim Header + Action Sheet
+$("btnTableBackTop").onclick = () => { Haptics.tap(); Sound.tap(); switchView("setup"); };
+$("btnTableLock").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  state.tableScrollLocked = !state.tableScrollLocked;
+  syncTableLockAndSnapUI();
+  showToast(state.tableScrollLocked ? "桌面已锁屏，放心拖放卡牌" : "已解锁，划桌布空白处可上下滚屏");
+};
 $("btnTableFlipAll").onclick = flipAllTableCards;
-$("btnTableHeight").onclick = () => {
+$("btnTableMore").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  syncTableLockAndSnapUI();
+  $("tableSheetBackdrop").classList.add("open");
+};
+$("tableSheetCloseBtn").onclick = () => $("tableSheetBackdrop").classList.remove("open");
+$("tableSheetBackdrop").onclick = e => { if (e.target === $("tableSheetBackdrop")) $("tableSheetBackdrop").classList.remove("open"); };
+
+const closeTableSheet = () => $("tableSheetBackdrop").classList.remove("open");
+$("shTableCloth").onclick = () => { closeTableSheet(); Haptics.tap(); Sound.tap(); renderClothUI(); $("clothModalBackdrop").classList.add("open"); };
+$("shTableSnap").onclick = () => {
+  Haptics.tap(); Sound.tap();
+  prefs.tableSnap = !prefs.tableSnap;
+  savePrefs();
+  syncHeaderIcons();
+  syncTableLockAndSnapUI();
+  showToast(prefs.tableSnap ? "网格吸附已开启" : "网格吸附已关闭");
+};
+$("shTableTidy").onclick = () => { closeTableSheet(); tidyTableCards(); };
+$("shTableShadow").onclick = () => { closeTableSheet(); openShadowCardModal(); };
+$("shTablePoster").onclick = () => { closeTableSheet(); generatePoster("table"); };
+$("shTableHeight").onclick = () => {
+  closeTableSheet();
   Haptics.tap(); Sound.tap();
   state.tableTall = !state.tableTall;
   $("tableSurface").classList.toggle("tall", state.tableTall);
-  $("btnTableHeight").textContent = state.tableTall ? "↕ 缩回" : "↕ 加高";
+  syncTableLockAndSnapUI();
 };
-$("btnTableSave").onclick = () => { Haptics.tap(); Sound.tap(); state.currentNote = $("tableNoteInput").value.trim(); persistCurrentReading(true); };
-$("btnTableReset").onclick = () => {
+$("shTableDrawOne").onclick = () => { closeTableSheet(); drawOneToTable(); };
+$("shTableSave").onclick = () => {
+  closeTableSheet();
+  Haptics.tap(); Sound.tap();
+  state.currentNote = $("tableNoteInput").value.trim();
+  persistCurrentReading(true);
+};
+$("shTableReset").onclick = () => {
+  closeTableSheet();
   if (state.tableCards.length && !confirm("确定清空桌面并重新洗牌吗？")) return;
   Haptics.shuffle();
   Sound.shuffle();
@@ -8074,12 +9295,16 @@ $("btnTableReset").onclick = () => {
   state.tableSelectedUid = null;
   state.currentHistoryId = null;
   state.currentNote = "";
+  state.currentTags = [];
   state.savedCurrentReading = false;
   $("tableNoteInput").value = "";
   $("tableNoteStatus").textContent = "";
   renderTableView();
   showToast("已重新洗牌并清空占卜桌");
 };
+
+$("clothModalCloseBtn").onclick = () => $("clothModalBackdrop").classList.remove("open");
+$("clothModalBackdrop").onclick = e => { if (e.target === $("clothModalBackdrop")) $("clothModalBackdrop").classList.remove("open"); };
 $("tableQuestionBar").onclick = () => {
   const next = prompt("输入本次占卜问题（留空则清除）：", state.question || "");
   if (next !== null) {
@@ -8126,30 +9351,28 @@ $("btnTsbDetail").onclick = () => {
 $("btnTsbReturn").onclick = () => {
   const idx = state.tableCards.findIndex(c => c.uid === state.tableSelectedUid);
   if (idx < 0) return;
-  Haptics.tap(); Sound.tap();
-  const [removed] = state.tableCards.splice(idx, 1);
-  if (removed && state.remainingDeck) state.remainingDeck.push(removed.card);
-  state.tableSelectedUid = null;
-  renderTableView();
-  if (state.savedCurrentReading) persistCurrentReading(false);
-  showToast("已将卡牌收回牌堆");
+  returnTableCardToDeck(idx);
 };
 
-// Backup & Restore Modal Bindings
+// Copy Options Action Sheet
+$("copySheetCloseBtn").onclick = () => $("copySheetBackdrop").classList.remove("open");
+$("copySheetBackdrop").onclick = e => { if (e.target === $("copySheetBackdrop")) $("copySheetBackdrop").classList.remove("open"); };
+$("shCopyAiPrompt").onclick = () => { $("copySheetBackdrop").classList.remove("open"); copyAIPromptFromCurrent(); };
+$("shCopyBrief").onclick = () => { $("copySheetBackdrop").classList.remove("open"); copyReadingText(false); };
+$("shCopyFull").onclick = () => { $("copySheetBackdrop").classList.remove("open"); copyReadingText(true); };
+
+// History Search & Backup/Restore
+$("historySearchInput").oninput = e => {
+  state.historyQuery = e.target.value;
+  renderHistoryView();
+};
 $("btnOpenExport").onclick = () => openBackupModal("export");
 $("btnOpenImport").onclick = () => openBackupModal("import");
 $("backupCloseBtn").onclick = () => $("backupModalBackdrop").classList.remove("open");
 $("backupModalBackdrop").onclick = e => { if (e.target === $("backupModalBackdrop")) $("backupModalBackdrop").classList.remove("open"); };
 $("btnCopyBackupCode").onclick = () => {
   Haptics.tap(); Sound.tap();
-  const txt = $("backupExportCode").value;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast("已复制备份码，可发给另一台手机导入")).catch(() => {
-      $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
-    });
-  } else {
-    $("backupExportCode").select(); document.execCommand("copy"); showToast("已复制备份码");
-  }
+  copyTextToClipboard($("backupExportCode").value, "已复制备份码，可发给另一台手机导入");
 };
 $("btnDownloadBackupFile").onclick = () => {
   Haptics.tap(); Sound.tap();
@@ -8179,25 +9402,14 @@ $("btnRunImport").onclick = () => {
   importBackupJSON($("backupImportCode").value);
 };
 
-// ==================== v3.1 EVENT BINDINGS ====================
-$("btnSaveSpreadTpl").onclick = saveCurrentCustomTemplate;
-
-// Encyclopedia
-$("btnEncyc").onclick = openEncyclopedia;
-$("btnEncycBack").onclick = () => {
-  Haptics.tap();
-  Sound.tap();
-  switchView(state.prevViewBeforeEncyc || "setup");
-  if (state.view === "setup") initSetupUI();
-};
+// Encyclopedia Search, Filters & Modal
 $("encycSearchInput").oninput = e => {
   state.encycQuery = e.target.value;
   renderEncycGrid();
 };
 $("encycFilterRow").querySelectorAll(".theme-chip").forEach(btn => {
   btn.onclick = () => {
-    Haptics.tap();
-    Sound.tap();
+    Haptics.tap(); Sound.tap();
     state.encycCat = btn.dataset.cat;
     $("encycFilterRow").querySelectorAll(".theme-chip").forEach(b => b.classList.toggle("active", b.dataset.cat === state.encycCat));
     renderEncycGrid();
@@ -8217,23 +9429,10 @@ $("encycDetailModal").addEventListener("touchend", e => {
 
 // HD Poster Generation
 $("btnReadingPoster").onclick = () => generatePoster("reading");
-$("btnTablePoster").onclick = () => generatePoster("table");
 $("posterCloseBtn").onclick = () => $("posterModalBackdrop").classList.remove("open");
 $("posterModalBackdrop").onclick = e => { if (e.target === $("posterModalBackdrop")) $("posterModalBackdrop").classList.remove("open"); };
 $("btnDownloadPoster").onclick = downloadPosterImage;
 $("btnSharePoster").onclick = sharePosterImage;
-
-
-// ==================== v3.2 EVENT BINDINGS ====================
-// Cut Deck Setup Option
-$("cutModeSeg").querySelectorAll(".seg-btn").forEach(b => {
-  b.onclick = () => {
-    Haptics.tap(); Sound.tap();
-    prefs.cutDeck = b.dataset.val;
-    savePrefs();
-    syncSegmented("cutModeSeg", prefs.cutDeck);
-  };
-});
 
 // Interactive Long-Press Shuffle Zone
 const sfz = $("shuffleFocusZone");
@@ -8242,34 +9441,28 @@ window.addEventListener("pointerup", () => { if (ShuffleRitual.holding) ShuffleR
 window.addEventListener("pointercancel", () => { if (ShuffleRitual.holding) ShuffleRitual.endHold(); });
 $("btnQuickAutoShuffle").onclick = () => ShuffleRitual.quickAuto();
 
-// Setup Mixer Button & Real-Time Independent Volume Sliders
-$("btnSetupOpenMixer").onclick = () => {
-  Haptics.tap(); Sound.tap(); Sound.unlockFromGesture();
-  renderBgmUI();
-  $("bgmModalBackdrop").classList.add("open");
+// Synchronized Volume Sliders (Both Mixer Modal & Sanctuary Tab)
+const bindVolSlider = (id, key, mirrorId, valId, mirrorValId, isSfx = false) => {
+  $(id).oninput = e => {
+    prefs[key] = (+e.target.value) / 100;
+    $(valId).textContent = e.target.value + "%";
+    if ($(mirrorId)) $(mirrorId).value = e.target.value;
+    if ($(mirrorValId)) $(mirrorValId).textContent = e.target.value + "%";
+    Sound.applyVolumes();
+    savePrefs();
+  };
+  if (isSfx) $(id).onchange = () => { if (prefs.sound) Sound.tap(); };
 };
-$("volBgmSlider").oninput = e => {
-  prefs.bgmVol = (+e.target.value) / 100;
-  $("volBgmVal").textContent = e.target.value + "%";
-  Sound.applyVolumes();
-  savePrefs();
-};
-$("volSfxSlider").oninput = e => {
-  prefs.sfxVol = (+e.target.value) / 100;
-  $("volSfxVal").textContent = e.target.value + "%";
-  Sound.applyVolumes();
-  savePrefs();
-};
-$("volSfxSlider").onchange = () => { if (prefs.sound) Sound.tap(); };
-$("volAmbSlider").oninput = e => {
-  prefs.ambVol = (+e.target.value) / 100;
-  $("volAmbVal").textContent = e.target.value + "%";
-  Sound.applyVolumes();
-  savePrefs();
-};
+bindVolSlider("volBgmSlider", "bgmVol", "sancVolBgm", "volBgmVal", "sancVolBgmVal");
+bindVolSlider("sancVolBgm", "bgmVol", "volBgmSlider", "sancVolBgmVal", "volBgmVal");
+bindVolSlider("volSfxSlider", "sfxVol", "sancVolSfx", "volSfxVal", "sancVolSfxVal", true);
+bindVolSlider("sancVolSfx", "sfxVol", "volSfxSlider", "sancVolSfxVal", "volSfxVal", true);
+bindVolSlider("volAmbSlider", "ambVol", "sancVolAmb", "volAmbVal", "sancVolAmbVal");
+bindVolSlider("sancVolAmb", "ambVol", "volAmbSlider", "sancVolAmbVal", "volAmbVal");
 
 // Local MP3 Import & Clear
 $("btnImportMp3").onclick = () => { Haptics.tap(); $("mp3FileInput").click(); };
+$("btnSancImportMp3").onclick = () => { Haptics.tap(); $("mp3FileInput").click(); };
 $("mp3FileInput").onchange = e => {
   if (e.target.files && e.target.files[0]) Sound.importCustomMp3File(e.target.files[0]);
   e.target.value = "";
@@ -8296,12 +9489,7 @@ $("btnToggleNamingTable").onclick = () => {
 };
 $("btnCopyNamingTable").onclick = () => {
   Haptics.tap(); Sound.tap();
-  const txt = DeckManager.buildNamingReferenceText();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast("已复制完整 78 张编号与命名对照表")).catch(() => showToast("请点查看后长按复制"));
-  } else {
-    showToast("请点查看后长按复制");
-  }
+  copyTextToClipboard(DeckManager.buildNamingReferenceText(), "已复制完整 78 张编号与命名对照表");
 };
 $("btnUseVectorDeck").onclick = () => { Haptics.tap(); Sound.tap(); DeckManager.activateDeck("", true); };
 $("btnImportDeckImages").onclick = () => { Haptics.tap(); $("deckImagesInput").click(); };
@@ -8339,10 +9527,56 @@ $("deckZipInput").onchange = async e => {
   }
 };
 
+window.addEventListener("resize", () => {
+  if (state.view === "reading" && state.celticMode === "classic") scaleCelticBoard();
+});
+window.addEventListener("keydown", e => {
+  if (!$("detailModalBackdrop").classList.contains("open")) return;
+  if (e.key === "Escape") $("detailModalBackdrop").classList.remove("open");
+  if (e.key === "ArrowLeft") stepModal(-1);
+  if (e.key === "ArrowRight") stepModal(1);
+});
+
+// Subtle animated starfield canvas
+(function initStars() {
+  const c = $("starCanvas");
+  const ctx = c.getContext("2d");
+  let stars = [];
+  function resize() {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    stars = Array.from({ length: 55 }, () => ({
+      x: Math.random() * c.width,
+      y: Math.random() * c.height,
+      r: Math.random() * 1.4 + 0.3,
+      p: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.015 + 0.005
+    }));
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  function loop() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const st of stars) {
+      st.p += st.s;
+      const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(st.p));
+      ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
 // Async hydrate IndexedDB Custom Decks & Local MP3 on startup
 (async function hydrateOfflineMedia() {
   await DeckManager.loadAllDecks();
-  if (state.activeDeckObj && state.view === "setup") initSetupUI();
+  if (state.activeDeckObj) {
+    initSetupUI();
+    updateSetupSummaryPill();
+  }
   await Sound.loadCustomMp3FromDB();
 })();
 
