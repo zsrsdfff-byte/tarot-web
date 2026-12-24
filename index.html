@@ -2828,6 +2828,113 @@ main {
   margin-bottom: 9px;
 }
 
+
+/* ==================== v3.4 FULL SPREAD LIBRARY & ZODIAC WHEEL CSS ==================== */
+.spread-cat-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.spread-cat-row::-webkit-scrollbar { display: none; }
+.spread-cat-pill {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.spread-cat-pill:active { transform: scale(0.95); }
+.spread-cat-pill.active {
+  background: rgba(228, 193, 113, 0.16);
+  border-color: rgba(228, 193, 113, 0.56);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* Relationship Mirror 7-Card Symmetrical Layout (Left=You, Right=Them, Bottom Center=Core) */
+.spread-board.mirror-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+.spread-board.mirror-grid .card-slot:last-child {
+  grid-column: 1 / -1;
+  max-width: 196px;
+}
+
+/* 13-Card Zodiac Annual Wheel Responsive Layout (Zero-Overlap 760x880 Geometry) */
+.zodiac-wheel-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 6px 0 12px;
+  display: none;
+}
+.zodiac-wheel-wrap.show { display: block; }
+.zodiac-wheel {
+  position: relative;
+  width: 760px;
+  height: 880px;
+  margin: 0 auto;
+  transform-origin: top left;
+}
+.zodiac-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.zodiac-wheel .card-slot {
+  position: absolute;
+  width: 86px;
+  max-width: 86px;
+  gap: 3px;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+}
+.zodiac-wheel .card-slot.zw-center {
+  width: 104px;
+  max-width: 104px;
+  z-index: 5;
+}
+.zodiac-wheel .slot-tag {
+  font-size: 10px;
+  padding: 2px 6px;
+  max-width: 96px;
+  line-height: 1.3;
+}
+.zodiac-wheel .tarot-card-3d {
+  width: 66px;
+  height: 110px;
+  aspect-ratio: auto;
+}
+.zodiac-wheel .card-slot.zw-center .tarot-card-3d {
+  width: 84px;
+  height: 141px;
+}
+.zodiac-wheel .card-caption {
+  min-height: 28px;
+  width: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zodiac-wheel .card-title-line {
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zodiac-wheel .orient-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+}
+
 /* Toast */
 .toast {
   position: fixed;
@@ -2868,7 +2975,7 @@ main {
     </div>
     <div class="brand-text">
       <h1>星穹塔罗</h1>
-      <span>78张韦特典藏 · v3.3 精雕版</span>
+      <span>78张韦特典藏 · v3.4 完整牌阵版</span>
     </div>
   </div>
   <div class="header-actions">
@@ -2896,16 +3003,17 @@ main {
     </div>
 
     <div class="panel" id="setupSpreadPanel">
-      <div class="section-title" style="margin-bottom:10px;">
+      <div class="section-title" style="margin-bottom:8px;">
         <span>选择牌阵</span>
         <small id="selectedSpreadHint">时间之流 · 3张</small>
       </div>
+      <div class="spread-cat-row" id="spreadCatRow"></div>
       <div class="spread-grid" id="spreadGrid"></div>
 
       <div class="custom-box" id="customSpreadBox">
         <div class="slider-row">
           <span style="font-size:13px;color:var(--gold-bright);">抽取张数：<strong id="customCountVal">3</strong> 张</span>
-          <input type="range" id="customCountRange" min="1" max="10" value="3" />
+          <input type="range" id="customCountRange" min="1" max="13" value="3" />
         </div>
         <div class="custom-labels-grid" id="customLabelsGrid"></div>
         <div class="tpl-save-row">
@@ -2996,7 +3104,7 @@ main {
         <button class="t-pill" id="btnReadingShadow" title="查看牌堆底牌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9h4M10 13h4"/></svg> 底牌</button>
         <div class="segmented layout-toggle" id="celticToggle">
           <button class="seg-btn active" data-val="grid">网格</button>
-          <button class="seg-btn" data-val="classic">十字</button>
+          <button class="seg-btn" data-val="classic" id="specialLayoutBtn">十字</button>
         </div>
       </div>
       <div class="reading-question" id="readingQuestion" style="display:none;"></div>
@@ -3005,6 +3113,9 @@ main {
     <div class="spread-board" id="spreadBoard"></div>
     <div class="celtic-classic-wrap" id="celticClassicWrap">
       <div class="celtic-classic" id="celticClassic"></div>
+    </div>
+    <div class="zodiac-wheel-wrap" id="zodiacWheelWrap">
+      <div class="zodiac-wheel" id="zodiacWheel"></div>
     </div>
 
     <div class="panel" id="readingTipBox" style="text-align:center;font-size:12.5px;color:var(--text-sub);padding:11px 12px;">
@@ -3644,38 +3755,148 @@ main {
 // =========================================================
 const CARDS = [{"id": 0, "arcana": "major", "suit": "major", "rank": 0, "numeral": "0", "name": "愚者", "en": "The Fool", "element": "风", "keywords": "新开始 · 信任 · 冒险 · 纯真", "upright": "象征一段充满无限可能的全新旅程。放下过度计算与过往包袱，以敞开而好奇的心境迈出第一步，宇宙会在途中接住你。", "reversed": "可能存在鲁莽行事、忽视明显风险，或因害怕未知而迟迟不敢迈步的倾向。先做最基本的安全确认，再轻装前行。", "advice": "保留一份天真与勇气，允许自己以新手的心态去探索未知。"}, {"id": 1, "arcana": "major", "suit": "major", "rank": 1, "numeral": "I", "name": "魔术师", "en": "The Magician", "element": "风", "keywords": "创造力 · 显化 · 专注 · 掌控", "upright": "你已具备完成目标所需的全部资源、能力与灵感。此刻行动力与沟通力极强，适合主动发起计划、将想法落地为现实。", "reversed": "能量可能分散、计划流于空谈，或对自身能力产生怀疑。警惕夸大其词与拖延，先把注意力收回至当下最重要的一件事。", "advice": "把脑中的蓝图转化为今天就能迈出的一个具体动作。"}, {"id": 2, "arcana": "major", "suit": "major", "rank": 2, "numeral": "II", "name": "女祭司", "en": "The High Priestess", "element": "水", "keywords": "直觉 · 潜意识 · 静观 · 神秘", "upright": "真相藏在喧嚣之下。此刻不必急于表态或强行推进，安静倾听内在的直觉与细微信号，答案会在沉淀中自行浮现。", "reversed": "可能过度压抑真实感受、忽略直觉警示，或在信息尚不透明时急于求成。给自己留出独处与观察的空间。", "advice": "少说多看，相信第一瞬间掠过心头的清澈直觉。"}, {"id": 3, "arcana": "major", "suit": "major", "rank": 3, "numeral": "III", "name": "皇后", "en": "The Empress", "element": "土", "keywords": "丰盛 · 滋养 · 美感 · 创造", "upright": "温暖、丰饶与生机正在汇聚。无论是感情、灵感还是生活品质，都处于自然生长的阶段，善待身心将带来丰厚回馈。", "reversed": "容易出现过度付出却忽略自我照顾、创意受阻，或陷入过度依赖与焦虑。先把自己照顾妥帖，再向外界倾注能量。", "advice": "去亲近自然、美食与艺术，用温柔的方式滋养自己的生活。"}, {"id": 4, "arcana": "major", "suit": "major", "rank": 4, "numeral": "IV", "name": "皇帝", "en": "The Emperor", "element": "火", "keywords": "秩序 · 权威 · 边界 · 稳固", "upright": "理性、结构与清晰的边界能帮你稳住局面。此刻适合制定长远规划、承担责任，用沉稳果断的执行力奠定坚实基础。", "reversed": "警惕过度控制、固执己见，或相反地缺乏自律与方向感。真正的力量来自稳健与担当，而非僵硬的强迫。", "advice": "建立清晰的规则与优先级，用稳定节奏掌控全局。"}, {"id": 5, "arcana": "major", "suit": "major", "rank": 5, "numeral": "V", "name": "教皇", "en": "The Hierophant", "element": "土", "keywords": "传统 · 智慧 · 引导 · 契约", "upright": "适合向经验丰富的导师请教、遵循成熟的方法论，或在共同价值观下建立稳固的承诺与连结，踏实积累终见成效。", "reversed": "可能对既有规则感到束缚，渴望打破陈规寻找属于自己的路径。独立思考很有价值，但切忌为了叛逆而否定有效经验。", "advice": "虚心吸收经典智慧，同时保留辨别真伪的清醒头脑。"}, {"id": 6, "arcana": "major", "suit": "major", "rank": 6, "numeral": "VI", "name": "恋人", "en": "The Lovers", "element": "风", "keywords": "选择 · 契合 · 真诚 · 共鸣", "upright": "核心主题是发自内心的契合与重要抉择。在关系中展现真诚与坦荡，在十字路口选择最贴合你真实价值观的道路。", "reversed": "可能面临内心拉扯、犹豫不决，或关系中出现价值观错位与逃避沟通。不要勉强迎合，先看清自己真正想要什么。", "advice": "忠于内心最深处的认同，做出不留遗憾的清醒选择。"}, {"id": 7, "arcana": "major", "suit": "major", "rank": 7, "numeral": "VII", "name": "战车", "en": "The Chariot", "element": "水", "keywords": "突破 · 意志 · 凯旋 · 驾驭", "upright": "凭借坚定意志与高度专注，你能驾驭看似对立的力量一路向前。只要锁定目标、保持自律，眼前的障碍终将被跨越。", "reversed": "可能感到失控、用力过猛，或同时朝两个相反方向拉扯导致内耗。先松开紧绷的缰绳，校准方向再重新加速。", "advice": "收拢分散的注意力，把意志力集中在唯一关键的突破口。"}, {"id": 8, "arcana": "major", "suit": "major", "rank": 8, "numeral": "VIII", "name": "力量", "en": "Strength", "element": "火", "keywords": "柔韧 · 勇气 · 自控 · 慈悲", "upright": "真正的强大是以柔克刚。无需对抗或硬碰硬，用耐心、接纳与温和的坚定，就能驯服内在的不安与外在的难题。", "reversed": "近期可能略显疲惫、自我怀疑，或因压抑情绪而容易急躁。接纳自己偶尔的脆弱，休整好心力再面对挑战。", "advice": "以温柔对待自己与他人，平静本身就是最深厚的力量。"}, {"id": 9, "arcana": "major", "suit": "major", "rank": 9, "numeral": "IX", "name": "隐士", "en": "The Hermit", "element": "土", "keywords": "内省 · 独处 · 澄明 · 追寻", "upright": "暂别外界喧嚣，向内寻找答案的绝佳时期。一段高质量的独处、阅读或复盘，能为你点亮穿透迷雾的微光。", "reversed": "警惕过度封闭自我、陷入孤立或钻牛角尖。沉淀是为了看得更清，当思绪整理完毕，记得重新与温暖的世界连结。", "advice": "给自己留出不被打扰的安静时刻，听见内心最真实的声音。"}, {"id": 10, "arcana": "major", "suit": "major", "rank": 10, "numeral": "X", "name": "命运之轮", "en": "Wheel of Fortune", "element": "火", "keywords": "转机 · 周期 · 机遇 · 流动", "upright": "命运的齿轮正在转动，意想不到的转机与顺势而为的契机即将到来。敏锐捕捉变化中的风口，顺流而上。", "reversed": "可能感到局势反复、节奏受阻，或抗拒不可避免的改变。低谷只是周期的一部分，稳住核心等待下一波上升气流。", "advice": "拥抱变化而非对抗变化，在流转中保持内心的定力。"}, {"id": 11, "arcana": "major", "suit": "major", "rank": 11, "numeral": "XI", "name": "正义", "en": "Justice", "element": "风", "keywords": "公正 · 因果 · 清醒 · 权衡", "upright": "客观、理性与因果平衡主导当前局势。过往的努力或选择将迎来公允结果，适合在去除情绪滤镜后做出明智判断。", "reversed": "可能存在偏见、回避责任，或感到付出与回报失衡。诚实地审视事实全貌，及时修正偏差才能恢复长远平衡。", "advice": "以事实为准绳，对自己诚实，也对他人保持公平与清晰。"}, {"id": 12, "arcana": "major", "suit": "major", "rank": 12, "numeral": "XII", "name": "倒吊人", "en": "The Hanged Man", "element": "水", "keywords": "换位 · 暂停 · 顿悟 · 放下", "upright": "暂时的停滞并非停步不前，而是邀请你倒转视角重新看世界。主动放下无谓的执念与催促，你会收获意外的豁然开朗。", "reversed": "可能陷入无意义的消耗、不甘心放手，或明明看清局势却迟迟不愿行动。区分「主动沉淀」与「被动拖延」。", "advice": "换一个完全相反的角度审视难题，暂停反而能带来捷径。"}, {"id": 13, "arcana": "major", "suit": "major", "rank": 13, "numeral": "XIII", "name": "死神", "en": "Death", "element": "水", "keywords": "蜕变 · 告别 · 重生 · 终结", "upright": "一个旧阶段正在彻底落幕，为崭新生命腾出空间。虽然告别伴随阵痛，但放下已不再滋养你的旧模式，黎明已在地平线升起。", "reversed": "对改变心怀恐惧、抓着早已失去活力的过去不放，反而延长了停滞。温柔而坚定地说再见，才能迎来真正的轻盈。", "advice": "体面告别旧章，相信结束之处正是新生的起点。"}, {"id": 14, "arcana": "major", "suit": "major", "rank": 14, "numeral": "XIV", "name": "节制", "en": "Temperance", "element": "火", "keywords": "调和 · 耐心 · 治愈 · 中庸", "upright": "不同元素正在缓慢而优雅地融合。保持从容节制、循序渐进的节奏，身心与关系都将进入润物细无声的疗愈与平衡。", "reversed": "近期容易走极端、急于求成或生活作息失衡。放慢脚步，把过满的日程与情绪倒出一点，找回舒适的中间地带。", "advice": "不疾不徐，在耐心与克制中静待恰到好处的成熟。"}, {"id": 15, "arcana": "major", "suit": "major", "rank": 15, "numeral": "XV", "name": "恶魔", "en": "The Devil", "element": "土", "keywords": "执念 · 诱惑 · 束缚 · 欲望", "upright": "提醒你觉察正在牵制自己的习惯、执念、不健康关系或焦虑模式。看清颈上的锁链其实并未上锁，你始终拥有解脱的选择权。", "reversed": "觉醒与松绑的契机已现！你开始意识到某种消耗模式不再适合自己，正准备迈出断舍离、重获自由的关键一步。", "advice": "诚实面对内心渴望，不被短暂快感或恐惧绑架长远自由。"}, {"id": 16, "arcana": "major", "suit": "major", "rank": 16, "numeral": "XVI", "name": "高塔", "en": "The Tower", "element": "火", "keywords": "骤变 · 觉醒 · 破局 · 真相", "upright": "建立在脆弱基础上的假象迎来剧烈震动。虽然突如其来的变化令人措手不及，但它劈开了陈旧牢笼，让你看清最真实的根基。", "reversed": "可能正在勉力维持摇摇欲坠的现状，或内心压抑着迟早要爆发的变革。与其被动等待崩塌，不如主动拆解不合时宜的结构。", "advice": "废墟之上最适合重建真实而稳固的新生活，不必害怕破局。"}, {"id": 17, "arcana": "major", "suit": "major", "rank": 17, "numeral": "XVII", "name": "星星", "en": "The Star", "element": "风", "keywords": "希望 · 疗愈 · 灵感 · 澄澈", "upright": "风暴过后的静谧星空。希望、信心与源源不断的灵感正在回归，你正走在与真实自我深度对齐的清澈道路上。", "reversed": "可能因经历波折而暂时对未来感到倦怠或自我怀疑。别急着逼自己发光，先允许心田慢慢蓄满水，星光从未熄灭。", "advice": "保持对美好的信任，你的真诚与温柔自有指引方向的力量。"}, {"id": 18, "arcana": "major", "suit": "major", "rank": 18, "numeral": "XVIII", "name": "月亮", "en": "The Moon", "element": "水", "keywords": "迷雾 · 潜意识 · 梦境 · 敏感", "upright": "月光下的世界真假难辨，情绪波动与隐秘担忧容易放大想象。此刻不必急着在迷雾中下定论，留意梦境与潜意识的提示。", "reversed": "迷雾正在渐渐散去，隐藏的误会、不安或真相即将浮出水面。看清恐惧背后的真实轮廓后，内心的石头终会落地。", "advice": "区分事实与脑补，在信息明朗之前给自己多一点安抚与耐心。"}, {"id": 19, "arcana": "major", "suit": "major", "rank": 19, "numeral": "XIX", "name": "太阳", "en": "The Sun", "element": "火", "keywords": "喜悦 · 清晰 · 成功 · 温暖", "upright": "极佳的正向能量！一切阴霾一扫而空，坦诚、活力、成就感与纯粹的喜悦正在照亮你的生活，尽情拥抱这份明朗。", "reversed": "光芒依然在，只是暂时被些许疲惫、完美主义或过度自谦遮挡。别放大微小瑕疵，肯定自己已经做得很棒的部分。", "advice": "大方展现你的热情与才华，去晒晒太阳、分享快乐。"}, {"id": 20, "arcana": "major", "suit": "major", "rank": 20, "numeral": "XX", "name": "审判", "en": "Judgement", "element": "火", "keywords": "召唤 · 觉醒 · 宽恕 · 跃升", "upright": "来自内心深处的号角已吹响。过去积累的经验迎来总结与升华，原谅曾经的遗憾与不完美，回应召唤迈向更高阶段。", "reversed": "可能被过往的懊悔、自我苛责或他人的评判拖住脚步，迟迟不敢回应内心的新方向。放下旧账，轻装开启下一幕。", "advice": "复盘过往但不困于过往，勇敢回应内心最响亮的召唤。"}, {"id": 21, "arcana": "major", "suit": "major", "rank": 21, "numeral": "XXI", "name": "世界", "en": "The World", "element": "土", "keywords": "圆满 · 达成 · 整合 · 新章", "upright": "一段重要旅程迎来圆满收官。所有的碎片拼合成完整的画卷，你收获了成长、认可与内在和谐，也准备好了迎接更辽阔的世界。", "reversed": "距离终点只差最后临门一脚，或还有某个细节尚未收尾。别在99%处松懈，认真画上句号后再开启新篇章。", "advice": "好好庆祝来之不易的里程碑，你值得此刻的完整与丰盛。"}, {"id": 22, "arcana": "minor", "suit": "wands", "rank": 1, "numeral": "A", "name": "权杖王牌", "en": "Ace of Wands", "element": "火", "keywords": "权杖 · 纯净起点 · 火元素", "upright": "灵感的火花与崭新行动力正蓬勃涌现，极适合开启新项目或大胆表达创意。", "reversed": "热情虽在却找不到落脚点，或因顾虑过多迟迟未动手，先迈出最小一步。", "advice": "抓住转瞬即逝的灵感，立刻写下来并付诸行动。"}, {"id": 23, "arcana": "minor", "suit": "wands", "rank": 2, "numeral": "2", "name": "权杖二", "en": "Two of Wands", "element": "火", "keywords": "权杖 · 规划权衡 · 火元素", "upright": "你正站在高处眺望更广阔的版图，适合权衡选项、制定长远而大胆的蓝图。", "reversed": "可能因害怕离开舒适区而犹豫不决，或规划过于保守限制了潜力。", "advice": "把视野放远一点，别只盯着眼前的得失。"}, {"id": 24, "arcana": "minor", "suit": "wands", "rank": 3, "numeral": "3", "name": "权杖三", "en": "Three of Wands", "element": "火", "keywords": "权杖 · 扩展协作 · 火元素", "upright": "前期播种已初见雏形，合作机会、远方消息或阶段性进展正朝你驶来。", "reversed": "进度略慢于预期，或跨界协作中存在沟通延迟，需要微调细节并保持耐心。", "advice": "保持开放心态，迎接更大舞台的邀请。"}, {"id": 25, "arcana": "minor", "suit": "wands", "rank": 4, "numeral": "4", "name": "权杖四", "en": "Four of Wands", "element": "火", "keywords": "权杖 · 稳固停歇 · 火元素", "upright": "欢庆、归属感与阶段性稳固的喜悦时刻，适合与重要之人分享成果、放松身心。", "reversed": "虽有进展却略显匆忙或不够安定，别忘了为自己的阶段性努力停下来喝彩。", "advice": "珍惜此刻的安稳与欢聚，给努力的自己一份嘉奖。"}, {"id": 26, "arcana": "minor", "suit": "wands", "rank": 5, "numeral": "5", "name": "权杖五", "en": "Five of Wands", "element": "火", "keywords": "权杖 · 波动考验 · 火元素", "upright": "不同观点交锋、良性竞争或琐碎摩擦显现，激发活力但也容易消耗精力。", "reversed": "正在从无谓的争执中抽身，或内心压抑着不愿挑明的分歧，适合寻求共识。", "advice": "把竞争转化为切磋，避免陷入意气之争。"}, {"id": 27, "arcana": "minor", "suit": "wands", "rank": 6, "numeral": "6", "name": "权杖六", "en": "Six of Wands", "element": "火", "keywords": "权杖 · 流动回响 · 火元素", "upright": "胜利、认可与自信回归！你的付出被众人看见，适合大方接住掌声继续前行。", "reversed": "可能过度在意他人评价，或成果来得低调而内心缺乏笃定，学会自我肯定。", "advice": "大大方方接受赞美，同时保持谦逊与清醒。"}, {"id": 28, "arcana": "minor", "suit": "wands", "rank": 7, "numeral": "7", "name": "权杖七", "en": "Seven of Wands", "element": "火", "keywords": "权杖 · 坚守审视 · 火元素", "upright": "虽面临外界压力或质疑，但你占据有利位置，只要坚定立场就能守住阵地。", "reversed": "感到孤立无援或防御过度导致精疲力竭，思考哪些战线值得守、哪些可以放。", "advice": "相信自己的判断，无需为了讨好所有人而退让。"}, {"id": 29, "arcana": "minor", "suit": "wands", "rank": 8, "numeral": "8", "name": "权杖八", "en": "Eight of Wands", "element": "火", "keywords": "权杖 · 专注推进 · 火元素", "upright": "局势骤然提速！好消息、密集沟通、出行或果断推进接踵而至，顺势乘风而上。", "reversed": "节奏过快易出纰漏，或遇到临时延误与焦躁情绪，放慢半拍核对细节。", "advice": "趁势而为，同时保持条理清晰不慌乱。"}, {"id": 30, "arcana": "minor", "suit": "wands", "rank": 9, "numeral": "9", "name": "权杖九", "en": "Nine of Wands", "element": "火", "keywords": "权杖 · 独立成熟 · 火元素", "upright": "经历连番考验后虽有疲惫，但你极具韧性，距终点仅一步之遥，保持适度警觉即可。", "reversed": "警惕因过往伤痕而过度防备、草木皆兵，或透支体力拒绝外界善意协助。", "advice": "调整呼吸，守好底线也允许自己短暂歇脚。"}, {"id": 31, "arcana": "minor", "suit": "wands", "rank": 10, "numeral": "10", "name": "权杖十", "en": "Ten of Wands", "element": "火", "keywords": "权杖 · 极致圆满 · 火元素", "upright": "你肩负了过多责任与任务，虽出于担当却已接近负荷上限，是时候精简与分担。", "reversed": "正在学会卸下不属于自己的重担，或因硬扛导致效率下降，勇敢说「不」。", "advice": "挑出最重要的两件事，其余果断委托或延后。"}, {"id": 32, "arcana": "minor", "suit": "wands", "rank": 11, "numeral": "P", "name": "权杖侍从", "en": "Page of Wands", "element": "火", "keywords": "权杖 · 探索讯息 · 火元素", "upright": "充满好奇与热忱的新讯息或新兴趣到来，以轻盈探索的心态去尝试与学习。", "reversed": "三分钟热度、想法跳跃或缺乏落地耐心，选定一个方向多坚持一阵。", "advice": "像探险家一样拥抱新鲜体验，允许试错。"}, {"id": 33, "arcana": "minor", "suit": "wands", "rank": 12, "numeral": "Kn", "name": "权杖骑士", "en": "Knight of Wands", "element": "火", "keywords": "权杖 · 奔赴行动 · 火元素", "upright": "行动力满格、敢爱敢闯的冲劲，能迅速打破沉闷僵局，点燃周围的热情。", "reversed": "警惕急躁冒进、虎头蛇尾或缺乏周全考量，给满腔热忱装上方向盘。", "advice": "保持锋芒与速度，别忘了沿途看清路标。"}, {"id": 34, "arcana": "minor", "suit": "wands", "rank": 13, "numeral": "Q", "name": "权杖王后", "en": "Queen of Wands", "element": "火", "keywords": "权杖 · 温润掌控 · 火元素", "upright": "自信、温暖而极具感染力的状态。既能独立绽放魅力，也能热情鼓舞身边的人。", "reversed": "可能因自信受挫变得敏感，或过度强势操心他人事务，把光芒收回来温暖自己。", "advice": "相信自己的独特魅力，坦荡而热情地生活。"}, {"id": 35, "arcana": "minor", "suit": "wands", "rank": 14, "numeral": "K", "name": "权杖国王", "en": "King of Wands", "element": "火", "keywords": "权杖 · 成熟统御 · 火元素", "upright": "具备远见卓识与强大领导力，能把宏大愿景转化为切实成果，是掌控全局的时刻。", "reversed": "警惕独断专行、急于求成或期望过高带来的压迫感，多倾听团队与身边人的声音。", "advice": "以格局与担当引领方向，用行动赢得信赖。"}, {"id": 36, "arcana": "minor", "suit": "cups", "rank": 1, "numeral": "A", "name": "圣杯王牌", "en": "Ace of Cups", "element": "水", "keywords": "圣杯 · 纯净起点 · 水元素", "upright": "丰沛的情感、善意、灵感或心动新篇章悄然开启，敞开心扉接纳这份温柔馈赠。", "reversed": "情绪略显堵塞、不愿轻易交付真心，或压抑了真实渴望，先温柔疏通自己的心结。", "advice": "允许自己被美好打动，从善待内心开始。"}, {"id": 37, "arcana": "minor", "suit": "cups", "rank": 2, "numeral": "2", "name": "圣杯二", "en": "Two of Cups", "element": "水", "keywords": "圣杯 · 规划权衡 · 水元素", "upright": "平等、真诚而默契的双向奔赴。无论是伴侣、挚友还是搭档，都能在理解中彼此滋养。", "reversed": "可能出现沟通错频、期待不对等或短暂疏离，坦诚说出感受比默默猜测更有效。", "advice": "用尊重与坦诚浇灌珍视的关系。"}, {"id": 38, "arcana": "minor", "suit": "cups", "rank": 3, "numeral": "3", "name": "圣杯三", "en": "Three of Cups", "element": "水", "keywords": "圣杯 · 扩展协作 · 水元素", "upright": "愉快的相聚、友谊的温暖与共享喜悦的时刻，向值得信任的圈子敞开会收获支持。", "reversed": "可能感到社交疲惫、小圈子闲言或难以融入群体，选择真正让你舒服的相处方式。", "advice": "约上同频好友聊聊天，快乐分享后会加倍。"}, {"id": 39, "arcana": "minor", "suit": "cups", "rank": 4, "numeral": "4", "name": "圣杯四", "en": "Four of Cups", "element": "水", "keywords": "圣杯 · 稳固停歇 · 水元素", "upright": "对现状略感平淡倦怠，容易沉浸在内心思绪里而忽略了近在咫尺的新机会。", "reversed": "正在从沉闷与自我封闭中苏醒，准备重新抬头看看外界递来的橄榄枝。", "advice": "抬起头环顾四周，新鲜的可能就在手边。"}, {"id": 40, "arcana": "minor", "suit": "cups", "rank": 5, "numeral": "5", "name": "圣杯五", "en": "Five of Cups", "element": "水", "keywords": "圣杯 · 波动考验 · 水元素", "upright": "目光容易停留在已经打翻的遗憾与失落上，却忘了身后仍有完好无损的希望等待转身。", "reversed": "悲伤正逐渐退潮，接纳过去并从遗憾中汲取力量，心灵开始真正向前走。", "advice": "允许自己哀悼失去，但别忘了转身拥抱仍在身边的美好。"}, {"id": 41, "arcana": "minor", "suit": "cups", "rank": 6, "numeral": "6", "name": "圣杯六", "en": "Six of Cups", "element": "水", "keywords": "圣杯 · 流动回响 · 水元素", "upright": "温柔的怀旧、纯粹善意或故人旧事的暖意浮现，过往的美好记忆能带来慰藉与启发。", "reversed": "警惕过度沉溺于过去滤镜而抗拒当下成长，把回忆珍藏在心底，脚步仍要朝前。", "advice": "珍视单纯的温暖，同时活在鲜活的当下。"}, {"id": 42, "arcana": "minor", "suit": "cups", "rank": 7, "numeral": "7", "name": "圣杯七", "en": "Seven of Cups", "element": "水", "keywords": "圣杯 · 坚守审视 · 水元素", "upright": "眼前浮现众多诱人选项与美好幻想，但虚实交织，需拨开滤镜分辨真正可行之路。", "reversed": "从不切实际的空想回归清醒现实，看清最务实的选择并开始聚焦行动。", "advice": "写下利弊清单，把白日梦筛选成可执行目标。"}, {"id": 43, "arcana": "minor", "suit": "cups", "rank": 8, "numeral": "8", "name": "圣杯八", "en": "Eight of Cups", "element": "水", "keywords": "圣杯 · 专注推进 · 水元素", "upright": "即使现状尚可，内心深处已听见追寻更高意义的呼唤，准备体面转身踏上新旅途。", "reversed": "在「留恋熟悉」与「渴望离开」之间反复犹豫，害怕未知而迟迟无法启程。", "advice": "诚实面对内心的成长需求，勇敢走向更适合你的风景。"}, {"id": 44, "arcana": "minor", "suit": "cups", "rank": 9, "numeral": "9", "name": "圣杯九", "en": "Nine of Cups", "element": "水", "keywords": "圣杯 · 独立成熟 · 水元素", "upright": "心想事成、知足常乐的美好状态！享受努力换来的舒适与满足，感恩生活中的小确幸。", "reversed": "警惕短暂满足后的空虚感，或因过度迎合享乐而忽略了更深层的情感联结。", "advice": "心怀感恩地品尝此刻甘甜，幸福就在当下。"}, {"id": 45, "arcana": "minor", "suit": "cups", "rank": 10, "numeral": "10", "name": "圣杯十", "en": "Ten of Cups", "element": "水", "keywords": "圣杯 · 极致圆满 · 水元素", "upright": "心灵归属、家庭和睦与深层的情感圆满，真挚的爱与长久安宁正在身边流淌。", "reversed": "理想与现实的微小落差带来失落，或关系中尚有未说透的期待，用耐心慢慢磨合。", "advice": "用心守护让你感到安心的人与日常瞬间。"}, {"id": 46, "arcana": "minor", "suit": "cups", "rank": 11, "numeral": "P", "name": "圣杯侍从", "en": "Page of Cups", "element": "水", "keywords": "圣杯 · 探索讯息 · 水元素", "upright": "细腻敏感、充满诗意与善意的消息或心意到来，适合发挥艺术灵感或温柔表达关切。", "reversed": "容易情绪化、过度解读他人言行或沉浸在脆弱幻想中，给敏感的心多一点 grounded 支撑。", "advice": "善待自己柔软的感知力，它是珍贵的天赋。"}, {"id": 47, "arcana": "minor", "suit": "cups", "rank": 12, "numeral": "Kn", "name": "圣杯骑士", "en": "Knight of Cups", "element": "水", "keywords": "圣杯 · 奔赴行动 · 水元素", "upright": "浪漫、真诚而富有理想主义的奔赴，跟随内心热爱的指引去表达、创作或追寻美好。", "reversed": "警惕情绪起伏大、承诺多于落实，或被滤镜美化了现实，浪漫也需要落地的行动。", "advice": "带着赤诚去热爱，同时保持一份踏实的清醒。"}, {"id": 48, "arcana": "minor", "suit": "cups", "rank": 13, "numeral": "Q", "name": "圣杯王后", "en": "Queen of Cups", "element": "水", "keywords": "圣杯 · 温润掌控 · 水元素", "upright": "高度共情、温柔笃定且直觉敏锐的状态。你能在关怀他人的同时守护好内心平静。", "reversed": "可能因过度吸收他人情绪而身心俱疲，学会设立温柔的情感边界。", "advice": "先安抚好自己的情绪容器，再去照亮他人。"}, {"id": 49, "arcana": "minor", "suit": "cups", "rank": 14, "numeral": "K", "name": "圣杯国王", "en": "King of Cups", "element": "水", "keywords": "圣杯 · 成熟统御 · 水元素", "upright": "情绪成熟稳重、宽容大度且富有智慧。能在风浪中保持从容，给予他人如港湾般的信赖。", "reversed": "可能习惯性压抑脆弱、过度克制显得疏离，或暗中积攒情绪，允许自己适度倾诉。", "advice": "兼顾理性与柔情，真正的成熟是接纳全部情绪。"}, {"id": 50, "arcana": "minor", "suit": "swords", "rank": 1, "numeral": "A", "name": "宝剑王牌", "en": "Ace of Swords", "element": "风", "keywords": "宝剑 · 纯净起点 · 风元素", "upright": "一剑劈开迷雾！清晰的洞察、果断的决定与坦诚直接的沟通将带来突破性进展。", "reversed": "思绪混乱、言辞过激或迟迟下不了决心，先把事实理顺再开口与行动。", "advice": "用清醒的理性切中要害，真相会带来自由。"}, {"id": 51, "arcana": "minor", "suit": "swords", "rank": 2, "numeral": "2", "name": "宝剑二", "en": "Two of Swords", "element": "风", "keywords": "宝剑 · 规划权衡 · 风元素", "upright": "陷入两难僵局，试图用回避或闭眼拖延来维持表面和平，但内心早已隐约知道答案。", "reversed": "僵局正在打破，信息逐渐透明，虽有忐忑但终于可以摘下眼罩直面选择。", "advice": "不再逃避，把真正顾虑的问题摊开在阳光下。"}, {"id": 52, "arcana": "minor", "suit": "swords", "rank": 3, "numeral": "3", "name": "宝剑三", "en": "Three of Swords", "element": "风", "keywords": "宝剑 · 扩展协作 · 风元素", "upright": "直面令人刺痛的真相、失望或心碎时刻。痛感虽真实，却是情绪释放与清醒的必经之路。", "reversed": "伤口正在缓慢愈合，学会宽恕过往、拔除心刺，不再让旧痛反复定义未来。", "advice": "允许眼泪流出来，看清之后的心会比从前更坚韧。"}, {"id": 53, "arcana": "minor", "suit": "swords", "rank": 4, "numeral": "4", "name": "宝剑四", "en": "Four of Swords", "element": "风", "keywords": "宝剑 · 稳固停歇 · 风元素", "upright": "强烈提示你需要暂停与深度休整！关掉杂音、好好睡一觉，恢复心力比硬撑更重要。", "reversed": "休息不足却被迫连轴转，或休整完毕终于准备重新起身回归节奏。", "advice": "给自己放个心理小假，充电后效率会翻倍。"}, {"id": 54, "arcana": "minor", "suit": "swords", "rank": 5, "numeral": "5", "name": "宝剑五", "en": "Five of Swords", "element": "风", "keywords": "宝剑 · 波动考验 · 风元素", "upright": "警惕两败俱伤的争胜或消耗心力的口舌之争，赢了辩论却输了关系往往得不偿失。", "reversed": "放下执拗与敌意，选择及时止损、体面退场或寻求务实的和解方案。", "advice": "珍惜你的能量，不必每一场争执都亲自上场。"}, {"id": 55, "arcana": "minor", "suit": "swords", "rank": 6, "numeral": "6", "name": "宝剑六", "en": "Six of Swords", "element": "风", "keywords": "宝剑 · 流动回响 · 风元素", "upright": "告别风浪驶向平静水域的过渡期。虽带有一丝不舍，但离开消耗之地正通往更安稳的彼岸。", "reversed": "被未解的心结牵绊，难以彻底放下旧环境或抗拒必要的转变，给自己一点过渡时间。", "advice": "向前看，平稳的海岸正在前方等你靠岸。"}, {"id": 56, "arcana": "minor", "suit": "swords", "rank": 7, "numeral": "7", "name": "宝剑七", "en": "Seven of Swords", "element": "风", "keywords": "宝剑 · 坚守审视 · 风元素", "upright": "需要巧思、策略与独立行事，同时提醒留意信息是否透明、避免投机取巧或被隐瞒。", "reversed": "隐秘之事逐渐曝光，或意识到绕弯子不如坦诚直接，回归光明磊落更省心。", "advice": "多留一份心眼，用智慧而非侥幸解决问题。"}, {"id": 57, "arcana": "minor", "suit": "swords", "rank": 8, "numeral": "8", "name": "宝剑八", "en": "Eight of Swords", "element": "风", "keywords": "宝剑 · 专注推进 · 风元素", "upright": "感到进退两难与自我设限，但多数束缚源自内心的担忧与悲观假设，松绑的钥匙在你手里。", "reversed": "开始看清自我限制的念头，逐步找回主动权，勇敢迈出突破舒适圈的第一步。", "advice": "检验那些让你害怕的念头，它们未必是事实。"}, {"id": 58, "arcana": "minor", "suit": "swords", "rank": 9, "numeral": "9", "name": "宝剑九", "en": "Nine of Swords", "element": "风", "keywords": "宝剑 · 独立成熟 · 风元素", "upright": "深夜焦虑、反复反刍或过度担忧正在消耗睡眠与心情，现实往往比脑中演练温和得多。", "reversed": "最煎熬的焦虑期正在过去，向信任的人倾诉或写下担忧，能让阴影瞬间缩小。", "advice": "把担忧从脑海写到纸上，今夜先安心睡个好觉。"}, {"id": 59, "arcana": "minor", "suit": "swords", "rank": 10, "numeral": "10", "name": "宝剑十", "en": "Ten of Swords", "element": "风", "keywords": "宝剑 · 极致圆满 · 风元素", "upright": "一段漫长消耗或艰难处境已触底结束，最坏的时刻已经过去，远方正泛起崭新曙光。", "reversed": "正在从低谷中缓慢复苏，虽然仍有余悸，但最沉重的包袱已彻底卸下。", "advice": "既然谷底已至，接下来每一步都是向上走。"}, {"id": 60, "arcana": "minor", "suit": "swords", "rank": 11, "numeral": "P", "name": "宝剑侍从", "en": "Page of Swords", "element": "风", "keywords": "宝剑 · 探索讯息 · 风元素", "upright": "思维敏捷、求知欲强且观察力锐利，适合调研资料、学习新知与提出机敏见解。", "reversed": "警惕急于评判、言辞犀利伤人或陷入碎片八卦，先核实信息再发表意见。", "advice": "保持敏锐好奇，同时让沟通多一分善意。"}, {"id": 61, "arcana": "minor", "suit": "swords", "rank": 12, "numeral": "Kn", "name": "宝剑骑士", "en": "Knight of Swords", "element": "风", "keywords": "宝剑 · 奔赴行动 · 风元素", "upright": "雷厉风行、直奔主题的高效行动力，适合果断攻克积压难题、快刀斩乱麻。", "reversed": "冲动发言或只顾速度忽略他人感受，行动前花十秒思考可能带来的连锁反应。", "advice": "保持锋利与果决，但别让急躁伤及无辜。"}, {"id": 62, "arcana": "minor", "suit": "swords", "rank": 13, "numeral": "Q", "name": "宝剑王后", "en": "Queen of Swords", "element": "风", "keywords": "宝剑 · 温润掌控 · 风元素", "upright": "独立清醒、洞察力极佳且边界分明。能剥离情绪干扰看透本质，用坦荡真诚赢得尊重。", "reversed": "警惕因过往经历变得过度冷峻、毒舌或孤立自己，理性与温柔完全可以共存。", "advice": "坚守清晰的边界，用真诚而有温度的话语表达立场。"}, {"id": 63, "arcana": "minor", "suit": "swords", "rank": 14, "numeral": "K", "name": "宝剑国王", "en": "King of Swords", "element": "风", "keywords": "宝剑 · 成熟统御 · 风元素", "upright": "卓越的逻辑分析、公正判断与专业权威。此刻最适合借助理性思维、专家意见或严谨规划做决策。", "reversed": "警惕过度挑剔、冷漠说教或陷入纯理性钻牛角尖，决策时也照顾到人情与温度。", "advice": "以冷静头脑和清晰标准掌控局面。"}, {"id": 64, "arcana": "minor", "suit": "pentacles", "rank": 1, "numeral": "A", "name": "星币王牌", "en": "Ace of Pentacles", "element": "土", "keywords": "星币 · 纯净起点 · 土元素", "upright": "实实在在的物质契机、财务增益、健康改善或优质工作机会已递到手中，务实把握。", "reversed": "可能因准备不足错过良机，或过度计较短期回报而忽略长期复利，先打好根基。", "advice": "把好机会落到具体计划上，稳扎稳打必有回响。"}, {"id": 65, "arcana": "minor", "suit": "pentacles", "rank": 2, "numeral": "2", "name": "星币二", "en": "Two of Pentacles", "element": "土", "keywords": "星币 · 规划权衡 · 土元素", "upright": "在多项事务、工作与生活之间灵活腾挪，保持轻盈节奏与弹性就能游刃有余。", "reversed": "同时兼顾太多事情导致顾此失彼、手忙脚乱，立刻砍掉非核心消耗项。", "advice": "保持节奏感，必要时学会做减法。"}, {"id": 66, "arcana": "minor", "suit": "pentacles", "rank": 3, "numeral": "3", "name": "星币三", "en": "Three of Pentacles", "element": "土", "keywords": "星币 · 扩展协作 · 土元素", "upright": "专业能力获得认可，团队协作顺畅高效，认真打磨作品细节将为你赢得长远口碑。", "reversed": "分工不清、沟通不畅或对自身专业度缺乏信心，主动对齐目标、展现扎实实力。", "advice": "精进手艺，与靠谱的伙伴一起把事情做到极致。"}, {"id": 67, "arcana": "minor", "suit": "pentacles", "rank": 4, "numeral": "4", "name": "星币四", "en": "Four of Pentacles", "element": "土", "keywords": "星币 · 稳固停歇 · 土元素", "upright": "财务与资源趋于稳健，具备良好储蓄与风控意识；同时留意别因过度紧抓而错失流动机会。", "reversed": "正在放松过度紧绷的控制欲与匮乏焦虑，或需警惕冲动消费，找回理性与慷慨的平衡。", "advice": "守好安全垫的同时，允许资源与心胸适度流动。"}, {"id": 68, "arcana": "minor", "suit": "pentacles", "rank": 5, "numeral": "5", "name": "星币五", "en": "Five of Pentacles", "element": "土", "keywords": "星币 · 波动考验 · 土元素", "upright": "可能感到资源吃紧、身心疲惫或略显孤单，但温暖的援助与转机就在不远处，不必硬撑。", "reversed": "财务或低谷压力开始缓解，逐步走出匮乏感，愿意向外界求助并重拾稳健步伐。", "advice": "别把求助当成软弱，你并不需要独自扛下一切。"}, {"id": 69, "arcana": "minor", "suit": "pentacles", "rank": 6, "numeral": "6", "name": "星币六", "en": "Six of Pentacles", "element": "土", "keywords": "星币 · 流动回响 · 土元素", "upright": "良性的付出与回馈正在平衡流动。慷慨分享会带来善意循环，需要时也能坦然接受帮助。", "reversed": "留意关系或合作中的不对等付出，避免一味讨好或产生隐形债务感。", "advice": "保持健康的给予与接受，平等才能走得长远。"}, {"id": 70, "arcana": "minor", "suit": "pentacles", "rank": 7, "numeral": "7", "name": "星币七", "en": "Seven of Pentacles", "element": "土", "keywords": "星币 · 坚守审视 · 土元素", "upright": "辛勤耕耘后进入阶段性复盘期。成果尚在酝酿中，耐心检视方向并微调策略，静待收获。", "reversed": "因急于看到立刻回报而心生怀疑，或投入方向收效甚微，果断评估是否需要换挡。", "advice": "相信时间的复利，但也定期校准努力的方向。"}, {"id": 71, "arcana": "minor", "suit": "pentacles", "rank": 8, "numeral": "8", "name": "星币八", "en": "Eight of Pentacles", "element": "土", "keywords": "星币 · 专注推进 · 土元素", "upright": "全神贯注、精益求精的匠人状态！脚踏实地积累技能与作品，每一份细心都将化为底气。", "reversed": "感到重复枯燥、敷衍应付或陷入细节完美主义内耗，重拾对成长本身的成就感。", "advice": "沉下心打磨核心本领，时间会给你最好的答案。"}, {"id": 72, "arcana": "minor", "suit": "pentacles", "rank": 9, "numeral": "9", "name": "星币九", "en": "Nine of Pentacles", "element": "土", "keywords": "星币 · 独立成熟 · 土元素", "upright": "独立自主、优雅富足的收获时刻！凭借自身努力赢得物质安心与精神从容，尽情享受生活。", "reversed": "可能过度依赖外界认可、为工作牺牲生活品质，或对财务安全感不足，善待努力的自己。", "advice": "欣赏自己亲手构建的丰盛与独立，你值得这份从容。"}, {"id": 73, "arcana": "minor", "suit": "pentacles", "rank": 10, "numeral": "10", "name": "星币十", "en": "Ten of Pentacles", "element": "土", "keywords": "星币 · 极致圆满 · 土元素", "upright": "长久稳固的丰盛、家族或团队的深厚积累与安心传承，目光放长远将收获坚实基业。", "reversed": "关注长期规划中的潜在隐患、家庭或财务沟通细节，未雨绸缪方能长治久安。", "advice": "兼顾当下与未来，用心经营能经得起时间考验的价值。"}, {"id": 74, "arcana": "minor", "suit": "pentacles", "rank": 11, "numeral": "P", "name": "星币侍从", "en": "Page of Pentacles", "element": "土", "keywords": "星币 · 探索讯息 · 土元素", "upright": "务实勤勉的学习与成长开端。关于学业、财务或新技能的实用好消息正在路上。", "reversed": "计划虽好但缺乏持续执行的定力，或容易分心拖延，把大目标拆成每日打卡小任务。", "advice": "保持谦逊务实，把每一次学习都变成实打实的技能。"}, {"id": 75, "arcana": "minor", "suit": "pentacles", "rank": 12, "numeral": "Kn", "name": "星币骑士", "en": "Knight of Pentacles", "element": "土", "keywords": "星币 · 奔赴行动 · 土元素", "upright": "极度靠谱、稳健踏实的推进力。虽然步伐不算最快，但每一步都精准扎实、绝不掉链子。", "reversed": "警惕陷入一成不变的僵化惯性，或过度保守错失灵活调整的时机，适度注入一点新意。", "advice": "坚持你稳健的节奏，慢即是快，终会稳稳抵达。"}, {"id": 76, "arcana": "minor", "suit": "pentacles", "rank": 13, "numeral": "Q", "name": "星币王后", "en": "Queen of Pentacles", "element": "土", "keywords": "星币 · 温润掌控 · 土元素", "upright": "温暖务实、懂得经营生活与资源的丰盈状态。既能把现实事务打理井井有条，也能温柔照顾身心。", "reversed": "可能因操心太多家务或工作而忽略了自己的休息与愉悦，把照顾别人的耐心分一半给自己。", "advice": "把日常过得有滋有味，稳妥与温柔可以兼得。"}, {"id": 77, "arcana": "minor", "suit": "pentacles", "rank": 14, "numeral": "K", "name": "星币国王", "en": "King of Pentacles", "element": "土", "keywords": "星币 · 成熟统御 · 土元素", "upright": "丰盛、稳重、值得信赖的成熟掌控力。在财务、事业与生活规划上都能游刃有余、厚积薄发。", "reversed": "警惕过度固执、唯物质论或工作狂倾向，别让对掌控的执着冲淡了生活的温度。", "advice": "用稳健实力为自己与所爱之人撑起安心天空。"}];
 
+const SPREAD_CATS = [
+  { id: "featured", name: "精选" },
+  { id: "love",     name: "情感" },
+  { id: "decision", name: "决策" },
+  { id: "self",     name: "觉察" },
+  { id: "time",     name: "运势" },
+  { id: "all",      name: "全部" }
+];
+
 const SPREADS = [
+  // --- 精选核心 + 运势 ---
   {
-    id: "daily", name: "每日指引", count: 1,
+    id: "daily", name: "每日指引", count: 1, cat: "time", featured: true,
     desc: "聚焦今日能量核心与行动灵感",
     slots: ["今日指引"]
   },
   {
-    id: "time", name: "时间之流", count: 3,
+    id: "time", name: "时间之流", count: 3, cat: "time", featured: true,
     desc: "梳理事情的来龙去脉与演变趋势",
     slots: ["过去成因", "当下现状", "未来走向"]
   },
   {
-    id: "insight", name: "探索与建议", count: 3,
+    id: "insight", name: "探索与建议", count: 3, cat: "self", featured: true,
     desc: "看清核心处境、隐藏阻碍与破局建议",
     slots: ["核心现状", "潜藏阻碍", "行动建议"]
   },
   {
-    id: "choice", name: "二选一牌阵", count: 5,
+    id: "choice", name: "二选一牌阵", count: 5, cat: "decision", featured: true,
     desc: "对比两条路径的过程与可能结果",
     slots: ["当前心境", "选择A · 过程", "选择A · 结果", "选择B · 过程", "选择B · 结果"]
   },
   {
-    id: "celtic", name: "凯尔特十字", count: 10,
-    desc: "经典十牌深度全景剖析，支持十字/网格切换",
+    id: "celtic", name: "凯尔特十字", count: 10, cat: "decision", featured: true,
+    desc: "经典十牌全景剖析，支持十字构图与海报",
     slots: [
       "1. 核心现状", "2. 挑战/交叉影响", "3. 潜意识根基", "4. 近期过去", "5. 目标与期许",
       "6. 近期未来", "7. 自我态度", "8. 外界环境", "9. 希望与担忧", "10. 最终走向"
     ]
   },
+
+  // --- 情感与人际关系 ---
   {
-    id: "custom", name: "自由自定义", count: 3,
-    desc: "自选 1~10 张牌，自由命名每个牌位",
+    id: "lovers_pyramid", name: "恋人金字塔", count: 4, cat: "love",
+    desc: "结构紧凑，快速看清双方面貌与关系症结",
+    slots: ["1. 你的状态", "2. 对方状态", "3. 双方关系现状", "4. 未来走向"]
+  },
+  {
+    id: "mirror", name: "关系镜像", count: 7, cat: "love",
+    desc: "左右双列镜像对照彼此想法、感受与行动",
+    slots: [
+      "1. 你的想法", "2. 对方的想法",
+      "3. 你的感受", "4. 对方的感受",
+      "5. 你的行动", "6. 对方的行动",
+      "7. 关系核心与走向"
+    ]
+  },
+  {
+    id: "venus", name: "维纳斯之爱", count: 8, cat: "love",
+    desc: "八牌深度剖析彼此真心、看法、阻碍与结果",
+    slots: [
+      "1. 你的真心", "2. 对方真心", "3. 对方眼中的你", "4. 你眼中的对方",
+      "5. 关系现状", "6. 隐藏阻碍", "7. 未来趋势", "8. 最终结果"
+    ]
+  },
+
+  // --- 现状剖析与决策 ---
+  {
+    id: "elements", name: "四元素牌阵", count: 4, cat: "decision",
+    desc: "从火水风土四维扫描行动力、情绪、思维与现实",
+    slots: ["火 · 行动与热情", "水 · 情绪与人际", "风 · 思维与沟通", "土 · 现实与资源"]
+  },
+  {
+    id: "diamond", name: "钻石圣十字", count: 5, cat: "decision",
+    desc: "精炼版十字剖析，直指核心、内外影响与破局",
+    slots: ["1. 核心问题", "2. 内在影响", "3. 外在影响", "4. 破局建议", "5. 可能结果"]
+  },
+  {
+    id: "hexagram", name: "六芒星牌阵", count: 7, cat: "decision",
+    desc: "古典逻辑推演大阵，适合学业、项目与职业规划",
+    slots: [
+      "1. 过去根源", "2. 当下局势", "3. 未来趋势", "4. 对应策略",
+      "5. 周围环境", "6. 期望与恐惧", "7. 最终结果"
+    ]
+  },
+  {
+    id: "horseshoe", name: "马蹄铁牌阵", count: 7, cat: "decision",
+    desc: "追踪进展中事务的隐藏变数、阻力与转折点",
+    slots: [
+      "1. 过去影响", "2. 当下处境", "3. 隐藏因素", "4. 障碍阻力",
+      "5. 外界态度", "6. 行动建议", "7. 走向结果"
+    ]
+  },
+
+  // --- 自我觉察与心理探索 ---
+  {
+    id: "mindbody", name: "身心灵牌阵", count: 3, cat: "self",
+    desc: "状态疲惫或思绪繁杂时的快速身心盘点",
+    slots: ["身 · 现实与状态", "心 · 情绪与潜意识", "灵 · 高阶指引"]
+  },
+  {
+    id: "shadow_work", name: "阴影探索", count: 5, cat: "self",
+    desc: "深层心理复盘，觉察防御模式与疗愈整合方向",
+    slots: ["1. 表层困扰", "2. 情绪根源", "3. 旧有防御模式", "4. 需放下的执念", "5. 疗愈与整合"]
+  },
+  {
+    id: "chakras", name: "七脉轮牌阵", count: 7, cat: "self",
+    desc: "从海底轮到顶轮逐层扫描当下能量平衡状态",
+    slots: [
+      "海底轮 · 安全感", "脐轮 · 情感创造", "太阳轮 · 自信执行", "心轮 · 爱与接纳",
+      "喉轮 · 表达沟通", "眉心轮 · 直觉洞察", "顶轮 · 整体愿景"
+    ]
+  },
+  {
+    id: "tree_of_life", name: "生命之树", count: 10, cat: "self",
+    desc: "卡巴拉十源质大牌阵，探索人生格局与灵性课题",
+    slots: [
+      "1. 王冠 · 最高愿景", "2. 智慧 · 灵感动力", "3. 理解 · 理性结构", "4. 仁慈 · 扩展资源", "5. 严厉 · 挑战约束",
+      "6. 美丽 · 核心平衡", "7. 胜利 · 情感驱动", "8. 荣耀 · 沟通策略", "9. 基础 · 潜意识", "10. 王国 · 现实落地"
+    ]
+  },
+
+  // --- 时间与长期运势 ---
+  {
+    id: "seasons", name: "四季牌阵", count: 5, cat: "time",
+    desc: "跨季或跨年节奏规划，洞察四个阶段起伏",
+    slots: ["核心主题", "春 · 第一阶段", "夏 · 第二阶段", "秋 · 第三阶段", "冬 · 第四阶段"]
+  },
+  {
+    id: "zodiac", name: "黄道十二宫年运", count: 13, cat: "time",
+    desc: "年度主题＋12月/十二宫全景，支持环形星盘构图",
+    slots: [
+      "年度核心主题",
+      "1月 · 白羊/自我", "2月 · 金牛/财务", "3月 · 双子/沟通", "4月 · 巨蟹/家庭",
+      "5月 · 狮子/创意", "6月 · 处女/健康", "7月 · 天秤/伴侣", "8月 · 天蝎/转化",
+      "9月 · 射手/远行", "10月 · 摩羯/事业", "11月 · 水瓶/社群", "12月 · 双鱼/潜意识"
+    ]
+  },
+
+  // --- 自由自定义 ---
+  {
+    id: "custom", name: "自由自定义", count: 3, cat: "custom", featured: true,
+    desc: "自选 1~13 张牌，自由命名牌位并存为模板",
     slots: ["牌位 1", "牌位 2", "牌位 3"]
   }
 ];
@@ -3773,7 +3994,8 @@ let state = {
   setupMode: "spread", // "spread" | "table"
   spreadId: "time",
   customCount: 3,
-  customLabels: Array.from({ length: 10 }, (_, i) => `牌位 ${i + 1}`),
+  spreadCat: "featured",
+  customLabels: Array.from({ length: 13 }, (_, i) => `牌位 ${i + 1}`),
   question: "",
   shuffledDeck: [],
   remainingDeck: [],
@@ -5467,10 +5689,31 @@ function getActiveSpread() {
 }
 
 function initSetupUI() {
-  // Spread cards (Built-in + User Saved Custom Templates)
+  // Spread category filter bar (keeps home screen clean & one-screen ready!)
+  const catRow = $("spreadCatRow");
+  if (catRow) {
+    catRow.innerHTML = SPREAD_CATS.map(c => `
+      <button class="spread-cat-pill ${state.spreadCat === c.id ? "active" : ""}" data-scat="${c.id}">${c.name}</button>
+    `).join("");
+    catRow.querySelectorAll(".spread-cat-pill").forEach(btn => {
+      btn.onclick = () => {
+        Haptics.tap();
+        Sound.tap();
+        state.spreadCat = btn.dataset.scat;
+        initSetupUI();
+      };
+    });
+  }
+
+  // Spread cards filtered by active category
   const grid = $("spreadGrid");
   const allSpreads = getAllSpreads();
-  grid.innerHTML = allSpreads.map(s => `
+  const visibleSpreads = allSpreads.filter(s => {
+    if (state.spreadCat === "all") return true;
+    if (state.spreadCat === "featured") return s.featured || s.isTemplate;
+    return s.cat === state.spreadCat;
+  });
+  grid.innerHTML = visibleSpreads.map(s => `
     <div class="spread-card ${s.isTemplate ? "is-tpl" : ""} ${s.id === state.spreadId ? "selected" : ""}" data-id="${s.id}">
       ${s.isTemplate ? `<button class="tpl-del-btn" data-del-tpl="${s.id}" title="删除模板">×</button>` : ""}
       <div class="spread-top">
@@ -6144,8 +6387,13 @@ function enterReadingStage(restoredFromHistory = false) {
   }
 
   const isCeltic = state.drawn.length === 10 && state.spreadId === "celtic";
-  $("celticToggle").classList.toggle("show", isCeltic);
-  if (!isCeltic) state.celticMode = "grid";
+  const isZodiac = state.drawn.length === 13 && state.spreadId === "zodiac";
+  const hasSpecial = isCeltic || isZodiac;
+  $("celticToggle").classList.toggle("show", hasSpecial);
+  if ($("specialLayoutBtn")) {
+    $("specialLayoutBtn").textContent = isZodiac ? "十二宫" : "十字";
+  }
+  if (!hasSpecial) state.celticMode = "grid";
   syncSegmented("celticToggle", state.celticMode);
 
   if (restoredFromHistory) state.savedCurrentReading = true;
@@ -6186,15 +6434,30 @@ function buildCardSlotHTML(item, idx, extraClass = "") {
   `;
 }
 
+function getZodiacSlotPos(idx) {
+  // Canvas 760x880, center (380, 440), outer ellipse Rx=312, Ry=348
+  if (idx === 0) return { x: 380, y: 440 };
+  const deg = -90 + idx * 30; // 1月 at 1 o'clock (-60 deg) ... 12月 at 12 o'clock (-90 deg)
+  const rad = (deg * Math.PI) / 180;
+  return {
+    x: 380 + 312 * Math.cos(rad),
+    y: 440 + 348 * Math.sin(rad)
+  };
+}
+
 function renderSpreadBoard() {
   const n = state.drawn.length;
   const isClassicCeltic = state.spreadId === "celtic" && n === 10 && state.celticMode === "classic";
+  const isZodiacWheel = state.spreadId === "zodiac" && n === 13 && state.celticMode === "classic";
   const board = $("spreadBoard");
   const celticWrap = $("celticClassicWrap");
+  const zodiacWrap = $("zodiacWheelWrap");
+
+  celticWrap.classList.toggle("show", isClassicCeltic);
+  zodiacWrap.classList.toggle("show", isZodiacWheel);
 
   if (isClassicCeltic) {
     board.style.display = "none";
-    celticWrap.classList.add("show");
     const cc = $("celticClassic");
     const c2 = state.drawn[1];
     const c2Caption = c2.flipped
@@ -6236,10 +6499,45 @@ function renderSpreadBoard() {
     cc.innerHTML = guideSvg + slotsHtml;
     scaleCelticBoard();
     bindCardSlotEvents(cc);
+  } else if (isZodiacWheel) {
+    board.style.display = "none";
+    const zw = $("zodiacWheel");
+    let spokes = "";
+    const romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+    for (let m = 1; m <= 12; m++) {
+      const deg = -90 + m * 30;
+      const rad = (deg * Math.PI) / 180;
+      const x1 = 380 + 110 * Math.cos(rad);
+      const y1 = 440 + 124 * Math.sin(rad);
+      const x2 = 380 + 230 * Math.cos(rad);
+      const y2 = 440 + 258 * Math.sin(rad);
+      const tx = 380 + 178 * Math.cos(rad);
+      const ty = 440 + 198 * Math.sin(rad) + 4;
+      spokes += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(228,193,113,0.18)" stroke-width="1" stroke-dasharray="3 5"/>`;
+      spokes += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" fill="rgba(228,193,113,0.45)" font-size="11" font-family="Georgia, serif">${romans[m - 1]}</text>`;
+    }
+    const wheelSvg = `
+      <svg class="zodiac-bg-svg" viewBox="0 0 760 880" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="380" cy="440" rx="312" ry="348" fill="none" stroke="rgba(228,193,113,0.22)" stroke-width="1.3" stroke-dasharray="6 6"/>
+        <ellipse cx="380" cy="440" rx="224" ry="250" fill="none" stroke="rgba(228,193,113,0.18)" stroke-width="1"/>
+        <ellipse cx="380" cy="440" rx="112" ry="126" fill="rgba(228,193,113,0.04)" stroke="rgba(228,193,113,0.28)" stroke-width="1.2"/>
+        ${spokes}
+      </svg>`;
+
+    const slotsHtml = state.drawn.map((item, idx) => {
+      const pos = getZodiacSlotPos(idx);
+      const shortTag = idx === 0 ? "✦ 年度核心" : item.slotLabel.replace(/\s*·\s*/, "·");
+      const rawHtml = buildCardSlotHTML({ ...item, slotLabel: shortTag }, idx, idx === 0 ? "zw-center" : "");
+      return rawHtml.replace('<div class="card-slot ', `<div style="left:${pos.x.toFixed(1)}px;top:${pos.y.toFixed(1)}px;" class="card-slot `);
+    }).join("");
+
+    zw.innerHTML = wheelSvg + slotsHtml;
+    scaleZodiacBoard();
+    bindCardSlotEvents(zw);
   } else {
-    celticWrap.classList.remove("show");
     board.style.display = "grid";
-    board.className = "spread-board" + (n === 1 ? " single" : n === 3 ? " cols-3" : n === 5 ? " cols-5" : "");
+    const isMirror = state.spreadId === "mirror" && n === 7;
+    board.className = "spread-board" + (isMirror ? " mirror-grid" : n === 1 ? " single" : n === 3 ? " cols-3" : n === 5 ? " cols-5" : "");
     board.innerHTML = state.drawn.map((item, idx) => buildCardSlotHTML(item, idx)).join("");
     bindCardSlotEvents(board);
   }
@@ -6262,6 +6560,21 @@ function scaleCelticBoard() {
   } else {
     cc.style.transform = "none";
     cc.style.marginBottom = "0px";
+  }
+}
+
+function scaleZodiacBoard() {
+  const wrap = $("zodiacWheelWrap");
+  const zw = $("zodiacWheel");
+  if (!wrap || !zw) return;
+  const avail = wrap.clientWidth - 4;
+  if (avail > 0 && avail < 760) {
+    const sc = avail / 760;
+    zw.style.transform = `scale(${sc})`;
+    zw.style.marginBottom = `${Math.round(880 * (sc - 1))}px`;
+  } else {
+    zw.style.transform = "none";
+    zw.style.marginBottom = "0px";
   }
 }
 
@@ -7900,7 +8213,7 @@ function openBackupModal(mode = "export") {
   if (isExport) {
     const payload = {
       app: "StarlightTarot",
-      version: "3.3",
+      version: "3.4",
       exportedAt: new Date().toISOString(),
       history: getHistory(),
       templates: getCustomTemplates()
@@ -8216,6 +8529,7 @@ async function generatePoster(mode = "reading") {
     const headerH = 220 + (qLines.length ? qLines.length * 42 + 44 : 0);
 
     const isClassicCelticPoster = !isTable && state.spreadId === "celtic" && mainCards.length === 10 && state.celticMode === "classic";
+    const isZodiacWheelPoster = !isTable && state.spreadId === "zodiac" && mainCards.length === 13 && state.celticMode === "classic";
     let bodyH = 0;
     let tableScale = 1, tableBoxH = 0, surfW = 360, surfH = 470;
     let mainCols = 3, cardW = 260, cardH = 436, slotBlockH = 548;
@@ -8223,6 +8537,13 @@ async function generatePoster(mode = "reading") {
     if (isClassicCelticPoster) {
       // Genuine 10-Card Classic Celtic Cross Poster Geometry (620x1004 scaled to 952px wide)
       bodyH = Math.round(1004 * ((W - PAD * 2) / 620)) + 34;
+      if (clarCards.length) {
+        const clarRows = Math.ceil(clarCards.length / 3);
+        bodyH += 82 + clarRows * 500;
+      }
+    } else if (isZodiacWheelPoster) {
+      // Genuine 13-Card Circular Zodiac Annual Wheel Poster Geometry (760x880 scaled to 952px wide)
+      bodyH = Math.round(880 * ((W - PAD * 2) / 760)) + 36;
       if (clarCards.length) {
         const clarRows = Math.ceil(clarCards.length / 3);
         bodyH += 82 + clarRows * 500;
@@ -8447,6 +8768,112 @@ async function generatePoster(mode = "reading") {
       }
 
       curY = oy + Math.round(1004 * sc) + 28;
+      if (clarCards.length) {
+        curY += 10;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#e4c171";
+        ctx.font = 'bold 30px "Noto Serif SC", serif';
+        ctx.fillText("✦  补牌 / 追问牌  ✦", W / 2, curY + 34);
+        curY += 64;
+        const clarRows = Math.ceil(clarCards.length / 3);
+        for (let r = 0; r < clarRows; r++) {
+          const rowItems = clarCards.slice(r * 3, (r + 1) * 3);
+          const cw3 = 236, ch3 = 396, gapX = 36;
+          const totalRowW = rowItems.length * cw3 + (rowItems.length - 1) * gapX;
+          const startX = (W - totalRowW) / 2;
+          rowItems.forEach((item, c) => {
+            const gIdx = mainCards.length + r * 3 + c;
+            const cx = startX + c * (cw3 + gapX) + cw3 / 2;
+            ctx.fillStyle = "#ffe6a3";
+            ctx.font = 'bold 22px -apple-system, "PingFang SC", sans-serif';
+            ctx.fillText(item.slotLabel, cx, curY + 24);
+            drawCardGraphic(cardImgs[gIdx], cx, curY + 46 + ch3 / 2, cw3, ch3, item.flipped && item.reversed, false);
+            if (item.flipped) {
+              ctx.fillStyle = "#f5f0e6";
+              ctx.font = 'bold 24px "Noto Serif SC", serif';
+              ctx.fillText(item.card.name, cx, curY + 46 + ch3 + 34);
+            }
+          });
+          curY += 500;
+        }
+      }
+    } else if (isZodiacWheelPoster) {
+      const boxW = W - PAD * 2;
+      const sc = boxW / 760;
+      const ox = PAD, oy = curY;
+      const zcx = ox + 380 * sc, zcy = oy + 440 * sc;
+
+      // Astrological concentric ellipses & 12 spokes
+      ctx.save();
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.25)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath(); ctx.ellipse(zcx, zcy, 312 * sc, 348 * sc, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.18)";
+      ctx.beginPath(); ctx.ellipse(zcx, zcy, 224 * sc, 250 * sc, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "rgba(228, 193, 113, 0.05)";
+      ctx.strokeStyle = "rgba(228, 193, 113, 0.34)";
+      ctx.beginPath(); ctx.ellipse(zcx, zcy, 112 * sc, 126 * sc, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      const romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+      for (let m = 1; m <= 12; m++) {
+        const rad = ((-90 + m * 30) * Math.PI) / 180;
+        ctx.strokeStyle = "rgba(228, 193, 113, 0.18)";
+        ctx.setLineDash([4, 6]);
+        ctx.beginPath();
+        ctx.moveTo(zcx + 112 * sc * Math.cos(rad), zcy + 126 * sc * Math.sin(rad));
+        ctx.lineTo(zcx + 228 * sc * Math.cos(rad), zcy + 256 * sc * Math.sin(rad));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(228, 193, 113, 0.55)";
+        ctx.font = 'bold 16px Georgia, serif';
+        ctx.fillText(romans[m - 1], zcx + 178 * sc * Math.cos(rad), zcy + 198 * sc * Math.sin(rad) + 6);
+      }
+      ctx.restore();
+
+      for (let i = 0; i < 13; i++) {
+        const item = mainCards[i];
+        const pos = getZodiacSlotPos(i);
+        const cx = ox + pos.x * sc;
+        const cy = oy + pos.y * sc;
+        const cw = (i === 0 ? 84 : 66) * sc;
+        const ch = (i === 0 ? 141 : 110) * sc;
+
+        // Top tag
+        ctx.font = 'bold 15px -apple-system, "PingFang SC", sans-serif';
+        const tagTxt = i === 0 ? "✦ 年度核心" : item.slotLabel.replace(/\s*·\s*/, "·");
+        const tw = Math.min(cw + 42, ctx.measureText(tagTxt).width + 18);
+        const tagY = cy - ch / 2 - 28;
+        drawRoundedRectPath(ctx, cx - tw / 2, tagY, tw, 23, 11.5);
+        ctx.fillStyle = "rgba(16, 22, 44, 0.92)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(228, 193, 113, 0.44)";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffe6a3";
+        ctx.fillText(tagTxt, cx, tagY + 16);
+
+        drawCardGraphic(cardImgs[i], cx, cy, cw, ch, item.flipped && item.reversed, false);
+
+        const capY = cy + ch / 2 + 20;
+        if (item.flipped) {
+          ctx.fillStyle = "#f5f0e6";
+          ctx.font = 'bold 17px "Noto Serif SC", serif';
+          ctx.fillText(item.card.name, cx, capY);
+          ctx.fillStyle = item.reversed ? "#e88b98" : "#78dfb3";
+          ctx.font = '14px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillText(item.reversed ? "逆位" : "正位", cx, capY + 18);
+        } else {
+          ctx.fillStyle = "#8a94b2";
+          ctx.font = '14px -apple-system, "PingFang SC", sans-serif';
+          ctx.fillText("未翻开", cx, capY);
+        }
+      }
+
+      curY = oy + Math.round(880 * sc) + 28;
       if (clarCards.length) {
         curY += 10;
         ctx.textAlign = "center";
@@ -8994,10 +9421,14 @@ const DeckManager = {
     savePrefs();
     updateDeckPackBanner();
     renderDeckManagerList();
-    if (state.view === "setup" || state.view === "sanctuary") initSetupUI(); else updateSetupSummaryPill();
-    else if (state.view === "reading") { renderSpreadBoard(); renderClarifiers(); }
-    else if (state.view === "table") renderTableView();
-    else if (state.view === "encyc") renderEncycGrid();
+    if (state.view === "setup" || state.view === "sanctuary") {
+      initSetupUI();
+    } else {
+      updateSetupSummaryPill();
+      if (state.view === "reading") { renderSpreadBoard(); renderClarifiers(); }
+      else if (state.view === "table") renderTableView();
+      else if (state.view === "encyc") renderEncycGrid();
+    }
     if (notify) showToast(state.activeDeckObj ? `已启用卡包：${state.activeDeckObj.name}` : "已切回内置矢量牌面风格");
   },
 
@@ -9010,7 +9441,8 @@ const DeckManager = {
     }
     await this.loadAllDecks();
     renderDeckManagerList();
-    if (state.view === "setup") initSetupUI();
+    if (state.view === "setup" || state.view === "sanctuary") initSetupUI();
+    else updateSetupSummaryPill();
     showToast("已删除该图片卡包");
   }
 };
@@ -9528,7 +9960,10 @@ $("deckZipInput").onchange = async e => {
 };
 
 window.addEventListener("resize", () => {
-  if (state.view === "reading" && state.celticMode === "classic") scaleCelticBoard();
+  if (state.view === "reading" && state.celticMode === "classic") {
+    if (state.spreadId === "celtic") scaleCelticBoard();
+    if (state.spreadId === "zodiac") scaleZodiacBoard();
+  }
 });
 window.addEventListener("keydown", e => {
   if (!$("detailModalBackdrop").classList.contains("open")) return;
